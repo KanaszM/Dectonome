@@ -6,6 +6,10 @@ uniform float density : hint_range(1.0, 40.0, 1.0) = 10.0;
 uniform float population : hint_range(0.0, 1.0) = 0.4;
 uniform float bug_size : hint_range(0.02, 0.15) = 0.07;
 uniform float speed : hint_range(0.0, 3.0) = 0.35;
+uniform float appearance_chance : hint_range(0.0, 1.0) = 0.45;
+uniform float appearance_interval : hint_range(1.0, 60.0) = 12.0;
+uniform float visible_duration : hint_range(0.1, 30.0) = 4.0;
+uniform float fade_duration : hint_range(0.01, 3.0) = 0.6;
 uniform vec2 uv_scale = vec2(0.5, 0.5);
 uniform float seed = 0.0;
 
@@ -24,7 +28,17 @@ void fragment() {
 	vec2 coordinates = UV * uv_scale * density;
 	vec2 cell = floor(coordinates);
 	vec2 random_values = cell_random(cell + vec2(seed, seed * 1.37));
-	float active = step(random_values.x, population);
+	float active = 1.0 - step(population, random_values.x);
+	float interval = max(appearance_interval, 0.1);
+	float appearance_time = TIME + random_values.y * interval;
+	float cycle = floor(appearance_time / interval);
+	float cycle_time = mod(appearance_time, interval);
+	vec2 appearance_random = cell_random(cell + vec2(seed, cycle * 17.31 + seed));
+	float duration = min(visible_duration, interval * 0.8) * mix(0.65, 1.0, appearance_random.y);
+	float fade = min(max(fade_duration, 0.001), duration * 0.5);
+	float visibility = smoothstep(0.0, fade, cycle_time)
+			* (1.0 - smoothstep(duration - fade, duration, cycle_time));
+	active *= (1.0 - step(appearance_chance, appearance_random.x)) * visibility;
 	float clock = TIME * speed * mix(0.7, 1.3, random_values.y);
 	float phase = random_values.x * 6.283185;
 	float horizontal_phase = clock + phase;
