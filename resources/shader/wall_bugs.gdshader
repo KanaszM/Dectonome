@@ -1,12 +1,12 @@
 shader_type spatial;
 render_mode blend_mix, depth_draw_never, cull_back;
 
-uniform vec4 bug_color : source_color = vec4(0.055, 0.035, 0.02, 0.95);
+uniform vec4 bug_color : source_color = vec4(0.11, 0.095, 0.075, 0.7);
 uniform float density : hint_range(1.0, 40.0, 1.0) = 10.0;
-uniform float population : hint_range(0.0, 1.0) = 0.4;
-uniform float bug_size : hint_range(0.02, 0.15) = 0.07;
-uniform float speed : hint_range(0.0, 3.0) = 0.35;
-uniform float appearance_chance : hint_range(0.0, 1.0) = 0.45;
+uniform float population : hint_range(0.0, 1.0) = 0.25;
+uniform float bug_size : hint_range(0.02, 0.15) = 0.055;
+uniform float speed : hint_range(0.0, 3.0) = 0.25;
+uniform float appearance_chance : hint_range(0.0, 1.0) = 0.3;
 uniform float appearance_interval : hint_range(1.0, 60.0) = 12.0;
 uniform float visible_duration : hint_range(0.1, 30.0) = 4.0;
 uniform float fade_duration : hint_range(0.01, 3.0) = 0.6;
@@ -59,12 +59,12 @@ void fragment() {
 		float attachment = (row - 1.0) * 0.33;
 		for (int side_index = 0; side_index < 2; side_index++) {
 			float side = float(side_index) * 2.0 - 1.0;
-			float stride = sin(clock * 24.0 + row * 2.094395 + side * 1.570796);
+			float stride = sin(clock * 18.0 + row * 2.094395 + side * 1.570796);
 			vec2 start = vec2(side * 0.22, attachment);
-			vec2 knee = vec2(side * 0.58, attachment - 0.12 + stride * 0.16);
-			vec2 foot = vec2(side * 0.85, attachment - 0.3 + stride * 0.27);
-			distance_to_bug = min(distance_to_bug, segment_distance(point, start, knee) - 0.045);
-			distance_to_bug = min(distance_to_bug, segment_distance(point, knee, foot) - 0.035);
+			vec2 knee = vec2(side * 0.50, attachment - 0.12 + stride * 0.08);
+			vec2 foot = vec2(side * 0.72, attachment - 0.3 + stride * 0.13);
+			distance_to_bug = min(distance_to_bug, segment_distance(point, start, knee) - 0.035);
+			distance_to_bug = min(distance_to_bug, segment_distance(point, knee, foot) - 0.025);
 		}
 	}
 

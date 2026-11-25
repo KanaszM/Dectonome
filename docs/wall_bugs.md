@@ -25,6 +25,7 @@ Make the overlay material unique before changing settings for just one wall:
 Bugs wander within their cells rather than crossing mesh edges. Their apparent
 size and proportions follow the mesh UVs. This is a flat surface effect, not
 geometry or a simulation; it does not cast insect shadows.
+The default size, opacity, and movement are intentionally subtle.
 
 Appearances use engine time independently of crawling speed. Set Appearance Chance
 to zero to hide bugs entirely. Give walls different Seed values to avoid matching
