@@ -1,0 +1,18 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://qceu8vkw2mlv"]
+
+[ext_resource type="Shader" uid="uid://cox8owudhdn27" path="res://resources/shader/wall_spiders.gdshader" id="1_shader"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_shader")
+shader_parameter/spider_color = Color(0.078431375, 0.07450981, 0.06666667, 1)
+shader_parameter/density = 2.0
+shader_parameter/population = 0.15
+shader_parameter/spider_size = 0.15000000572796998
+shader_parameter/speed = 0.22
+shader_parameter/appearance_chance = 0.2
+shader_parameter/appearance_interval = 20.0
+shader_parameter/visible_duration = 4.0
+shader_parameter/fade_duration = 0.7
+shader_parameter/uv_scale = Vector2(0.5, 0.5)
+shader_parameter/seed = 0.0

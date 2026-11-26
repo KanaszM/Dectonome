@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>Dungeon carved stone detailing - tangent-space normal, OpenGL +Y</title>
+  <defs>
+    <pattern id="dentils" width="32" height="24" patternUnits="userSpaceOnUse">
+      <rect width="32" height="24" fill="#8080ff"/>
+      <path d="M3 3h25l-3 3H6Z" fill="#80a0fb"/>
+      <path d="M3 21h25l-3-3H6Z" fill="#8060fb"/>
+      <path d="M3 3v18l3-3V6Z" fill="#6080fb"/>
+      <path d="M28 3v18l-3-3V6Z" fill="#a080fb"/>
+    </pattern>
+    <g id="diamond">
+      <path d="M0-88L-68 0-61 0 0-80Z" fill="#5f98f8"/>
+      <path d="M0-88L68 0 61 0 0-80Z" fill="#a198f8"/>
+      <path d="M68 0L0 88 0 80 61 0Z" fill="#a168f8"/>
+      <path d="M0 88L-68 0-61 0 0 80Z" fill="#5f68f8"/>
+      <path d="M0-80L61 0 0 80-61 0Z" fill="#8080ff"/>
+      <path d="M0-68L-51 0-45 0 0-60Z" fill="#a168f8"/>
+      <path d="M0-68L51 0 45 0 0-60Z" fill="#5f68f8"/>
+      <path d="M51 0L0 68 0 60 45 0Z" fill="#5f98f8"/>
+      <path d="M0 68L-51 0-45 0 0 60Z" fill="#a198f8"/>
+      <path d="M0-23L-16 0-12 0 0-17Z" fill="#5f98f8"/>
+      <path d="M0-23L16 0 12 0 0-17Z" fill="#a198f8"/>
+      <path d="M16 0L0 23 0 17 12 0Z" fill="#a168f8"/>
+      <path d="M0 23L-16 0-12 0 0 17Z" fill="#5f68f8"/>
+    </g>
+    <g id="rosette">
+      <g fill="none" stroke-width="6">
+        <path d="M-17.22-41.57A45 45 0 0 1 17.22-41.57" stroke="#80a0fb"/>
+        <path d="M17.22-41.57A45 45 0 0 1 41.57-17.22" stroke="#9797fb"/>
+        <path d="M41.57-17.22A45 45 0 0 1 41.57 17.22" stroke="#a080fb"/>
+        <path d="M41.57 17.22A45 45 0 0 1 17.22 41.57" stroke="#9769fb"/>
+        <path d="M17.22 41.57A45 45 0 0 1-17.22 41.57" stroke="#8060fb"/>
+        <path d="M-17.22 41.57A45 45 0 0 1-41.57 17.22" stroke="#6969fb"/>
+        <path d="M-41.57 17.22A45 45 0 0 1-41.57-17.22" stroke="#6080fb"/>
+        <path d="M-41.57-17.22A45 45 0 0 1-17.22-41.57" stroke="#6997fb"/>
+      </g>
+      <circle r="37" fill="#8080ff"/>
+      <path d="M0-24Q13-13 0-3Q-13-13 0-24 M24 0Q13 13 3 0Q13-13 24 0 M0 24Q-13 13 0 3Q13 13 0 24 M-24 0Q-13-13-3 0Q-13 13-24 0" fill="none" stroke="#7080fd" stroke-width="1"/>
+    </g>
+  </defs>
+  <rect width="512" height="512" fill="#8080ff"/>
+  <path d="M0 26H512V30H0ZM0 458H512V462H0ZM0 70H512V74H0ZM0 431H512V435H0Z" fill="#8098fc"/>
+  <path d="M0 50H512V54H0ZM0 482H512V486H0ZM0 77H512V81H0ZM0 438H512V442H0Z" fill="#8068fc"/>
+  <rect y="88" width="512" height="24" fill="url(#dentils)"/>
+  <rect y="400" width="512" height="24" fill="url(#dentils)"/>
+  <path d="M0 116H512 M0 394H512" stroke="#806cfc" stroke-width="1.5"/>
+  <path d="M0 118H512 M0 396H512" stroke="#8094fc" stroke-width="1.5"/>
+  <use href="#diamond" transform="translate(128 256)"/><use href="#diamond" transform="translate(384 256)"/>
+  <use href="#rosette" transform="translate(0 256)"/><use href="#rosette" transform="translate(256 256)"/><use href="#rosette" transform="translate(512 256)"/>
+</svg>

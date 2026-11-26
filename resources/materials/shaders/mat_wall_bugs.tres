@@ -1,0 +1,18 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dr7yb5yb7kk3v"]
+
+[ext_resource type="Shader" uid="uid://dqbqs4te64xu1" path="res://resources/shader/wall_bugs.gdshader" id="1_shader"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_shader")
+shader_parameter/bug_color = Color(0.10980392, 0.09411765, 0.07450981, 1)
+shader_parameter/density = 4.0
+shader_parameter/population = 0.25
+shader_parameter/bug_size = 0.15000000572796998
+shader_parameter/speed = 0.25
+shader_parameter/appearance_chance = 0.3
+shader_parameter/appearance_interval = 12.0
+shader_parameter/visible_duration = 4.0
+shader_parameter/fade_duration = 0.6
+shader_parameter/uv_scale = Vector2(0.5, 0.5)
+shader_parameter/seed = 0.0

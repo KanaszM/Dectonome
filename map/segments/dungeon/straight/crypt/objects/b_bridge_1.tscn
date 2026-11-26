@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://bxqjqcsql14wo"]
+
+[ext_resource type="Script" uid="uid://d130jmnwxtp6t" path="res://modules/ShaperTech/st_container.gd" id="1_bav8k"]
+[ext_resource type="Script" uid="uid://4axabfx3yfs7" path="res://modules/ShaperTech/polygon/st_polygon.gd" id="3_0c0v8"]
+[ext_resource type="Script" uid="uid://65nx72dnfg35" path="res://modules/ShaperTech/polygon/st_polygon_data.gd" id="4_djgul"]
+[ext_resource type="Material" path="res://resources/materials/dungeon/mat_dungeon_recess.tres" id="4_yxb7q"]
+[ext_resource type="Material" path="res://resources/materials/dungeon/mat_dungeon_wall.tres" id="6_0c0v8"]
+[ext_resource type="Script" uid="uid://dndwpiiglyl15" path="res://modules/ShaperTech/polygon/st_polygon_materials.gd" id="6_v463s"]
+[ext_resource type="Material" uid="uid://bybcg7lqi5s15" path="res://resources/materials/dungeon/mat_dungeon_floor.tres" id="7_djgul"]
+
+[sub_resource type="Resource" id="Resource_akfdn"]
+script = ExtResource("4_djgul")
+geometry_distance = 3.5
+geometry_height = 0.5
+
+[sub_resource type="Resource" id="Resource_gikoh"]
+script = ExtResource("6_v463s")
+top_material = ExtResource("7_djgul")
+bottom_material = ExtResource("4_yxb7q")
+sides_material = ExtResource("6_0c0v8")
+
+[node name="BBridge1" type="Node2D" unique_id=2008633424]
+script = ExtResource("1_bav8k")
+metadata/_custom_type_script = "uid://d130jmnwxtp6t"
+
+[node name="Platform1" type="Polygon2D" parent="." unique_id=255189406]
+color = Color(1, 1, 1, 0.46500003)
+polygon = PackedVector2Array(-64, 192, -64, -192, 64, -192, 64, 192)
+script = ExtResource("3_0c0v8")
+data = SubResource("Resource_akfdn")
+materials = SubResource("Resource_gikoh")
+metadata/_custom_type_script = "uid://4axabfx3yfs7"

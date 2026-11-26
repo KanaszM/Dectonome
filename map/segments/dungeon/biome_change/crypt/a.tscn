@@ -1,0 +1,90 @@
+[gd_scene format=3 uid="uid://br8lpwb4wrmjn"]
+
+[ext_resource type="PackedScene" uid="uid://cpthtnltps7hi" path="res://map/segment/map_segment.tscn" id="1_35quc"]
+[ext_resource type="Script" uid="uid://dpw5ny0i8ukc2" path="res://modules/ShaperTech/floor/st_floor.gd" id="2_8cc8l"]
+[ext_resource type="Script" uid="uid://dr1ed3y8qk0km" path="res://modules/ShaperTech/floor/st_floor_data.gd" id="3_gl7ga"]
+[ext_resource type="Script" uid="uid://boobh3vpfjm53" path="res://modules/ShaperTech/floor/st_floor_materials.gd" id="4_5aw30"]
+[ext_resource type="Script" uid="uid://n0afxsq8nmgb" path="res://modules/ShaperTech/wall/st_wall.gd" id="5_qdip1"]
+[ext_resource type="Script" uid="uid://cvkedpsyp3ryc" path="res://modules/ShaperTech/wall/st_wall_data.gd" id="6_17dxh"]
+[ext_resource type="Script" uid="uid://c0irn1576ymdb" path="res://modules/ShaperTech/wall/st_wall_materials.gd" id="7_ndybt"]
+[ext_resource type="Script" uid="uid://4axabfx3yfs7" path="res://modules/ShaperTech/polygon/st_polygon.gd" id="8_s7nm2"]
+[ext_resource type="Script" uid="uid://65nx72dnfg35" path="res://modules/ShaperTech/polygon/st_polygon_data.gd" id="9_is1pp"]
+[ext_resource type="Script" uid="uid://dndwpiiglyl15" path="res://modules/ShaperTech/polygon/st_polygon_materials.gd" id="10_d2udx"]
+
+[sub_resource type="Resource" id="Resource_4xqji"]
+script = ExtResource("3_gl7ga")
+collision_enabled = true
+
+[sub_resource type="Resource" id="Resource_20e7p"]
+script = ExtResource("4_5aw30")
+top_modulate = Color(0.56757814, 0.56757814, 0.56757814, 1)
+bottom_type = 2
+
+[sub_resource type="Resource" id="Resource_lsunw"]
+script = ExtResource("6_17dxh")
+geometry_height = 20.0
+collision_enabled = true
+
+[sub_resource type="Resource" id="Resource_68q37"]
+script = ExtResource("7_ndybt")
+front_modulate = Color(0.8144531, 0.8144531, 0.8144531, 1)
+back_type = 2
+
+[sub_resource type="Resource" id="Resource_81s7g"]
+script = ExtResource("9_is1pp")
+geometry_height = 0.5
+
+[sub_resource type="Resource" id="Resource_apd6e"]
+script = ExtResource("10_d2udx")
+bottom_type = 2
+
+[node name="MapSegment" unique_id=1135585066 instance=ExtResource("1_35quc")]
+modulate = Color(0, 1, 0.98828125, 1)
+
+[node name="Floor" type="Polygon2D" parent="." index="2" unique_id=913560762]
+polygon = PackedVector2Array(-128, -384, 128, -384, 128, -128, 448, -128, 448, 0, 128, 0, 128, 384, -128, 384)
+script = ExtResource("2_8cc8l")
+data = SubResource("Resource_4xqji")
+materials = SubResource("Resource_20e7p")
+metadata/_custom_type_script = "uid://dpw5ny0i8ukc2"
+
+[node name="WallLeft" type="Line2D" parent="." index="3" unique_id=1732388166]
+points = PackedVector2Array(-128, -384, -128, 384)
+default_color = Color(0, 0, 0, 1)
+script = ExtResource("5_qdip1")
+data = SubResource("Resource_lsunw")
+materials = SubResource("Resource_68q37")
+metadata/_custom_type_script = "uid://n0afxsq8nmgb"
+
+[node name="WallRight1" type="Line2D" parent="." index="4" unique_id=274516890]
+points = PackedVector2Array(128, 384, 128, 0, 448, 0)
+default_color = Color(0, 0, 0, 1)
+script = ExtResource("5_qdip1")
+data = SubResource("Resource_lsunw")
+materials = SubResource("Resource_68q37")
+metadata/_custom_type_script = "uid://n0afxsq8nmgb"
+
+[node name="WallRight2" type="Line2D" parent="." index="5" unique_id=2126897606]
+position = Vector2(0, -384)
+points = PackedVector2Array(448, 256, 128, 256, 128, 0)
+default_color = Color(0, 0, 0, 1)
+script = ExtResource("5_qdip1")
+data = SubResource("Resource_lsunw")
+materials = SubResource("Resource_68q37")
+metadata/_custom_type_script = "uid://n0afxsq8nmgb"
+
+[node name="BumpFront" type="Polygon2D" parent="." index="6" unique_id=1897721867]
+color = Color(0, 0, 0, 1)
+polygon = PackedVector2Array(-128, -384, 128, -384, 128, -368, -128, -368)
+script = ExtResource("8_s7nm2")
+data = SubResource("Resource_81s7g")
+materials = SubResource("Resource_apd6e")
+metadata/_custom_type_script = "uid://4axabfx3yfs7"
+
+[node name="BumpBack" type="Polygon2D" parent="." index="7" unique_id=381231498]
+color = Color(0, 0, 0, 1)
+polygon = PackedVector2Array(-128, 368, 128, 368, 128, 384, -128, 384)
+script = ExtResource("8_s7nm2")
+data = SubResource("Resource_81s7g")
+materials = SubResource("Resource_apd6e")
+metadata/_custom_type_script = "uid://4axabfx3yfs7"

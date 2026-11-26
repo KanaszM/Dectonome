@@ -173,9 +173,66 @@ static func enum_to_str(
 				break
 		
 		return result.to_lower() if to_lower else result
+
+
+static func get_paths_from_dir(dir_path: String) -> Array[Path]:
+	var paths: Array[Path]
+	var dir: DirAccess = DirAccess.open(dir_path)
+	
+	if dir == null:
+		push_error(
+			"Could not open dir at path: %s! Error: %s" % [dir_path, DirAccess.get_open_error()]
+			)
+		return paths
+	
+	dir.list_dir_begin()
+	
+	var file_name: String = dir.get_next()
+	
+	while not file_name.is_empty():
+		var file_path: String = dir_path.path_join(file_name)
+		
+		if dir.current_is_dir():
+			paths.append(PathDir.new(file_path))
+			
+		else:
+			paths.append(PathFile.new(file_path))
+		
+		file_name = dir.get_next()
+	
+	return paths
 #endregion
 
 #region Private SubClasses
+class Path extends RefCounted:
+	#region Public Variables
+	var name: String
+	var name_without_extension: String
+	var path: String
+	var extension: String
+	#endregion
+	
+	#region Private Methods
+	func _init(path_string: String) -> void:
+		path = path_string
+		name = path_string.get_file()
+		name_without_extension = name.get_slice(".", 0)
+		extension = name.get_slice(".", 1)
+	#endregion
+
+
+class PathFile extends Path:
+	#region Private Methods
+	func _to_string() -> String:
+		return "[File] %s" % path
+	#endregion
+
+
+class PathDir extends Path:
+	func _to_string() -> String:
+		return "[Dir] %s" % path
+
+
 class _Counter extends RefCounted:
 	#region Public Variables
 	var value_max: int

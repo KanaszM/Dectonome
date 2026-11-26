@@ -1,0 +1,194 @@
+[gd_scene format=3 uid="uid://268ghk21oi42"]
+
+[ext_resource type="Script" uid="uid://d130jmnwxtp6t" path="res://modules/ShaperTech/st_container.gd" id="1_qtoon"]
+[ext_resource type="Script" uid="uid://n0afxsq8nmgb" path="res://modules/ShaperTech/wall/st_wall.gd" id="2_36gt6"]
+[ext_resource type="Script" uid="uid://cvkedpsyp3ryc" path="res://modules/ShaperTech/wall/st_wall_data.gd" id="3_apipu"]
+[ext_resource type="Material" uid="uid://dm783anjhbueo" path="res://resources/materials/dungeon/mat_dungeon_wall.tres" id="4_2rbwa"]
+[ext_resource type="Script" uid="uid://c0irn1576ymdb" path="res://modules/ShaperTech/wall/st_wall_materials.gd" id="5_hm8rc"]
+[ext_resource type="Script" uid="uid://dpw5ny0i8ukc2" path="res://modules/ShaperTech/floor/st_floor.gd" id="6_hm8rc"]
+[ext_resource type="Script" uid="uid://dr1ed3y8qk0km" path="res://modules/ShaperTech/floor/st_floor_data.gd" id="7_ce0yc"]
+[ext_resource type="Script" uid="uid://boobh3vpfjm53" path="res://modules/ShaperTech/floor/st_floor_materials.gd" id="8_8e65i"]
+[ext_resource type="Material" uid="uid://chayby82rfxno" path="res://resources/materials/dungeon/mat_dungeon_recess.tres" id="9_q67d3"]
+[ext_resource type="Material" uid="uid://cpyq0f2rmvr7t" path="res://resources/materials/dungeon/mat_dungeon_ceiling.tres" id="10_6878x"]
+[ext_resource type="Script" uid="uid://4axabfx3yfs7" path="res://modules/ShaperTech/polygon/st_polygon.gd" id="10_tgprl"]
+[ext_resource type="Script" uid="uid://65nx72dnfg35" path="res://modules/ShaperTech/polygon/st_polygon_data.gd" id="11_8yyht"]
+[ext_resource type="Script" uid="uid://dndwpiiglyl15" path="res://modules/ShaperTech/polygon/st_polygon_materials.gd" id="12_2rbwa"]
+[ext_resource type="Material" uid="uid://bybcg7lqi5s15" path="res://resources/materials/dungeon/mat_dungeon_floor.tres" id="14_bfhgh"]
+
+[sub_resource type="Resource" id="Resource_55vqo"]
+script = ExtResource("3_apipu")
+geometry_distance = 0.5
+geometry_height = 3.5
+
+[sub_resource type="Resource" id="Resource_4kuvv"]
+script = ExtResource("5_hm8rc")
+front_material = ExtResource("4_2rbwa")
+back_type = 1
+
+[sub_resource type="Resource" id="Resource_8yyht"]
+script = ExtResource("3_apipu")
+geometry_distance = 1.0
+geometry_height = 3.0
+
+[sub_resource type="Resource" id="Resource_2rbwa"]
+script = ExtResource("3_apipu")
+geometry_distance = 3.0
+
+[sub_resource type="Resource" id="Resource_ov1xp"]
+script = ExtResource("3_apipu")
+geometry_distance = 0.5
+geometry_height = 3.5
+
+[sub_resource type="Resource" id="Resource_q67d3"]
+script = ExtResource("3_apipu")
+geometry_distance = 1.0
+geometry_height = 2.0
+
+[sub_resource type="Resource" id="Resource_vdl5l"]
+script = ExtResource("5_hm8rc")
+front_material = ExtResource("4_2rbwa")
+back_type = 1
+
+[sub_resource type="Resource" id="Resource_6878x"]
+script = ExtResource("3_apipu")
+geometry_distance = 3.0
+
+[sub_resource type="Resource" id="Resource_bfhgh"]
+script = ExtResource("3_apipu")
+geometry_distance = 0.5
+geometry_height = 0.5
+
+[sub_resource type="Resource" id="Resource_l2hm8"]
+script = ExtResource("7_ce0yc")
+geometry_distance = 1.0
+
+[sub_resource type="Resource" id="Resource_odf52"]
+script = ExtResource("8_8e65i")
+top_material = ExtResource("14_bfhgh")
+bottom_type = 1
+
+[sub_resource type="Resource" id="Resource_iojvq"]
+script = ExtResource("7_ce0yc")
+geometry_distance = 3.0
+
+[sub_resource type="Resource" id="Resource_gvqmn"]
+script = ExtResource("8_8e65i")
+top_material = ExtResource("9_q67d3")
+bottom_type = 1
+
+[sub_resource type="Resource" id="Resource_ooun3"]
+script = ExtResource("7_ce0yc")
+geometry_distance = 4.0
+
+[sub_resource type="Resource" id="Resource_1kt5v"]
+script = ExtResource("8_8e65i")
+top_type = 1
+bottom_material = ExtResource("10_6878x")
+
+[sub_resource type="Resource" id="Resource_sv1e2"]
+script = ExtResource("11_8yyht")
+geometry_height = 0.5
+
+[sub_resource type="Resource" id="Resource_kq4mo"]
+script = ExtResource("12_2rbwa")
+top_material = ExtResource("14_bfhgh")
+bottom_material = ExtResource("10_6878x")
+sides_material = ExtResource("4_2rbwa")
+
+[node name="DWall2" type="Node2D" unique_id=1411628022]
+script = ExtResource("1_qtoon")
+metadata/_custom_type_script = "uid://d130jmnwxtp6t"
+
+[node name="WallTop1" type="Line2D" parent="." unique_id=1643329804]
+points = PackedVector2Array(-64, -64, -64, -40, -72, -32)
+script = ExtResource("2_36gt6")
+data = SubResource("Resource_55vqo")
+materials = SubResource("Resource_4kuvv")
+metadata/_custom_type_script = "uid://n0afxsq8nmgb"
+
+[node name="WallTop2" type="Line2D" parent="." unique_id=1812060956]
+points = PackedVector2Array(-72, -32, -128, -32)
+script = ExtResource("2_36gt6")
+data = SubResource("Resource_8yyht")
+materials = SubResource("Resource_4kuvv")
+metadata/_custom_type_script = "uid://n0afxsq8nmgb"
+
+[node name="WallTop3" type="Line2D" parent="." unique_id=1498451772]
+points = PackedVector2Array(-128, -32, -160, -32)
+script = ExtResource("2_36gt6")
+data = SubResource("Resource_2rbwa")
+materials = SubResource("Resource_4kuvv")
+metadata/_custom_type_script = "uid://n0afxsq8nmgb"
+
+[node name="WallBottom1" type="Line2D" parent="." unique_id=540272902]
+points = PackedVector2Array(-72, 32, -64, 40, -64, 64)
+script = ExtResource("2_36gt6")
+data = SubResource("Resource_ov1xp")
+materials = SubResource("Resource_4kuvv")
+metadata/_custom_type_script = "uid://n0afxsq8nmgb"
+
+[node name="WallBottom2" type="Line2D" parent="." unique_id=580754057]
+points = PackedVector2Array(-128, 32, -72, 32)
+script = ExtResource("2_36gt6")
+data = SubResource("Resource_8yyht")
+materials = SubResource("Resource_4kuvv")
+metadata/_custom_type_script = "uid://n0afxsq8nmgb"
+
+[node name="WallBottom3" type="Line2D" parent="." unique_id=406762080]
+points = PackedVector2Array(-160, 32, -128, 32)
+script = ExtResource("2_36gt6")
+data = SubResource("Resource_2rbwa")
+materials = SubResource("Resource_4kuvv")
+metadata/_custom_type_script = "uid://n0afxsq8nmgb"
+
+[node name="WallBack1" type="Line2D" parent="." unique_id=1770741976]
+points = PackedVector2Array(-128, -32, -128, 32)
+script = ExtResource("2_36gt6")
+data = SubResource("Resource_q67d3")
+materials = SubResource("Resource_vdl5l")
+metadata/_custom_type_script = "uid://n0afxsq8nmgb"
+
+[node name="WallBack2" type="Line2D" parent="." unique_id=539454853]
+points = PackedVector2Array(-160, -32, -160, 32)
+script = ExtResource("2_36gt6")
+data = SubResource("Resource_6878x")
+materials = SubResource("Resource_4kuvv")
+metadata/_custom_type_script = "uid://n0afxsq8nmgb"
+
+[node name="WallFront1" type="Line2D" parent="." unique_id=876239132]
+points = PackedVector2Array(-64, -40, -64, 40)
+script = ExtResource("2_36gt6")
+data = SubResource("Resource_bfhgh")
+materials = SubResource("Resource_4kuvv")
+metadata/_custom_type_script = "uid://n0afxsq8nmgb"
+
+[node name="Floor1" type="Polygon2D" parent="." unique_id=611431205]
+color = Color(0, 0.631805, 0.7175781, 1)
+polygon = PackedVector2Array(-128, -32, -72, -32, -64, -40, -64, 40, -72, 32, -128, 32)
+script = ExtResource("6_hm8rc")
+data = SubResource("Resource_l2hm8")
+materials = SubResource("Resource_odf52")
+metadata/_custom_type_script = "uid://dpw5ny0i8ukc2"
+
+[node name="Floor2" type="Polygon2D" parent="." unique_id=1414020731]
+color = Color(0, 0.631805, 0.7175781, 1)
+polygon = PackedVector2Array(-160, -32, -128, -32, -128, 32, -160, 32)
+script = ExtResource("6_hm8rc")
+data = SubResource("Resource_iojvq")
+materials = SubResource("Resource_gvqmn")
+metadata/_custom_type_script = "uid://dpw5ny0i8ukc2"
+
+[node name="Ceiling1" type="Polygon2D" parent="." unique_id=238730388]
+color = Color(0, 0.631805, 0.7175781, 1)
+polygon = PackedVector2Array(-160, -32, -72, -32, -64, -40, -64, 40, -72, 32, -160, 32)
+script = ExtResource("6_hm8rc")
+data = SubResource("Resource_ooun3")
+materials = SubResource("Resource_1kt5v")
+metadata/_custom_type_script = "uid://dpw5ny0i8ukc2"
+
+[node name="Poly1" type="Polygon2D" parent="." unique_id=814915577]
+polygon = PackedVector2Array(-64, -64, -48, -64, -48, 64, -64, 64)
+script = ExtResource("10_tgprl")
+data = SubResource("Resource_sv1e2")
+materials = SubResource("Resource_kq4mo")
+metadata/_custom_type_script = "uid://4axabfx3yfs7"

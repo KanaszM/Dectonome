@@ -9,7 +9,7 @@ const MISC_GRID_128X_256X_1: CompressedTexture2D = preload(
 #endregion
 
 #region Textures
-const TXT_GLASS_1: CompressedTexture2D = preload("res://assets/textures/txt_glass_1.png")
-const TXT_GLASS_2: CompressedTexture2D = preload("res://assets/textures/txt_glass_2.png")
-const TXT_GLASS_3: CompressedTexture2D = preload("res://assets/textures/txt_glass_3.png")
+const TXT_GLASS_1: CompressedTexture2D = preload("res://assets/textures/glass/txt_glass_1.png")
+const TXT_GLASS_2: CompressedTexture2D = preload("res://assets/textures/glass/txt_glass_2.png")
+const TXT_GLASS_3: CompressedTexture2D = preload("res://assets/textures/glass/txt_glass_3.png")
 #endregion

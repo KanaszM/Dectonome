@@ -1,0 +1,363 @@
+[gd_scene format=3 uid="uid://crvfgicmqm60t"]
+
+[ext_resource type="PackedScene" uid="uid://cpthtnltps7hi" path="res://map/segment/map_segment.tscn" id="1_gqvms"]
+[ext_resource type="Script" uid="uid://py4x5dfy7byj" path="res://map/segments/dungeon/straight/crypt/a.gd" id="2_l0hgs"]
+[ext_resource type="Script" uid="uid://dpw5ny0i8ukc2" path="res://modules/ShaperTech/floor/st_floor.gd" id="3_4t4am"]
+[ext_resource type="Script" uid="uid://d130jmnwxtp6t" path="res://modules/ShaperTech/st_container.gd" id="3_gwveu"]
+[ext_resource type="Script" uid="uid://dr1ed3y8qk0km" path="res://modules/ShaperTech/floor/st_floor_data.gd" id="4_ckpxe"]
+[ext_resource type="Script" uid="uid://boobh3vpfjm53" path="res://modules/ShaperTech/floor/st_floor_materials.gd" id="5_f60mf"]
+[ext_resource type="Script" uid="uid://n0afxsq8nmgb" path="res://modules/ShaperTech/wall/st_wall.gd" id="6_madoy"]
+[ext_resource type="Script" uid="uid://cvkedpsyp3ryc" path="res://modules/ShaperTech/wall/st_wall_data.gd" id="7_drqsb"]
+[ext_resource type="Material" uid="uid://bybcg7lqi5s15" path="res://resources/materials/dungeon/mat_dungeon_floor.tres" id="7_madoy"]
+[ext_resource type="Script" uid="uid://c0irn1576ymdb" path="res://modules/ShaperTech/wall/st_wall_materials.gd" id="8_gwveu"]
+[ext_resource type="Material" uid="uid://cpyq0f2rmvr7t" path="res://resources/materials/dungeon/mat_dungeon_ceiling.tres" id="8_l8aa4"]
+[ext_resource type="Material" uid="uid://dm783anjhbueo" path="res://resources/materials/dungeon/mat_dungeon_wall.tres" id="11_luicj"]
+[ext_resource type="StyleBox" uid="uid://dawljf7oy5mg0" path="res://resources/styles/style_map_segment_size_indicator.tres" id="12_drqsb"]
+[ext_resource type="Shader" uid="uid://btlcbyrt72yor" path="res://resources/shader/falling_dust.gdshader" id="14_l8aa4"]
+
+[sub_resource type="Resource" id="Resource_l8aa4"]
+script = ExtResource("4_ckpxe")
+
+[sub_resource type="Resource" id="Resource_luicj"]
+script = ExtResource("5_f60mf")
+top_material = ExtResource("7_madoy")
+bottom_type = 1
+
+[sub_resource type="Resource" id="Resource_fa4dr"]
+script = ExtResource("4_ckpxe")
+geometry_distance = 8.0
+
+[sub_resource type="Resource" id="Resource_gblmi"]
+script = ExtResource("5_f60mf")
+top_type = 1
+bottom_material = ExtResource("8_l8aa4")
+
+[sub_resource type="Resource" id="Resource_4t4am"]
+script = ExtResource("7_drqsb")
+geometry_height = 8.0
+
+[sub_resource type="Resource" id="Resource_ckpxe"]
+script = ExtResource("8_gwveu")
+front_material = ExtResource("11_luicj")
+back_type = 1
+
+[sub_resource type="Resource" id="Resource_kask4"]
+script = ExtResource("7_drqsb")
+geometry_height = 8.0
+collision_enabled = false
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8bh2y"]
+render_priority = 0
+shader = ExtResource("14_l8aa4")
+shader_parameter/dust_color = Color(0, 0, 0, 1)
+shader_parameter/columns = 20.0
+shader_parameter/appearance_chance = 0.3
+shader_parameter/appearance_interval = 12.0
+shader_parameter/fall_duration = 1.80300007912273
+shader_parameter/plume_width = 0.40000000596046
+shader_parameter/turbulence = 1.0
+shader_parameter/seed = 0.0
+
+[sub_resource type="Resource" id="Resource_y03hp"]
+script = ExtResource("8_gwveu")
+override_apply_to_front = true
+override_apply_to_back = true
+override_material = SubResource("ShaderMaterial_8bh2y")
+override_tile_horizontal = false
+override_tile_vertical = false
+
+[node name="MapSegment" unique_id=373582551 instance=ExtResource("1_gqvms")]
+script = ExtResource("2_l0hgs")
+
+[node name="Components" type="Node2D" parent="." index="2" unique_id=1761931862]
+unique_name_in_owner = true
+rotation = 3.1415927
+script = ExtResource("3_gwveu")
+metadata/_custom_type_script = "uid://d130jmnwxtp6t"
+
+[node name="Floor" type="Polygon2D" parent="Components" index="0" unique_id=148347147]
+color = Color(1, 1, 1, 0.5058824)
+polygon = PackedVector2Array(-128, -384, 128, -384, 128, 384, -128, 384)
+script = ExtResource("3_4t4am")
+data = SubResource("Resource_l8aa4")
+materials = SubResource("Resource_luicj")
+metadata/_custom_type_script = "uid://dpw5ny0i8ukc2"
+
+[node name="Ceiling" type="Polygon2D" parent="Components" index="1" unique_id=1561152771]
+color = Color(1, 1, 1, 0.5058824)
+polygon = PackedVector2Array(-128, -384, 128, -384, 128, 384, -128, 384)
+script = ExtResource("3_4t4am")
+data = SubResource("Resource_fa4dr")
+materials = SubResource("Resource_gblmi")
+metadata/_custom_type_script = "uid://dpw5ny0i8ukc2"
+
+[node name="WallRight1" type="Line2D" parent="Components" index="2" unique_id=1287661703]
+points = PackedVector2Array(128, 384, 128.00002, 191.99998)
+script = ExtResource("6_madoy")
+data = SubResource("Resource_4t4am")
+materials = SubResource("Resource_ckpxe")
+metadata/_custom_type_script = "uid://n0afxsq8nmgb"
+
+[node name="WallRight2" type="Line2D" parent="Components" index="3" unique_id=664824093]
+points = PackedVector2Array(127.999985, -192.00002, 127.99997, -384)
+script = ExtResource("6_madoy")
+data = SubResource("Resource_4t4am")
+materials = SubResource("Resource_ckpxe")
+metadata/_custom_type_script = "uid://n0afxsq8nmgb"
+
+[node name="SizeIndicators" type="Node2D" parent="Components" index="4" unique_id=843976300]
+
+[node name="SizeIndicatorObjectA1" type="Panel" parent="Components/SizeIndicators" index="0" unique_id=980620254]
+offset_top = 192.0
+offset_right = 128.0
+offset_bottom = 320.0
+theme_override_styles/panel = ExtResource("12_drqsb")
+
+[node name="IndicatorObjectA1" type="Marker2D" parent="Components/SizeIndicators/SizeIndicatorObjectA1" index="0" unique_id=1883820036]
+unique_name_in_owner = true
+position = Vector2(64, 64)
+
+[node name="SizeIndicatorObjectA2" type="Panel" parent="Components/SizeIndicators" index="1" unique_id=945401113]
+offset_top = -320.0
+offset_right = 128.0
+offset_bottom = -192.0
+theme_override_styles/panel = ExtResource("12_drqsb")
+
+[node name="IndicatorObjectA2" type="Marker2D" parent="Components/SizeIndicators/SizeIndicatorObjectA2" index="0" unique_id=1540088914]
+unique_name_in_owner = true
+position = Vector2(64, 64)
+
+[node name="SizeIndicatorObjectB" type="Panel" parent="Components/SizeIndicators" index="2" unique_id=1548519821]
+offset_top = -192.0
+offset_right = 128.0
+offset_bottom = 192.0
+theme_override_styles/panel = ExtResource("12_drqsb")
+
+[node name="IndicatorObjectB" type="Marker2D" parent="Components/SizeIndicators/SizeIndicatorObjectB" index="0" unique_id=7646267]
+unique_name_in_owner = true
+position = Vector2(64, 192)
+
+[node name="SizeIndicatorObjectC1" type="Panel" parent="Components/SizeIndicators" index="3" unique_id=1616322150]
+offset_left = -127.999985
+offset_top = -384.0
+offset_right = 1.5258789e-05
+offset_bottom = -256.0
+theme_override_styles/panel = ExtResource("12_drqsb")
+
+[node name="IndicatorObjectC1" type="Marker2D" parent="Components/SizeIndicators/SizeIndicatorObjectC1" index="0" unique_id=1463062495]
+unique_name_in_owner = true
+position = Vector2(64, 64)
+
+[node name="SizeIndicatorObjectC2" type="Panel" parent="Components/SizeIndicators" index="4" unique_id=1783476245]
+offset_left = -128.0
+offset_top = -256.0
+offset_bottom = -128.00002
+theme_override_styles/panel = ExtResource("12_drqsb")
+
+[node name="IndicatorObjectC2" type="Marker2D" parent="Components/SizeIndicators/SizeIndicatorObjectC2" index="0" unique_id=1686397288]
+unique_name_in_owner = true
+position = Vector2(64, 64)
+
+[node name="SizeIndicatorObjectC3" type="Panel" parent="Components/SizeIndicators" index="5" unique_id=229017706]
+offset_left = -127.999985
+offset_top = -127.999985
+offset_right = 1.5258789e-05
+theme_override_styles/panel = ExtResource("12_drqsb")
+
+[node name="IndicatorObjectC3" type="Marker2D" parent="Components/SizeIndicators/SizeIndicatorObjectC3" index="0" unique_id=2021790531]
+unique_name_in_owner = true
+position = Vector2(64, 64)
+
+[node name="SizeIndicatorObjectC4" type="Panel" parent="Components/SizeIndicators" index="6" unique_id=282668654]
+offset_left = -127.99998
+offset_right = 1.5258789e-05
+offset_bottom = 128.0
+theme_override_styles/panel = ExtResource("12_drqsb")
+
+[node name="IndicatorObjectC4" type="Marker2D" parent="Components/SizeIndicators/SizeIndicatorObjectC4" index="0" unique_id=810383763]
+unique_name_in_owner = true
+position = Vector2(64, 64)
+
+[node name="SizeIndicatorObjectC5" type="Panel" parent="Components/SizeIndicators" index="7" unique_id=1700156601]
+offset_left = -128.0
+offset_top = 128.0
+offset_right = 1.5258789e-05
+offset_bottom = 256.0
+theme_override_styles/panel = ExtResource("12_drqsb")
+
+[node name="IndicatorObjectC5" type="Marker2D" parent="Components/SizeIndicators/SizeIndicatorObjectC5" index="0" unique_id=1603465564]
+unique_name_in_owner = true
+position = Vector2(64, 64)
+
+[node name="SizeIndicatorObjectC6" type="Panel" parent="Components/SizeIndicators" index="8" unique_id=1045699200]
+offset_left = -127.999985
+offset_top = 256.0
+offset_right = 3.0517578e-05
+offset_bottom = 384.0
+theme_override_styles/panel = ExtResource("12_drqsb")
+
+[node name="IndicatorObjectC6" type="Marker2D" parent="Components/SizeIndicators/SizeIndicatorObjectC6" index="0" unique_id=926698539]
+unique_name_in_owner = true
+position = Vector2(64, 64)
+
+[node name="SizeIndicatorObjectD1" type="Panel" parent="Components/SizeIndicators" index="9" unique_id=1358753879]
+offset_left = -127.999985
+offset_top = -384.0
+offset_right = 1.5258789e-05
+offset_bottom = -256.0
+theme_override_styles/panel = ExtResource("12_drqsb")
+
+[node name="IndicatorObjectD1" type="Marker2D" parent="Components/SizeIndicators/SizeIndicatorObjectD1" index="0" unique_id=502563776]
+unique_name_in_owner = true
+position = Vector2(64, 64)
+
+[node name="SizeIndicatorObjectD2" type="Panel" parent="Components/SizeIndicators" index="10" unique_id=1572961998]
+offset_left = -128.0
+offset_top = -256.0
+offset_bottom = -128.00002
+theme_override_styles/panel = ExtResource("12_drqsb")
+
+[node name="IndicatorObjectD2" type="Marker2D" parent="Components/SizeIndicators/SizeIndicatorObjectD2" index="0" unique_id=958365832]
+unique_name_in_owner = true
+position = Vector2(64, 64)
+
+[node name="SizeIndicatorObjectD3" type="Panel" parent="Components/SizeIndicators" index="11" unique_id=1811852436]
+offset_left = -127.999985
+offset_top = -127.999985
+offset_right = 1.5258789e-05
+theme_override_styles/panel = ExtResource("12_drqsb")
+
+[node name="IndicatorObjectD3" type="Marker2D" parent="Components/SizeIndicators/SizeIndicatorObjectD3" index="0" unique_id=643865920]
+unique_name_in_owner = true
+position = Vector2(64, 64)
+
+[node name="SizeIndicatorObjectD4" type="Panel" parent="Components/SizeIndicators" index="12" unique_id=1357280702]
+offset_left = -127.99998
+offset_right = 1.5258789e-05
+offset_bottom = 128.0
+theme_override_styles/panel = ExtResource("12_drqsb")
+
+[node name="IndicatorObjectD4" type="Marker2D" parent="Components/SizeIndicators/SizeIndicatorObjectD4" index="0" unique_id=643313335]
+unique_name_in_owner = true
+position = Vector2(64, 64)
+
+[node name="SizeIndicatorObjectD5" type="Panel" parent="Components/SizeIndicators" index="13" unique_id=1074284873]
+offset_left = -128.0
+offset_top = 128.0
+offset_right = 1.5258789e-05
+offset_bottom = 256.0
+theme_override_styles/panel = ExtResource("12_drqsb")
+
+[node name="IndicatorObjectD5" type="Marker2D" parent="Components/SizeIndicators/SizeIndicatorObjectD5" index="0" unique_id=998029282]
+unique_name_in_owner = true
+position = Vector2(64, 64)
+
+[node name="SizeIndicatorObjectD6" type="Panel" parent="Components/SizeIndicators" index="14" unique_id=225043677]
+offset_left = -127.999985
+offset_top = 256.0
+offset_right = 3.0517578e-05
+offset_bottom = 384.0
+theme_override_styles/panel = ExtResource("12_drqsb")
+
+[node name="IndicatorObjectD6" type="Marker2D" parent="Components/SizeIndicators/SizeIndicatorObjectD6" index="0" unique_id=1875542298]
+unique_name_in_owner = true
+position = Vector2(64, 64)
+
+[node name="SizeIndicatorObjectD7" type="Panel" parent="Components/SizeIndicators" index="15" unique_id=1000956246]
+offset_top = -192.0
+offset_right = 128.00002
+offset_bottom = -64.0
+theme_override_styles/panel = ExtResource("12_drqsb")
+
+[node name="IndicatorObjectD7" type="Marker2D" parent="Components/SizeIndicators/SizeIndicatorObjectD7" index="0" unique_id=147019059]
+unique_name_in_owner = true
+position = Vector2(64, 64)
+
+[node name="SizeIndicatorObjectD8" type="Panel" parent="Components/SizeIndicators" index="16" unique_id=1122932453]
+offset_top = -64.0
+offset_right = 128.00002
+offset_bottom = 64.0
+theme_override_styles/panel = ExtResource("12_drqsb")
+
+[node name="IndicatorObjectD8" type="Marker2D" parent="Components/SizeIndicators/SizeIndicatorObjectD8" index="0" unique_id=2008805604]
+unique_name_in_owner = true
+position = Vector2(64, 64)
+
+[node name="SizeIndicatorObjectD9" type="Panel" parent="Components/SizeIndicators" index="17" unique_id=86785317]
+offset_top = 64.0
+offset_right = 128.00002
+offset_bottom = 192.0
+theme_override_styles/panel = ExtResource("12_drqsb")
+
+[node name="IndicatorObjectD9" type="Marker2D" parent="Components/SizeIndicators/SizeIndicatorObjectD9" index="0" unique_id=872524626]
+unique_name_in_owner = true
+position = Vector2(64, 64)
+
+[node name="SizeIndicatorObjectD10" type="Panel" parent="Components/SizeIndicators" index="18" unique_id=1105425422]
+offset_top = -192.0
+offset_right = 128.00002
+offset_bottom = -64.0
+theme_override_styles/panel = ExtResource("12_drqsb")
+
+[node name="IndicatorObjectD10" type="Marker2D" parent="Components/SizeIndicators/SizeIndicatorObjectD10" index="0" unique_id=1976680465]
+unique_name_in_owner = true
+position = Vector2(64, 64)
+
+[node name="SizeIndicatorObjectD11" type="Panel" parent="Components/SizeIndicators" index="19" unique_id=1581509863]
+offset_top = -64.0
+offset_right = 128.00002
+offset_bottom = 64.0
+theme_override_styles/panel = ExtResource("12_drqsb")
+
+[node name="IndicatorObjectD11" type="Marker2D" parent="Components/SizeIndicators/SizeIndicatorObjectD11" index="0" unique_id=1329095266]
+unique_name_in_owner = true
+position = Vector2(64, 64)
+
+[node name="SizeIndicatorObjectD12" type="Panel" parent="Components/SizeIndicators" index="20" unique_id=1382564525]
+offset_top = 64.0
+offset_right = 128.00002
+offset_bottom = 192.0
+theme_override_styles/panel = ExtResource("12_drqsb")
+
+[node name="IndicatorObjectD12" type="Marker2D" parent="Components/SizeIndicators/SizeIndicatorObjectD12" index="0" unique_id=1596006748]
+unique_name_in_owner = true
+position = Vector2(64, 64)
+
+[node name="STWall" type="Line2D" parent="Components" index="5" unique_id=1551243216]
+points = PackedVector2Array(-128, 0, 80, -104)
+script = ExtResource("6_madoy")
+data = SubResource("Resource_kask4")
+materials = SubResource("Resource_y03hp")
+metadata/_custom_type_script = "uid://n0afxsq8nmgb"
+
+[node name="STWall2" type="Line2D" parent="Components" index="6" unique_id=1364758199]
+position = Vector2(0, -80)
+points = PackedVector2Array(-128, 0, 104, 64)
+script = ExtResource("6_madoy")
+data = SubResource("Resource_kask4")
+materials = SubResource("Resource_y03hp")
+metadata/_custom_type_script = "uid://n0afxsq8nmgb"
+
+[node name="STWall3" type="Line2D" parent="Components" index="7" unique_id=1716854826]
+position = Vector2(88, -176)
+points = PackedVector2Array(-184, 56, 0, 0)
+script = ExtResource("6_madoy")
+data = SubResource("Resource_kask4")
+materials = SubResource("Resource_y03hp")
+metadata/_custom_type_script = "uid://n0afxsq8nmgb"
+
+[node name="STWall4" type="Line2D" parent="Components" index="8" unique_id=415784623]
+position = Vector2(104, 80)
+points = PackedVector2Array(-208, -72, 0, 0)
+script = ExtResource("6_madoy")
+data = SubResource("Resource_kask4")
+materials = SubResource("Resource_y03hp")
+metadata/_custom_type_script = "uid://n0afxsq8nmgb"
+
+[node name="STWall5" type="Line2D" parent="Components" index="9" unique_id=1935711640]
+position = Vector2(24, 200)
+points = PackedVector2Array(-128, 0, 64, 64)
+script = ExtResource("6_madoy")
+data = SubResource("Resource_kask4")
+materials = SubResource("Resource_y03hp")
+metadata/_custom_type_script = "uid://n0afxsq8nmgb"

@@ -1,0 +1,129 @@
+[gd_scene format=3 uid="uid://b5kstqhwcgwga"]
+
+[ext_resource type="Script" uid="uid://d130jmnwxtp6t" path="res://modules/ShaperTech/st_container.gd" id="1_yvax8"]
+[ext_resource type="Script" uid="uid://4axabfx3yfs7" path="res://modules/ShaperTech/polygon/st_polygon.gd" id="2_r8vds"]
+[ext_resource type="Script" uid="uid://65nx72dnfg35" path="res://modules/ShaperTech/polygon/st_polygon_data.gd" id="3_rsw5t"]
+[ext_resource type="Material" path="res://resources/materials/dungeon/mat_dungeon_recess.tres" id="4_yvax8"]
+[ext_resource type="Script" uid="uid://dndwpiiglyl15" path="res://modules/ShaperTech/polygon/st_polygon_materials.gd" id="5_1fvjc"]
+[ext_resource type="Material" path="res://resources/materials/dungeon/mat_dungeon_wall.tres" id="6_r8vds"]
+[ext_resource type="Material" uid="uid://bybcg7lqi5s15" path="res://resources/materials/dungeon/mat_dungeon_floor.tres" id="7_rsw5t"]
+
+[sub_resource type="Resource" id="Resource_gquam"]
+script = ExtResource("3_rsw5t")
+geometry_height = 0.5
+
+[sub_resource type="Resource" id="Resource_rre8u"]
+script = ExtResource("5_1fvjc")
+top_material = ExtResource("7_rsw5t")
+bottom_material = ExtResource("4_yvax8")
+sides_material = ExtResource("6_r8vds")
+
+[sub_resource type="Resource" id="Resource_s75me"]
+script = ExtResource("3_rsw5t")
+geometry_distance = 0.5
+geometry_height = 0.5
+
+[sub_resource type="Resource" id="Resource_fdg6c"]
+script = ExtResource("3_rsw5t")
+geometry_distance = 1.0
+geometry_height = 0.5
+
+[sub_resource type="Resource" id="Resource_o3ipl"]
+script = ExtResource("3_rsw5t")
+geometry_distance = 1.5
+geometry_height = 0.5
+
+[sub_resource type="Resource" id="Resource_tkyyf"]
+script = ExtResource("3_rsw5t")
+geometry_distance = 2.0
+geometry_height = 0.5
+
+[sub_resource type="Resource" id="Resource_iyvvf"]
+script = ExtResource("3_rsw5t")
+geometry_distance = 2.5
+geometry_height = 0.5
+
+[sub_resource type="Resource" id="Resource_dmxko"]
+script = ExtResource("3_rsw5t")
+geometry_distance = 3.0
+geometry_height = 0.5
+
+[sub_resource type="Resource" id="Resource_cj8am"]
+script = ExtResource("3_rsw5t")
+geometry_distance = 3.5
+geometry_height = 0.5
+
+[node name="AStaircase1" type="Node2D" unique_id=755953032]
+script = ExtResource("1_yvax8")
+metadata/_custom_type_script = "uid://d130jmnwxtp6t"
+
+[node name="Step1" type="Polygon2D" parent="." unique_id=1089587309]
+color = Color(1, 1, 1, 0.46500003)
+polygon = PackedVector2Array(-64, 64, -64, 48, 64, 48, 64, 64)
+script = ExtResource("2_r8vds")
+data = SubResource("Resource_gquam")
+materials = SubResource("Resource_rre8u")
+metadata/_custom_type_script = "uid://4axabfx3yfs7"
+
+[node name="Step2" type="Polygon2D" parent="." unique_id=634521324]
+position = Vector2(0, -16)
+color = Color(1, 1, 1, 0.46500003)
+polygon = PackedVector2Array(-64, 64, -64, 48, 64, 48, 64, 64)
+script = ExtResource("2_r8vds")
+data = SubResource("Resource_s75me")
+materials = SubResource("Resource_rre8u")
+metadata/_custom_type_script = "uid://4axabfx3yfs7"
+
+[node name="Step3" type="Polygon2D" parent="." unique_id=208376545]
+position = Vector2(0, -32)
+color = Color(1, 1, 1, 0.46500003)
+polygon = PackedVector2Array(-64, 64, -64, 48, 64, 48, 64, 64)
+script = ExtResource("2_r8vds")
+data = SubResource("Resource_fdg6c")
+materials = SubResource("Resource_rre8u")
+metadata/_custom_type_script = "uid://4axabfx3yfs7"
+
+[node name="Step4" type="Polygon2D" parent="." unique_id=1121546183]
+position = Vector2(0, -48)
+color = Color(1, 1, 1, 0.46500003)
+polygon = PackedVector2Array(-64, 64, -64, 48, 64, 48, 64, 64)
+script = ExtResource("2_r8vds")
+data = SubResource("Resource_o3ipl")
+materials = SubResource("Resource_rre8u")
+metadata/_custom_type_script = "uid://4axabfx3yfs7"
+
+[node name="Step5" type="Polygon2D" parent="." unique_id=2118806739]
+position = Vector2(0, -64)
+color = Color(1, 1, 1, 0.46500003)
+polygon = PackedVector2Array(-64, 64, -64, 48, 64, 48, 64, 64)
+script = ExtResource("2_r8vds")
+data = SubResource("Resource_tkyyf")
+materials = SubResource("Resource_rre8u")
+metadata/_custom_type_script = "uid://4axabfx3yfs7"
+
+[node name="Step6" type="Polygon2D" parent="." unique_id=643553974]
+position = Vector2(0, -80)
+color = Color(1, 1, 1, 0.46500003)
+polygon = PackedVector2Array(-64, 64, -64, 48, 64, 48, 64, 64)
+script = ExtResource("2_r8vds")
+data = SubResource("Resource_iyvvf")
+materials = SubResource("Resource_rre8u")
+metadata/_custom_type_script = "uid://4axabfx3yfs7"
+
+[node name="Step7" type="Polygon2D" parent="." unique_id=121041805]
+position = Vector2(0, -96)
+color = Color(1, 1, 1, 0.46500003)
+polygon = PackedVector2Array(-64, 64, -64, 48, 64, 48, 64, 64)
+script = ExtResource("2_r8vds")
+data = SubResource("Resource_dmxko")
+materials = SubResource("Resource_rre8u")
+metadata/_custom_type_script = "uid://4axabfx3yfs7"
+
+[node name="Step8" type="Polygon2D" parent="." unique_id=946961934]
+position = Vector2(0, -112)
+color = Color(1, 1, 1, 0.46500003)
+polygon = PackedVector2Array(-64, 64, -64, 48, 64, 48, 64, 64)
+script = ExtResource("2_r8vds")
+data = SubResource("Resource_cj8am")
+materials = SubResource("Resource_rre8u")
+metadata/_custom_type_script = "uid://4axabfx3yfs7"

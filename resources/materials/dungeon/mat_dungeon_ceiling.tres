@@ -1,0 +1,21 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cpyq0f2rmvr7t"]
+
+[ext_resource type="Texture2D" uid="uid://ca2qvlx6f666i" path="res://assets/textures/dungeon/ceiling/txt_dungeon_ceiling_base_color.svg" id="1"]
+[ext_resource type="Texture2D" uid="uid://cogma5gupab7a" path="res://assets/textures/dungeon/ceiling/txt_dungeon_ceiling_ambient_occlusion.svg" id="2"]
+[ext_resource type="Texture2D" uid="uid://dsr2uafmy3323" path="res://assets/textures/dungeon/ceiling/txt_dungeon_ceiling_height.svg" id="3"]
+[ext_resource type="Texture2D" uid="uid://bvs3krdqte2r2" path="res://assets/textures/dungeon/ceiling/txt_dungeon_ceiling_metallic.svg" id="4"]
+[ext_resource type="Texture2D" uid="uid://bctmfxjqof5si" path="res://assets/textures/dungeon/ceiling/txt_dungeon_ceiling_normal.svg" id="5"]
+[ext_resource type="Material" path="res://resources/materials/shaders/mat_wall_spiders.tres" id="5_afqbo"]
+[ext_resource type="Texture2D" uid="uid://vo2mkk40wl3" path="res://assets/textures/dungeon/ceiling/txt_dungeon_ceiling_roughness.svg" id="6"]
+
+[resource]
+next_pass = ExtResource("5_afqbo")
+albedo_texture = ExtResource("1")
+metallic_texture = ExtResource("4")
+roughness_texture = ExtResource("6")
+normal_enabled = true
+normal_texture = ExtResource("5")
+ao_enabled = true
+ao_texture = ExtResource("2")
+heightmap_enabled = true
+heightmap_texture = ExtResource("3")

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>Dungeon vaulted ceiling - roughness</title>
+  <defs>
+    <g id="panel" fill="none">
+      <path d="M56 25Q256 82 456 25 M84 53Q256 105 428 53 M119 89Q256 135 393 89 M159 129Q256 169 353 129" stroke="#e9e9e9" stroke-width="3"/>
+      <path d="M120 43l9 1 4-2 M306 35l12 2 M194 83l8 3 6-1 M278 119l11 1 M220 152l7 2" stroke="#dedede" stroke-width="1.5"/>
+    </g>
+    <path id="ribs" d="M-512 -512L1024 1024 M-512 0L512 1024 M0 -512L1024 512 M-512 512L512 -512 M1024 -512L-512 1024 M0 1024L1024 0"/>
+    <g id="rib-joints" fill="none">
+      <path d="M55 73L73 55 M119 137L137 119 M183 201L201 183 M439 457L457 439 M375 393L393 375 M311 329L329 311"/>
+      <path d="M439 55L457 73 M375 119L393 137 M311 183L329 201 M55 439L73 457 M119 375L137 393 M183 311L201 329"/>
+    </g>
+  </defs>
+  <rect width="512" height="512" fill="#d2d2d2"/>
+  <use href="#panel"/><use href="#panel" transform="rotate(90 256 256)"/><use href="#panel" transform="rotate(180 256 256)"/><use href="#panel" transform="rotate(270 256 256)"/>
+  <use href="#ribs" fill="none" stroke="#e5e5e5" stroke-width="38"/>
+  <use href="#ribs" fill="none" stroke="#c6c6c6" stroke-width="20"/>
+  <use href="#rib-joints" stroke="#e6e6e6" stroke-width="2"/>
+  <circle cx="256" cy="256" r="28" fill="#e5e5e5"/>
+  <circle cx="256" cy="256" r="23" fill="#bfbfbf"/>
+  <circle cx="256" cy="256" r="16" fill="#cecece"/>
+</svg>

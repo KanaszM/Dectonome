@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://bg6h3a0gv1gph"]
+
+[ext_resource type="Script" uid="uid://d130jmnwxtp6t" path="res://modules/ShaperTech/st_container.gd" id="1_b4re7"]
+[ext_resource type="Script" uid="uid://4axabfx3yfs7" path="res://modules/ShaperTech/polygon/st_polygon.gd" id="3_ua7gr"]
+[ext_resource type="Script" uid="uid://65nx72dnfg35" path="res://modules/ShaperTech/polygon/st_polygon_data.gd" id="4_l7aeg"]
+[ext_resource type="Script" uid="uid://dndwpiiglyl15" path="res://modules/ShaperTech/polygon/st_polygon_materials.gd" id="5_efaf6"]
+[ext_resource type="Material" path="res://resources/materials/dungeon/mat_dungeon_wall.tres" id="5_fxv7t"]
+
+[sub_resource type="Resource" id="Resource_3ocbq"]
+script = ExtResource("4_l7aeg")
+geometry_height = 8.0
+
+[sub_resource type="Resource" id="Resource_ukad5"]
+script = ExtResource("5_efaf6")
+top_type = 1
+bottom_type = 1
+sides_material = ExtResource("5_fxv7t")
+
+[node name="AColumn1" type="Node2D" unique_id=58158972]
+script = ExtResource("1_b4re7")
+metadata/_custom_type_script = "uid://d130jmnwxtp6t"
+
+[node name="Poly1" type="Polygon2D" parent="." unique_id=460901814]
+color = Color(1, 1, 1, 0.46500003)
+polygon = PackedVector2Array(-64, 64, -64, -64, 64, -64, 64, 64)
+script = ExtResource("3_ua7gr")
+data = SubResource("Resource_3ocbq")
+materials = SubResource("Resource_ukad5")
+metadata/_custom_type_script = "uid://4axabfx3yfs7"

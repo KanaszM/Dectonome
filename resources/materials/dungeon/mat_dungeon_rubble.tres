@@ -1,0 +1,20 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cu4ej4cuwvijn"]
+
+[ext_resource type="Texture2D" uid="uid://cfauuay7o2j5c" path="res://assets/textures/dungeon/rubble/txt_dungeon_rubble_base_color.svg" id="1"]
+[ext_resource type="Texture2D" uid="uid://byfslhploqvmk" path="res://assets/textures/dungeon/rubble/txt_dungeon_rubble_ambient_occlusion.svg" id="2"]
+[ext_resource type="Texture2D" uid="uid://ccar7adgafuna" path="res://assets/textures/dungeon/rubble/txt_dungeon_rubble_height.svg" id="3"]
+[ext_resource type="Texture2D" uid="uid://mq0n57qgpopx" path="res://assets/textures/dungeon/rubble/txt_dungeon_rubble_metallic.svg" id="4"]
+[ext_resource type="Texture2D" uid="uid://coexh861tgwxi" path="res://assets/textures/dungeon/rubble/txt_dungeon_rubble_normal.svg" id="5"]
+[ext_resource type="Texture2D" uid="uid://b6x3mrlygrly4" path="res://assets/textures/dungeon/rubble/txt_dungeon_rubble_roughness.svg" id="6"]
+
+[resource]
+albedo_texture = ExtResource("1")
+metallic_texture = ExtResource("4")
+roughness_texture = ExtResource("6")
+normal_enabled = true
+normal_texture = ExtResource("5")
+ao_enabled = true
+ao_texture = ExtResource("2")
+heightmap_enabled = true
+heightmap_texture = ExtResource("3")
+uv1_scale = Vector3(2, 2, 2)

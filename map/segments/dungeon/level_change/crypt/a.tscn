@@ -1,0 +1,105 @@
+[gd_scene format=3 uid="uid://bmsuptyx0jeu8"]
+
+[ext_resource type="PackedScene" uid="uid://cpthtnltps7hi" path="res://map/segment/map_segment.tscn" id="1_ufos7"]
+[ext_resource type="Script" uid="uid://dpw5ny0i8ukc2" path="res://modules/ShaperTech/floor/st_floor.gd" id="2_d2q2o"]
+[ext_resource type="Script" uid="uid://dr1ed3y8qk0km" path="res://modules/ShaperTech/floor/st_floor_data.gd" id="3_qkqev"]
+[ext_resource type="Script" uid="uid://boobh3vpfjm53" path="res://modules/ShaperTech/floor/st_floor_materials.gd" id="4_t7gsq"]
+[ext_resource type="Script" uid="uid://n0afxsq8nmgb" path="res://modules/ShaperTech/wall/st_wall.gd" id="5_1cnii"]
+[ext_resource type="Script" uid="uid://cvkedpsyp3ryc" path="res://modules/ShaperTech/wall/st_wall_data.gd" id="6_q8gt5"]
+[ext_resource type="Script" uid="uid://c0irn1576ymdb" path="res://modules/ShaperTech/wall/st_wall_materials.gd" id="7_kvsaf"]
+[ext_resource type="Script" uid="uid://4axabfx3yfs7" path="res://modules/ShaperTech/polygon/st_polygon.gd" id="8_co23n"]
+[ext_resource type="Script" uid="uid://65nx72dnfg35" path="res://modules/ShaperTech/polygon/st_polygon_data.gd" id="9_5cii0"]
+[ext_resource type="Script" uid="uid://dndwpiiglyl15" path="res://modules/ShaperTech/polygon/st_polygon_materials.gd" id="10_7ljmb"]
+[ext_resource type="Script" uid="uid://cu82hhgh2qcw6" path="res://modules/ShaperTech/slope/st_slope.gd" id="11_jb2sv"]
+[ext_resource type="Script" uid="uid://dj6dvcco373mk" path="res://modules/ShaperTech/slope/st_slope_data.gd" id="12_bn0n8"]
+[ext_resource type="Script" uid="uid://bqajsprseo2fn" path="res://modules/ShaperTech/slope/st_slope_materials.gd" id="13_l2jm1"]
+
+[sub_resource type="Resource" id="Resource_4xqji"]
+script = ExtResource("3_qkqev")
+collision_enabled = true
+
+[sub_resource type="Resource" id="Resource_20e7p"]
+script = ExtResource("4_t7gsq")
+top_modulate = Color(0.56757814, 0.56757814, 0.56757814, 1)
+bottom_type = 2
+
+[sub_resource type="Resource" id="Resource_lsunw"]
+script = ExtResource("6_q8gt5")
+geometry_height = 20.0
+collision_enabled = true
+
+[sub_resource type="Resource" id="Resource_68q37"]
+script = ExtResource("7_kvsaf")
+front_modulate = Color(0.8144531, 0.8144531, 0.8144531, 1)
+back_type = 2
+
+[sub_resource type="Resource" id="Resource_81s7g"]
+script = ExtResource("9_5cii0")
+geometry_height = 0.5
+
+[sub_resource type="Resource" id="Resource_apd6e"]
+script = ExtResource("10_7ljmb")
+bottom_type = 2
+
+[sub_resource type="Resource" id="Resource_ee0n5"]
+script = ExtResource("12_bn0n8")
+geometry_height = 10.0
+geometry_width = 8.0
+geometry_curve_value = 1.0
+geometry_corner_left = 0.305
+collision_enabled = true
+
+[sub_resource type="Resource" id="Resource_icoxv"]
+script = ExtResource("13_l2jm1")
+back_enabled = true
+
+[node name="MapSegment" unique_id=1135585066 instance=ExtResource("1_ufos7")]
+modulate = Color(0.8679688, 1, 0, 1)
+
+[node name="Floor" type="Polygon2D" parent="." index="2" unique_id=913560762]
+polygon = PackedVector2Array(-128, -384, 128, -384, 128, 384, -128, 384)
+script = ExtResource("2_d2q2o")
+data = SubResource("Resource_4xqji")
+materials = SubResource("Resource_20e7p")
+metadata/_custom_type_script = "uid://dpw5ny0i8ukc2"
+
+[node name="WallLeft" type="Line2D" parent="." index="3" unique_id=1732388166]
+points = PackedVector2Array(-128, -384, -128, 384)
+default_color = Color(0, 0, 0, 1)
+script = ExtResource("5_1cnii")
+data = SubResource("Resource_lsunw")
+materials = SubResource("Resource_68q37")
+metadata/_custom_type_script = "uid://n0afxsq8nmgb"
+
+[node name="WallRight2" type="Line2D" parent="." index="4" unique_id=2126897606]
+position = Vector2(0, -384)
+points = PackedVector2Array(128, 768, 128, 0)
+default_color = Color(0, 0, 0, 1)
+script = ExtResource("5_1cnii")
+data = SubResource("Resource_lsunw")
+materials = SubResource("Resource_68q37")
+metadata/_custom_type_script = "uid://n0afxsq8nmgb"
+
+[node name="BumpFront" type="Polygon2D" parent="." index="5" unique_id=1897721867]
+color = Color(0, 0, 0, 1)
+polygon = PackedVector2Array(-128, -384, 128, -384, 128, -368, -128, -368)
+script = ExtResource("8_co23n")
+data = SubResource("Resource_81s7g")
+materials = SubResource("Resource_apd6e")
+metadata/_custom_type_script = "uid://4axabfx3yfs7"
+
+[node name="BumpBack" type="Polygon2D" parent="." index="6" unique_id=381231498]
+color = Color(0, 0, 0, 1)
+polygon = PackedVector2Array(-128, 368, 128, 368, 128, 384, -128, 384)
+script = ExtResource("8_co23n")
+data = SubResource("Resource_81s7g")
+materials = SubResource("Resource_apd6e")
+metadata/_custom_type_script = "uid://4axabfx3yfs7"
+
+[node name="Slope" type="Line2D" parent="." index="8" unique_id=1653144219]
+points = PackedVector2Array(0, 376, 0, -384)
+default_color = Color(0, 0, 0, 1)
+script = ExtResource("11_jb2sv")
+data = SubResource("Resource_ee0n5")
+materials = SubResource("Resource_icoxv")
+metadata/_custom_type_script = "uid://cu82hhgh2qcw6"

@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://ks8u46gge10m"]
+
+[ext_resource type="Script" uid="uid://d130jmnwxtp6t" path="res://modules/ShaperTech/st_container.gd" id="1_2b1lv"]
+[ext_resource type="Script" uid="uid://n0afxsq8nmgb" path="res://modules/ShaperTech/wall/st_wall.gd" id="2_ageml"]
+[ext_resource type="Script" uid="uid://cvkedpsyp3ryc" path="res://modules/ShaperTech/wall/st_wall_data.gd" id="3_wbxy2"]
+[ext_resource type="Material" path="res://resources/materials/dungeon/mat_dungeon_wall.tres" id="4_ageml"]
+[ext_resource type="Script" uid="uid://c0irn1576ymdb" path="res://modules/ShaperTech/wall/st_wall_materials.gd" id="5_333ib"]
+
+[sub_resource type="Resource" id="Resource_ov1xp"]
+script = ExtResource("3_wbxy2")
+geometry_distance = 4.0
+geometry_height = 4.0
+
+[sub_resource type="Resource" id="Resource_4kuvv"]
+script = ExtResource("5_333ib")
+front_material = ExtResource("4_ageml")
+back_type = 1
+
+[node name="CWall1" type="Node2D" unique_id=1411628022]
+script = ExtResource("1_2b1lv")
+metadata/_custom_type_script = "uid://d130jmnwxtp6t"
+
+[node name="Wall1" type="Line2D" parent="." unique_id=540272902]
+points = PackedVector2Array(-64, -64, -64, 64)
+script = ExtResource("2_ageml")
+data = SubResource("Resource_ov1xp")
+materials = SubResource("Resource_4kuvv")
+metadata/_custom_type_script = "uid://n0afxsq8nmgb"

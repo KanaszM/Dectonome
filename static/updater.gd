@@ -21,6 +21,8 @@ var _update_idx: int
 
 var _print_info_enabled: bool
 var _print_warnings_enabled: bool
+
+var _current_update_step: Callable
 #endregion
 
 #region Public Methods
@@ -73,17 +75,9 @@ func proceed(message: String = "") -> void:
 		
 		return
 	
-	var update_step: Callable = _update_steps[_update_idx]
-	
-	if _print_info_enabled:
-		print("\t%s%s :: %d / %d" % [
-			update_step.get_method().trim_prefix(DEFAULT_UPDATE_STEP_PREFIX).capitalize(),
-			("" if message.is_empty() else (" > %s" % message)),
-			_update_idx + 1,
-			_update_steps_size
-			])
-	
-	update_step.call()
+	_current_update_step = _update_steps[_update_idx]
+	_print_info_message(message)
+	_current_update_step.call()
 
 
 func proceed_or_abort(state: bool, error_message: String = DEFAULT_ERROR_MESSAGE) -> void:
@@ -130,4 +124,18 @@ func _init(
 		
 		_is_valid = true
 		enable_process(false)
+
+
+func _print_info_message(message: String, block_on_empty_message: bool = false) -> void:
+	var message_is_empty: bool = message.is_empty()
+	
+	if not _print_info_enabled or (block_on_empty_message and message_is_empty):
+		return
+	
+	print("\t%s%s :: %d / %d" % [
+		_current_update_step.get_method().trim_prefix(DEFAULT_UPDATE_STEP_PREFIX).capitalize(),
+		("" if message_is_empty else (" > %s" % message)),
+		_update_idx + 1,
+		_update_steps_size
+		])
 #endregion
