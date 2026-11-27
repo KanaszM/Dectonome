@@ -39,3 +39,14 @@ unique_name_in_owner = true
 
 [node name="PlayerContainer" type="Node3D" parent="." unique_id=2068731213]
 unique_name_in_owner = true
+
+[node name="UIContainer" type="Control" parent="." unique_id=1690357805]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+mouse_behavior_recursive = 2

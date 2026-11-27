@@ -7,6 +7,7 @@ const DEFAULT_ERROR_MESSAGE: String = "Update failed!"
 
 #region Signals
 signal updated(state: bool)
+signal proceeded
 #endregion
 
 #region Private Methods
@@ -17,12 +18,12 @@ var _origin: Node
 
 var _update_steps: Array[Callable]
 var _update_steps_size: int
+var _update_steps_names: Dictionary[int, String]
 var _update_idx: int
+var _wait_process_frames: bool
 
 var _print_info_enabled: bool
 var _print_warnings_enabled: bool
-
-var _current_update_step: Callable
 #endregion
 
 #region Public Methods
@@ -63,6 +64,10 @@ func abort(error_message: String = DEFAULT_ERROR_MESSAGE) -> void:
 
 func proceed(message: String = "") -> void:
 	_update_idx += 1
+	proceeded.emit()
+	
+	if _wait_process_frames:
+		await _origin.get_tree().process_frame
 	
 	if _update_idx == _update_steps_size:
 		if _print_info_enabled:
@@ -75,9 +80,8 @@ func proceed(message: String = "") -> void:
 		
 		return
 	
-	_current_update_step = _update_steps[_update_idx]
 	_print_info_message(message)
-	_current_update_step.call()
+	_update_steps[_update_idx].call()
 
 
 func proceed_or_abort(state: bool, error_message: String = DEFAULT_ERROR_MESSAGE) -> void:
@@ -97,6 +101,22 @@ func enable_process(state: bool) -> void:
 
 func is_updating() -> bool:
 	return _is_updating
+
+
+func get_update_steps_count() -> int:
+	return _update_steps_size
+
+
+func get_current_update_index() -> int:
+	return _update_idx
+
+
+func get_update_step_name(idx: int) -> String:
+	return _update_steps_names[idx] if idx in _update_steps_names else ""
+
+
+func get_current_update_step_name() -> String:
+	return get_update_step_name(_update_idx)
 #endregion
 
 #region Private Methods
@@ -105,6 +125,7 @@ func _init(
 	update_steps: Array[Callable],
 	print_info_enabled: bool = false,
 	print_warnings_enabled: bool = true,
+	wait_process_frames: bool = false,
 	) -> void:
 		if origin == null:
 			push_error("Origin reference not provided!")
@@ -118,9 +139,15 @@ func _init(
 		
 		_update_steps = update_steps
 		_update_steps_size = update_steps.size()
+		_wait_process_frames = wait_process_frames
 		
 		_print_info_enabled = print_info_enabled
 		_print_warnings_enabled = print_warnings_enabled
+		
+		for idx: int in _update_steps_size:
+			var method: StringName = _update_steps[idx].get_method()
+			
+			_update_steps_names[idx] = method.trim_prefix(DEFAULT_UPDATE_STEP_PREFIX).capitalize()
 		
 		_is_valid = true
 		enable_process(false)
@@ -133,7 +160,7 @@ func _print_info_message(message: String, block_on_empty_message: bool = false) 
 		return
 	
 	print("\t%s%s :: %d / %d" % [
-		_current_update_step.get_method().trim_prefix(DEFAULT_UPDATE_STEP_PREFIX).capitalize(),
+		_update_steps_names[_update_idx],
 		("" if message_is_empty else (" > %s" % message)),
 		_update_idx + 1,
 		_update_steps_size

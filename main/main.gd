@@ -6,6 +6,7 @@ class_name Main extends Node
 
 @onready var map_segments_container := %MapSegmentsContainer as Node3D
 @onready var player_container := %PlayerContainer as Node3D
+@onready var ui_container := %UIContainer as Control
 #endregion
 
 #region Private Methods
@@ -13,6 +14,7 @@ func _ready() -> void:
 	Global.main = self
 	Global.map_segments_container = map_segments_container
 	Global.player_container = player_container
+	Global.ui_container = ui_container
 	
 	var session_data: SessionData = SessionData.new()
 	

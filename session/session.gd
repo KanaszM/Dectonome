@@ -12,7 +12,7 @@ signal reset_completed(state: bool)
 	_update_step_reset_remove_active_map_segments,
 	_update_step_reset_add_active_map_segments,
 	_update_step_reset_add_player,
-	], true, true)
+	], true, true, true)
 #endregion
 
 #region Public Variables
@@ -21,15 +21,29 @@ var data: SessionData
 
 #region Private Variables
 var _segment_add_count: int
+var _ui_scene_session_reset: UISceneSessionReset
 #endregion
 
 #region Public Methods
 func reset(data_override: SessionData = null) -> void:
+	var func_on_updater_reset_proceeded: Callable = func() -> void:
+		var update_step_name: String = (
+			updater_reset.get_current_update_step_name().trim_prefix("Reset ")
+			)
+		
+		_ui_scene_session_reset.increment_main_progress_current_value()
+		_ui_scene_session_reset.set_main_progress_text(update_step_name)
+	
 	var func_on_finished: Callable = func(state: bool, error_message: String = "") -> void:
 		if not state and not error_message.is_empty():
 			push_error(error_message)
 		
-		reset_completed.emit(state)
+		var func_on_ui_current_scene_removed: Callable = func() -> void:
+			updater_reset.proceeded.disconnect(func_on_updater_reset_proceeded)
+			reset_completed.emit(state)
+		
+		UI.current_scene_removed.connect(func_on_ui_current_scene_removed, CONNECT_ONE_SHOT)
+		UI.remove_current_scene()
 	
 	reset_requested.emit()
 	
@@ -45,14 +59,25 @@ func reset(data_override: SessionData = null) -> void:
 			func_on_finished.call(false, "No session data was provided!")
 			return
 	
-	updater_reset.updated.connect(func_on_finished, CONNECT_ONE_SHOT)
-	updater_reset.start()
+	var func_on_ui_current_scene_changed: Callable = func(state: bool, _type: UIScene.Type) -> void:
+		if not state:
+			return
+		
+		_ui_scene_session_reset = UI.get_current_scene() as UISceneSessionReset
+		_ui_scene_session_reset.set_main_progress_max_value(updater_reset.get_update_steps_count())
+		_ui_scene_session_reset.set_main_progress_text(updater_reset.get_current_update_step_name())
+		
+		updater_reset.proceeded.connect(func_on_updater_reset_proceeded)
+		updater_reset.updated.connect(func_on_finished, CONNECT_ONE_SHOT)
+		updater_reset.start()
+	
+	UI.current_scene_changed.connect(func_on_ui_current_scene_changed)
+	UI.replace_current_scene(UIScene.Type.SESSION_RESET)
 #endregion
 
 #region Private Methods (Reset Updater)
 func _update_step_reset_initialization() -> void:
 	_segment_add_count = 0
-	
 	updater_reset.proceed()
 
 
@@ -88,6 +113,7 @@ func _update_step_reset_add_active_map_segments() -> void:
 		if index > data.map_index + 2:
 			map_segment.visible = false
 		
+		_ui_scene_session_reset.increment_sub_progress_current_value()
 		_segment_add_count += 1
 		
 		if _segment_add_count == data.map_size:
@@ -97,7 +123,10 @@ func _update_step_reset_add_active_map_segments() -> void:
 		updater_reset.abort("Map size cannot be lower than: %d!" % Map.MIN_SEGMENTS_COUNT)
 		return
 	
+	_ui_scene_session_reset.set_sub_progress_max_value(data.map_size)
+	
 	for index: int in data.map_size:
+		await get_tree().process_frame
 		Map.add_segment(
 			Map.SegmentType.STRAIGHT, data.map_index + index, func_on_map_segment_added
 			)
