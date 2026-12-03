@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://dwdt1n8ymwbbt"]
+
+[ext_resource type="PackedScene" uid="uid://c6grovnk0ukwa" path="res://map/preset/map_preset.tscn" id="1_nu3oy"]
+
+[node name="MapPreset" unique_id=253987151 instance=ExtResource("1_nu3oy")]

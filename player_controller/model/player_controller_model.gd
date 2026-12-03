@@ -1,0 +1,1 @@
+class_name PlayerControllerModel extends Node3D

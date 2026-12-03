@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://bpli40n1bbb88"]
+
+[ext_resource type="Script" uid="uid://dd42xlarpk1c2" path="res://player_controller/model/player_controller_model.gd" id="1_6alfk"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_body"]
+radius = 0.45
+height = 1.95
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_body"]
+albedo_color = Color(0.2, 0.6, 1, 1)
+
+[sub_resource type="PrismMesh" id="PrismMesh_h00al"]
+
+[node name="PlayerControllerModel" type="Node3D" unique_id=1565283416]
+script = ExtResource("1_6alfk")
+
+[node name="TempCapsule" type="MeshInstance3D" parent="." unique_id=525363933]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.975, 0)
+mesh = SubResource("CapsuleMesh_body")
+surface_material_override/0 = SubResource("StandardMaterial3D_body")
+
+[node name="TempDirection" type="MeshInstance3D" parent="." unique_id=625872941]
+transform = Transform3D(9.17129e-16, -3.4969112e-08, 0.3, -0.48000002, -3.496911e-08, 0, 2.0981467e-08, -0.80000013, -1.3113418e-08, -2.9802322e-08, 1.475, -0.4)
+mesh = SubResource("PrismMesh_h00al")
+surface_material_override/0 = SubResource("StandardMaterial3D_body")

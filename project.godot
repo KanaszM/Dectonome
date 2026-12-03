@@ -11,18 +11,16 @@ config_version=5
 [application]
 
 config/name="Dectonome"
-run/main_scene="uid://das160cg0j7sx"
+run/main_scene="uid://dstguwmoabhfd"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 boot_splash/show_image=false
 
 [autoload]
 
-Global="*uid://b8khj0kgrh7po"
-Hub="*uid://6vm5bc8pdq5o"
-Map="*uid://moj5cxx0v11y"
-Player="*uid://bg5mnw875g148"
-Session="*uid://did0orkrgi20l"
-UI="*uid://b7xpnrpww0rfx"
+Hub="*uid://brgbenm4u2bmr"
+Session="*uid://bxyx345yyg8ok"
+Map="*uid://cyok8whfs2bgc"
+Player="*uid://8q8bb3k8kii4"
 
 [display]
 
@@ -117,16 +115,6 @@ fps_release_mouse={
 "events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":77,"key_label":0,"unicode":109,"location":0,"echo":false,"script":null)
 ]
 }
-
-[layer_names]
-
-3d_physics/layer_1="Hit Box"
-3d_physics/layer_2="Cursor"
-3d_physics/layer_3="Entity Cursor Detector"
-
-[physics]
-
-3d/physics_engine="GodotPhysics3D"
 
 [rendering]
 

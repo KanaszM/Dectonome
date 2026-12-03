@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://b2q8fw8icqyux"]
+
+[ext_resource type="Script" uid="uid://dv824oq6uu7sw" path="res://map/environment/map_environment.gd" id="1_olqmq"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_olqmq"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_or4vr"]
+sky_material = SubResource("ProceduralSkyMaterial_olqmq")
+
+[sub_resource type="Environment" id="Environment_dyv1e"]
+sky = SubResource("Sky_or4vr")
+tonemap_mode = 3
+tonemap_exposure = 0.75
+glow_enabled = true
+glow_intensity = 1.0
+glow_bloom = 0.5
+
+[node name="MapEnvironment" type="Node3D" unique_id=1810887253]
+script = ExtResource("1_olqmq")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1283302435]
+unique_name_in_owner = true
+environment = SubResource("Environment_dyv1e")

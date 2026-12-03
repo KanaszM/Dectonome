@@ -1,52 +1,12 @@
-[gd_scene format=3 uid="uid://das160cg0j7sx"]
+[gd_scene format=3 uid="uid://dstguwmoabhfd"]
 
-[ext_resource type="Script" uid="uid://clq6mrv8o7wf2" path="res://main/main.gd" id="1_53q0u"]
+[ext_resource type="Script" uid="uid://ct6u77qedceyv" path="res://main/main.gd" id="1_53q0u"]
 
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_oiqf5"]
-sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
-ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
-
-[sub_resource type="Sky" id="Sky_umuqd"]
-sky_material = SubResource("ProceduralSkyMaterial_oiqf5")
-
-[sub_resource type="Environment" id="Environment_gnrkr"]
-background_mode = 1
-background_color = Color(0.47070313, 0.47070313, 0.47070313, 1)
-background_energy_multiplier = 10.0
-sky = SubResource("Sky_umuqd")
-tonemap_mode = 3
-ssao_enabled = true
-ssao_radius = 1.5
-glow_enabled = true
-glow_intensity = 0.25
-glow_bloom = 0.2
-fog_enabled = true
-fog_light_color = Color(0.19257814, 0.19257814, 0.19257814, 1)
-fog_light_energy = 0.0
-fog_density = 0.25
-adjustment_enabled = true
-adjustment_brightness = 1.25
-
-[node name="Main" type="Node" unique_id=787998671]
+[node name="Main" type="Node" unique_id=1004312622]
 script = ExtResource("1_53q0u")
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=638888795]
-unique_name_in_owner = true
-environment = SubResource("Environment_gnrkr")
-
-[node name="MapSegmentsContainer" type="Node3D" parent="." unique_id=2054568484]
+[node name="MapPresetContainer" type="Node3D" parent="." unique_id=1234238035]
 unique_name_in_owner = true
 
-[node name="PlayerContainer" type="Node3D" parent="." unique_id=2068731213]
+[node name="PlayerControllerContainer" type="Node3D" parent="." unique_id=1457700026]
 unique_name_in_owner = true
-
-[node name="UIContainer" type="Control" parent="." unique_id=1690357805]
-unique_name_in_owner = true
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 1
-mouse_behavior_recursive = 2
