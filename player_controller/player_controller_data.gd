@@ -13,14 +13,18 @@ class_name PlayerControllerData extends Resource
 
 @export_subgroup("Cursor", "exterior_cursor_")
 @export var exterior_cursor_enabled: bool = true
-@export_flags_3d_physics var exterior_cursor_collision_mask: int = 1
-@export_range(
-	0.001, 1000.0, 0.001, "or_greater", "suffix:m"
-	) var exterior_cursor_max_interact_radius: float = 3.0
-@export var exterior_cursor_keyboard_movement_enabled: bool = true
-@export var exterior_cursor_keyboard_move_speed: float = 6.0
-@export var exterior_cursor_keyboard_move_left: StringName = &"ui_left"
-@export var exterior_cursor_keyboard_move_right: StringName = &"ui_right"
-@export var exterior_cursor_keyboard_move_forward: StringName = &"ui_up"
-@export var exterior_cursor_keyboard_move_backward: StringName = &"ui_down"
+@export_range(0.001, 1000.0, 0.001, "or_greater") var exterior_cursor_radius: float = 3.0
+@export_range(0.0, 1.0, 0.001) var exterior_cursor_smoothing: float = 0.25
+
+@export_subgroup("Cursor/Keyboard", "exterior_cursor_keyboard_")
+@export var exterior_cursor_keyboard_enabled: bool = true
+@export_range(0.0, 10.0, 0.001, "or_greater") var exterior_cursor_keyboard_speed: float = 6.0
+
+@export_subgroup("Cursor/Keyboard/Input", "exterior_cursor_keyboard_input_")
+@export var exterior_cursor_keyboard_input_left: StringName = &"ui_left"
+@export var exterior_cursor_keyboard_input_right: StringName = &"ui_right"
+@export var exterior_cursor_keyboard_input_forward: StringName = &"ui_up"
+@export var exterior_cursor_keyboard_input_backward: StringName = &"ui_down"
+@export var exterior_cursor_keyboard_input_up: StringName = &"ui_page_up"
+@export var exterior_cursor_keyboard_input_down: StringName = &"ui_page_down"
 #endregion

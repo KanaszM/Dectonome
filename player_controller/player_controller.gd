@@ -41,7 +41,7 @@ func update() -> void:
 		if controller_data == null:
 			controller_data = PlayerControllerData.new()
 		
-		cursor.update()
+		cursor.update(controller_data)
 	
 	updated.connect(func_on_updated, CONNECT_ONE_SHOT)
 	super.update()
@@ -72,6 +72,9 @@ func apply_game_mode(mode: Session.GameMode, instant: bool = false) -> void:
 	_current_game_mode = mode
 	model.visible = not target_perspective
 	cursor.visible = not target_perspective and controller_data.exterior_cursor_enabled
+	
+	if cursor.visible:
+		cursor.reset_position()
 	
 	if camera_rig.pose_transition_finished.is_connected(_on_pose_transition_finished):
 		camera_rig.pose_transition_finished.disconnect(_on_pose_transition_finished)
@@ -107,21 +110,16 @@ func _physics_process(delta: float) -> void:
 	if _current_game_mode != Session.GameMode.EXTERIOR:
 		return
 	
-	if not controller_data.exterior_cursor_enabled:
-		return
-	
 	cursor.apply_physics_process(
 		delta,
 		)
 	
-	var direction: Vector3 = cursor.global_position - model.global_position
+	var movement_direction: Vector3 = Vector3(velocity.x, 0.0, velocity.z)
 	
-	direction.y = 0.0
-	
-	if direction.is_zero_approx():
+	if movement_direction.is_zero_approx():
 		return
 	
-	model.basis = Basis.looking_at(direction, Vector3.UP)
+	model.basis = Basis.looking_at(movement_direction, Vector3.UP)
 
 
 func _on_pose_transition_finished(target_perspective: bool) -> void:
