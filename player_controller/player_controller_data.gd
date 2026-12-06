@@ -31,6 +31,9 @@ class_name PlayerControllerData extends Resource
 @export var exterior_cursor_keyboard_input_backward: StringName = &"ui_down"
 @export var exterior_cursor_keyboard_input_up: StringName = &"ui_page_up"
 @export var exterior_cursor_keyboard_input_down: StringName = &"ui_page_down"
+
+@export_subgroup("Model", "exterior_model_")
+@export_range(0.0, 50.0, 0.001, "or_greater") var exterior_model_turn_speed: float = 10.0
 #endregion
 
 #region Public Variables

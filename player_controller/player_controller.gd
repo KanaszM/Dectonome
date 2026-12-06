@@ -44,6 +44,7 @@ func update() -> void:
 			controller_data = PlayerControllerData.new()
 		
 		cursor.update(controller_data)
+		model.update(self)
 	
 	updated.connect(func_on_updated, CONNECT_ONE_SHOT)
 	super.update()
@@ -117,7 +118,10 @@ func _physics_process(delta: float) -> void:
 	if movement_direction.is_zero_approx():
 		return
 	
-	model.basis = Basis.looking_at(movement_direction, Vector3.UP)
+	var target_basis: Basis = Basis.looking_at(movement_direction, Vector3.UP)
+	var turn_weight: float = 1.0 - exp(-maxf(0.0, controller_data.exterior_model_turn_speed) * delta)
+	
+	model.basis = model.basis.slerp(target_basis, turn_weight)
 
 
 func _set_camera_projection(target_perspective: bool) -> void:

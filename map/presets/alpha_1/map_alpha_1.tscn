@@ -50,7 +50,7 @@ geometry_height_scale = 6.0
 
 [sub_resource type="Resource" id="Resource_4rk31"]
 script = ExtResource("21_mqkx8")
-geometry_distance = 13.0
+geometry_distance = 12.5
 collision_enabled = false
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_flio5"]

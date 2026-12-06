@@ -28,3 +28,5 @@ mesh = SubResource("PrismMesh_h00al")
 surface_material_override/0 = SubResource("StandardMaterial3D_body")
 
 [node name="Mannequin" parent="." unique_id=2018984167 instance=ExtResource("2_rqhmf")]
+unique_name_in_owner = true
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 0.25)
