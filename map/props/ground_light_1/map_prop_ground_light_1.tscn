@@ -1,0 +1,150 @@
+[gd_scene format=3 uid="uid://3hfvviqwu4cj"]
+
+[ext_resource type="Script" uid="uid://b5ww8n7bktw8m" path="res://map/props/ground_light_1/map_prop_ground_light_1.gd" id="1_qhwhd"]
+[ext_resource type="Script" uid="uid://cjb8v4v5ck0as" path="res://modules/ShaperTech/classes/st_anchor_3d.gd" id="2_22jj2"]
+[ext_resource type="Script" uid="uid://ckpw7478egxhe" path="res://map/animator/map_animator_wind.gd" id="2_y45q5"]
+[ext_resource type="Texture2D" uid="uid://ojrf1d72n456" path="res://modules/ShaperTech/resources/textures/st_txt_default.png" id="3_n77kt"]
+[ext_resource type="Script" uid="uid://4axabfx3yfs7" path="res://modules/ShaperTech/polygon/st_polygon.gd" id="4_02d25"]
+[ext_resource type="Script" uid="uid://65nx72dnfg35" path="res://modules/ShaperTech/polygon/st_polygon_data.gd" id="5_y45q5"]
+[ext_resource type="Script" uid="uid://dndwpiiglyl15" path="res://modules/ShaperTech/polygon/st_polygon_materials.gd" id="7_n77kt"]
+[ext_resource type="Texture2D" uid="uid://btrg0vsxytd3k" path="res://resources/textures/pattern/txt_pattern_22.png" id="8_y45q5"]
+[ext_resource type="Script" uid="uid://cu82hhgh2qcw6" path="res://modules/ShaperTech/slope/st_slope.gd" id="10_dpwfo"]
+[ext_resource type="Script" uid="uid://dj6dvcco373mk" path="res://modules/ShaperTech/slope/st_slope_data.gd" id="11_uo684"]
+[ext_resource type="Script" uid="uid://bqajsprseo2fn" path="res://modules/ShaperTech/slope/st_slope_materials.gd" id="12_2wmje"]
+
+[sub_resource type="Resource" id="Resource_02d25"]
+script = ExtResource("5_y45q5")
+geometry_distance = 2.0
+geometry_height = 0.15
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_idlf1"]
+albedo_color = Color(0, 0.9372549, 1, 1)
+emission_enabled = true
+emission = Color(0, 0.9372549, 1, 1)
+emission_energy_multiplier = 3.5
+
+[sub_resource type="Resource" id="Resource_dpwfo"]
+script = ExtResource("7_n77kt")
+override_apply_to_top = true
+override_apply_to_bottom = true
+override_apply_to_sides = true
+override_material = SubResource("StandardMaterial3D_idlf1")
+
+[sub_resource type="Resource" id="Resource_idlf1"]
+script = ExtResource("5_y45q5")
+geometry_height = 0.1
+
+[sub_resource type="Resource" id="Resource_lxk7k"]
+script = ExtResource("11_uo684")
+geometry_width = 0.1
+geometry_flipped = true
+geometry_curve_value = 0.5
+geometry_curve_segments = 4
+geometry_curve_strength = 5.0
+collision_enabled = false
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2kubw"]
+albedo_color = Color(0.12695313, 0.12695313, 0.12695313, 1)
+albedo_texture = ExtResource("8_y45q5")
+uv1_scale = Vector3(1.5, 1.5, 1.5)
+
+[sub_resource type="Resource" id="Resource_mubkc"]
+script = ExtResource("12_2wmje")
+bottom_enabled = true
+override_apply_to_slope = true
+override_apply_to_sides = true
+override_apply_to_bottom = true
+override_material = SubResource("StandardMaterial3D_2kubw")
+
+[node name="MapPropGroundLight1" type="Node2D" unique_id=1934987832]
+script = ExtResource("1_qhwhd")
+length = 2.0
+metadata/_custom_type_script = "uid://d130jmnwxtp6t"
+
+[node name="AnimatorWind" type="Node" parent="." unique_id=793364402 node_paths=PackedStringArray("node")]
+unique_name_in_owner = true
+script = ExtResource("2_y45q5")
+node = NodePath("../Anchor")
+metadata/_custom_type_script = "uid://ckpw7478egxhe"
+
+[node name="Anchor" type="Node3D" parent="." unique_id=1892471602]
+unique_name_in_owner = true
+script = ExtResource("2_22jj2")
+metadata/_custom_type_script = "uid://cjb8v4v5ck0as"
+
+[node name="Light3D" type="OmniLight3D" parent="Anchor" unique_id=545602736]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 0)
+light_color = Color(0, 0.9372549, 1, 1)
+light_energy = 3.5
+omni_range = 4.0
+
+[node name="PolyLight1" type="Polygon2D" parent="Anchor" unique_id=498863952 node_paths=PackedStringArray("parent_custom_node")]
+unique_name_in_owner = true
+texture_filter = 1
+texture_repeat = 2
+color = Color(0, 0.9372549, 1, 1)
+texture = ExtResource("3_n77kt")
+polygon = PackedVector2Array(-4, -4, 0, -6, 4, -4, 6, 0, 4, 4, 0, 6, -4, 4, -6, 0)
+script = ExtResource("4_02d25")
+data = SubResource("Resource_02d25")
+materials = SubResource("Resource_dpwfo")
+parent_custom_node = NodePath("..")
+metadata/_custom_type_script = "uid://4axabfx3yfs7"
+
+[node name="PolyLight2" type="Polygon2D" parent="Anchor" unique_id=2044382914 node_paths=PackedStringArray("parent_custom_node")]
+unique_name_in_owner = true
+texture_filter = 1
+texture_repeat = 2
+color = Color(0, 0.9372549, 1, 1)
+texture = ExtResource("3_n77kt")
+polygon = PackedVector2Array(-3, -3, 0, -5, 3, -3, 5, 0, 3, 3, 0, 5, -3, 3, -5, 0)
+script = ExtResource("4_02d25")
+data = SubResource("Resource_idlf1")
+materials = SubResource("Resource_dpwfo")
+parent_custom_node = NodePath("..")
+metadata/_custom_type_script = "uid://4axabfx3yfs7"
+
+[node name="Slope1" type="Line2D" parent="Anchor" unique_id=1586920075 node_paths=PackedStringArray("parent_custom_node")]
+unique_name_in_owner = true
+points = PackedVector2Array(5, 5, 1, 1)
+width = 1.0
+default_color = Color(0, 0, 0, 1)
+script = ExtResource("10_dpwfo")
+data = SubResource("Resource_lxk7k")
+materials = SubResource("Resource_mubkc")
+parent_custom_node = NodePath("..")
+metadata/_custom_type_script = "uid://cu82hhgh2qcw6"
+
+[node name="Slope2" type="Line2D" parent="Anchor" unique_id=497081757 node_paths=PackedStringArray("parent_custom_node")]
+unique_name_in_owner = true
+points = PackedVector2Array(-5, -5, -1, -1)
+width = 1.0
+default_color = Color(0, 0, 0, 1)
+script = ExtResource("10_dpwfo")
+data = SubResource("Resource_lxk7k")
+materials = SubResource("Resource_mubkc")
+parent_custom_node = NodePath("..")
+metadata/_custom_type_script = "uid://cu82hhgh2qcw6"
+
+[node name="Slope3" type="Line2D" parent="Anchor" unique_id=579265937 node_paths=PackedStringArray("parent_custom_node")]
+unique_name_in_owner = true
+points = PackedVector2Array(-5, 5, -1, 1)
+width = 1.0
+default_color = Color(0, 0, 0, 1)
+script = ExtResource("10_dpwfo")
+data = SubResource("Resource_lxk7k")
+materials = SubResource("Resource_mubkc")
+parent_custom_node = NodePath("..")
+metadata/_custom_type_script = "uid://cu82hhgh2qcw6"
+
+[node name="Slope4" type="Line2D" parent="Anchor" unique_id=1129677129 node_paths=PackedStringArray("parent_custom_node")]
+unique_name_in_owner = true
+points = PackedVector2Array(5, -5, 1, -1)
+width = 1.0
+default_color = Color(0, 0, 0, 1)
+script = ExtResource("10_dpwfo")
+data = SubResource("Resource_lxk7k")
+materials = SubResource("Resource_mubkc")
+parent_custom_node = NodePath("..")
+metadata/_custom_type_script = "uid://cu82hhgh2qcw6"

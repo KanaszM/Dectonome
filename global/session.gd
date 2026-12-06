@@ -62,7 +62,8 @@ func _update_step_session_reset_change_map_preset() -> void:
 
 func _update_step_session_reset_player_controller() -> void:
 	if data.player_data == null:
-		data.player_data = PlayerControllerData.new()
+		_updater_session_reset.abort("No map PlayerControllerData was provided!")
+		return
 	
 	Player.player_controller_reset_completed.connect(
 		_updater_session_reset.proceed_or_abort, CONNECT_ONE_SHOT

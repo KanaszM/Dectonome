@@ -2,7 +2,7 @@ class_name Updater
 
 #region Constants
 const DEFAULT_UPDATE_STEP_PREFIX: String = "_update_step_"
-const DEFAULT_ERROR_MESSAGE: String = "Update failed!"
+const DEFAULT_ERROR_MESSAGE: String = "Update failed! :: %s"
 #endregion
 
 #region Signals
@@ -48,7 +48,7 @@ func start() -> void:
 	proceed()
 
 
-func abort(error_message: String = DEFAULT_ERROR_MESSAGE) -> void:
+func abort(error_message: String = DEFAULT_ERROR_MESSAGE % _origin) -> void:
 	if not _is_updating:
 		if _print_warnings_enabled:
 			push_warning("Nothing to abort. This updater was not started yet :: %s" % _origin)
@@ -84,7 +84,7 @@ func proceed(message: String = "") -> void:
 	_update_steps[_update_idx].call()
 
 
-func proceed_or_abort(state: bool, error_message: String = DEFAULT_ERROR_MESSAGE) -> void:
+func proceed_or_abort(state: bool, error_message: String = DEFAULT_ERROR_MESSAGE % _origin) -> void:
 	if state:
 		proceed()
 	

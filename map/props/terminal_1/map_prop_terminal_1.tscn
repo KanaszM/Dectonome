@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://d4nikp0ah0na3"]
+
+[ext_resource type="Script" uid="uid://b8narkndy4j3m" path="res://map/props/terminal_1/map_prop_terminal_1.gd" id="1_382ja"]
+
+[node name="MapPropTerminal1" type="Node2D" unique_id=2021698097]
+script = ExtResource("1_382ja")
+metadata/_custom_type_script = "uid://d130jmnwxtp6t"

@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://cqbbsecngp7j6"]
+
+[ext_resource type="Script" uid="uid://m2phweg35fpy" path="res://map/props/force_field_1/map_prop_force_field_1.gd" id="1_bepf4"]
+[ext_resource type="Script" uid="uid://cvkedpsyp3ryc" path="res://modules/ShaperTech/wall/st_wall_data.gd" id="2_r8xat"]
+[ext_resource type="Script" uid="uid://c0irn1576ymdb" path="res://modules/ShaperTech/wall/st_wall_materials.gd" id="3_57cwg"]
+
+[sub_resource type="Resource" id="Resource_r8xat"]
+script = ExtResource("2_r8xat")
+
+[sub_resource type="Resource" id="Resource_57cwg"]
+script = ExtResource("3_57cwg")
+
+[node name="MapPropForceField1" type="Line2D" unique_id=777979200]
+width = 2.0
+default_color = Color(0, 1, 0.98828125, 1)
+script = ExtResource("1_bepf4")
+data = SubResource("Resource_r8xat")
+materials = SubResource("Resource_57cwg")
+pivot_enabled = true
+metadata/_custom_type_script = "uid://n0afxsq8nmgb"

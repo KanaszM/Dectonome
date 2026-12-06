@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://ctpkuc4oxrhp4"]
+
+[ext_resource type="Script" uid="uid://bp1c036eewhu5" path="res://map/props/wall_light_1/map_prop_wall_light_1.gd" id="1_rkxly"]
+[ext_resource type="Texture2D" uid="uid://ojrf1d72n456" path="res://modules/ShaperTech/resources/textures/st_txt_default.png" id="2_tipwd"]
+[ext_resource type="Script" uid="uid://4axabfx3yfs7" path="res://modules/ShaperTech/polygon/st_polygon.gd" id="3_xk2xa"]
+[ext_resource type="Script" uid="uid://65nx72dnfg35" path="res://modules/ShaperTech/polygon/st_polygon_data.gd" id="4_f4dny"]
+[ext_resource type="Script" uid="uid://dndwpiiglyl15" path="res://modules/ShaperTech/polygon/st_polygon_materials.gd" id="5_c00ey"]
+[ext_resource type="Script" uid="uid://cjb8v4v5ck0as" path="res://modules/ShaperTech/classes/st_anchor_3d.gd" id="6_mrbgy"]
+
+[sub_resource type="Resource" id="Resource_8kvw8"]
+script = ExtResource("4_f4dny")
+geometry_height = 1.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rkxly"]
+albedo_color = Color(0.80784315, 0, 1, 1)
+emission_enabled = true
+emission = Color(0.80784315, 0, 1, 1)
+emission_energy_multiplier = 3.5
+
+[sub_resource type="Resource" id="Resource_tipwd"]
+script = ExtResource("5_c00ey")
+override_apply_to_top = true
+override_apply_to_bottom = true
+override_apply_to_sides = true
+override_material = SubResource("StandardMaterial3D_rkxly")
+
+[node name="MapPropWallLight1" type="Node2D" unique_id=728020991]
+script = ExtResource("1_rkxly")
+metadata/_custom_type_script = "uid://d130jmnwxtp6t"
+
+[node name="Light2D" type="Polygon2D" parent="." unique_id=93835862]
+unique_name_in_owner = true
+texture_filter = 1
+texture_repeat = 2
+color = Color(0.80784315, 0, 1, 1)
+texture = ExtResource("2_tipwd")
+polygon = PackedVector2Array(-4, 0, 0, 4, 4, 0)
+script = ExtResource("3_xk2xa")
+data = SubResource("Resource_8kvw8")
+materials = SubResource("Resource_tipwd")
+metadata/_custom_type_script = "uid://4axabfx3yfs7"
+
+[node name="Anchor" type="Node3D" parent="." unique_id=937731758]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+script = ExtResource("6_mrbgy")
+height_offset = 0.75
+metadata/_custom_type_script = "uid://cjb8v4v5ck0as"
+
+[node name="Light3D" type="OmniLight3D" parent="Anchor" unique_id=684378646]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.6)
+light_color = Color(0.80784315, 0, 1, 1)
+light_energy = 3.5
+omni_range = 4.0

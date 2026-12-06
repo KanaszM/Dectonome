@@ -80,14 +80,27 @@ func _update_step_player_controller_reset_add_new_player_controller() -> void:
 		_updater_player_controller_reset.abort("No map preset was added yet!")
 		return
 	
+	var controller_data: FPSControllerData = FPSControllerData.new()
+	
+	controller_data.move_run_enabled = Session.data.player_data.skill_unlocked_running
+	controller_data.jump_enabled = Session.data.player_data.skill_unlocked_jumping
+	
 	_current_player_controller = PlayerController.instantiate(
-		FPSControllerData.new(),
+		controller_data,
 		FPSControllerCameraData.new(),
 		PlayerController.PACK_UID_LOCAL,
 		Session.data.player_data,
 		)
 	
 	if _current_player_controller == null:
+		_updater_player_controller_reset.abort()
+		return
+	
+	var spawn_marker: STMarker = current_map_preset.get_player_spawn_marker(
+		Session.data.map_spawn_id
+		)
+	
+	if spawn_marker == null:
 		_updater_player_controller_reset.abort()
 		return
 	
@@ -100,6 +113,6 @@ func _update_step_player_controller_reset_add_new_player_controller() -> void:
 	_current_player_controller.updated.connect(
 		func_on_current_player_controller_updated, CONNECT_ONE_SHOT
 		)
-	_current_player_controller.position = current_map_preset.marker_player_spawn.get_position_3d()
+	_current_player_controller.position = spawn_marker.get_position_3d()
 	Hub.player_controller_container.add_child(_current_player_controller)
 #endregion

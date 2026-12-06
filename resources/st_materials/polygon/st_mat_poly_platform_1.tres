@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="STPolygonMaterials" format=3 uid="uid://djjmbjle3reev"]
+
+[ext_resource type="Texture2D" uid="uid://cysb8086hsccb" path="res://resources/textures/pattern/txt_pattern_74.png" id="1_0278n"]
+[ext_resource type="Script" uid="uid://dndwpiiglyl15" path="res://modules/ShaperTech/polygon/st_polygon_materials.gd" id="2_jxdo0"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bys22"]
+albedo_color = Color(0, 0.1675781, 0.14064594, 1)
+albedo_texture = ExtResource("1_0278n")
+uv1_scale = Vector3(2, 2, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_i3bow"]
+load_path = "res://.godot/imported/txt_pattern_18.png-07fb3301c686311adeed04d9375182f1.s3tc.ctex"
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pg2sd"]
+albedo_color = Color(0.0004310608, 0.22070313, 0.18508098, 1)
+albedo_texture = SubResource("CompressedTexture2D_i3bow")
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_qmm6u"]
+load_path = "res://.godot/imported/txt_pattern_60.png-e1ef0eaf0aa679bd0be65be534606a99.s3tc.ctex"
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_djl2x"]
+albedo_color = Color(0, 0.1675781, 0.14064594, 1)
+albedo_texture = SubResource("CompressedTexture2D_qmm6u")
+
+[resource]
+script = ExtResource("2_jxdo0")
+top_material = SubResource("StandardMaterial3D_djl2x")
+bottom_material = SubResource("StandardMaterial3D_bys22")
+sides_material = SubResource("StandardMaterial3D_pg2sd")

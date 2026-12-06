@@ -13,7 +13,16 @@ func _ready() -> void:
 	Hub.player_controller_container = player_controller_container
 	
 	# Set proof-of-concept test:
+	var player_data: PlayerControllerData = PlayerControllerData.new()
+	
+	player_data.skill_unlocked_running = true
+	player_data.skill_unlocked_jumping = true
+	
 	Session.data = SessionData.new()
-	Session.data.map_preset_uid = MapPresets.TEST_1
+	Session.data.player_data = player_data
+	
+	Session.data.map_preset_uid = MapPresets.ALPHA_1
+	Session.data.map_spawn_id = 0
+	
 	Session.reset_session()
 #endregion

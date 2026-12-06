@@ -101,7 +101,9 @@ func apply_physics_process(delta: float) -> void:
 	var cursor_xz: Vector2 = Vector2(next_position.x, next_position.z)
 	
 	cursor_xz = player_xz + (cursor_xz - player_xz).limit_length(max_radius)
-	next_position = Vector3(cursor_xz.x, origin_position.y, cursor_xz.y)
+	next_position = Vector3(
+		cursor_xz.x, origin_position.y + _data.exterior_cursor_height_offset, cursor_xz.y
+		)
 	
 	global_position = global_position.lerp(next_position, smoothing)
 	_previous_position = global_position

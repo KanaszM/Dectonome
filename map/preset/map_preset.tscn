@@ -2,8 +2,7 @@
 
 [ext_resource type="Script" uid="uid://5jmx0ycmgoq2" path="res://map/preset/map_preset.gd" id="1_pua41"]
 [ext_resource type="PackedScene" uid="uid://b2q8fw8icqyux" path="res://map/environment/map_environment.tscn" id="2_qmtxa"]
-[ext_resource type="Script" uid="uid://cjb8v4v5ck0as" path="res://modules/ShaperTech/classes/st_anchor_3d.gd" id="3_nd3k3"]
-[ext_resource type="Script" uid="uid://hlml8h02erde" path="res://modules/ShaperTech/classes/st_marker.gd" id="4_0oxnd"]
+[ext_resource type="Script" uid="uid://d130jmnwxtp6t" path="res://modules/ShaperTech/classes/st_container.gd" id="4_sk2ek"]
 
 [node name="MapPreset" type="Node2D" unique_id=253987151]
 script = ExtResource("1_pua41")
@@ -13,12 +12,7 @@ metadata/_custom_type_script = "uid://d130jmnwxtp6t"
 [node name="MapEnvironment" parent="." unique_id=1810887253 instance=ExtResource("2_qmtxa")]
 unique_name_in_owner = true
 
-[node name="Anchor3D" type="Node3D" parent="." unique_id=1797117552]
+[node name="PlayerSpawnMarkers" type="Node2D" parent="." unique_id=672068280]
 unique_name_in_owner = true
-script = ExtResource("3_nd3k3")
-metadata/_custom_type_script = "uid://cjb8v4v5ck0as"
-
-[node name="MarkerPlayerSpawn" type="Node2D" parent="." unique_id=1634193156]
-unique_name_in_owner = true
-script = ExtResource("4_0oxnd")
-metadata/_custom_type_script = "uid://hlml8h02erde"
+script = ExtResource("4_sk2ek")
+metadata/_custom_type_script = "uid://d130jmnwxtp6t"

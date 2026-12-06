@@ -2,6 +2,8 @@ class_name PlayerController extends FPSController
 
 #region Constants
 const PACK_UID_LOCAL: String = "uid://dxo8xx7d1f5yd"
+
+const DEFAULT_CAMERA_RIG_POSITION: Vector3 = Vector3(0.0, 1.7, 0.0)
 #endregion
 
 #region Exports
@@ -80,18 +82,14 @@ func apply_game_mode(mode: Session.GameMode, instant: bool = false) -> void:
 		camera_rig.pose_transition_finished.disconnect(_on_pose_transition_finished)
 	
 	if instant:
-		camera.projection = (
-			Camera3D.PROJECTION_PERSPECTIVE
-			if target_perspective
-			else Camera3D.PROJECTION_ORTHOGONAL
-			)
+		_set_camera_projection(target_perspective)
 		camera.size = controller_data.exterior_camera_orthogonal_size
 		camera_rig.set_pose(target_yaw, target_pitch, target_offset)
 		_apply_input_state(target_perspective)
 		return
 	
 	if target_perspective:
-		camera.projection = Camera3D.PROJECTION_PERSPECTIVE
+		_set_camera_projection(true)
 	
 	camera_rig.data.look_enabled = false
 	movement_requires_mouse_capture = false
@@ -122,9 +120,21 @@ func _physics_process(delta: float) -> void:
 	model.basis = Basis.looking_at(movement_direction, Vector3.UP)
 
 
+func _set_camera_projection(target_perspective: bool) -> void:
+	camera.projection = (
+		Camera3D.PROJECTION_PERSPECTIVE if target_perspective else Camera3D.PROJECTION_ORTHOGONAL
+		)
+	
+	camera_rig.position = DEFAULT_CAMERA_RIG_POSITION if target_perspective else Vector3(
+		0.0,
+		controller_data.exterior_camera_orthogonal_height,
+		controller_data.exterior_camera_orthogonal_height_half,
+		)
+
+
 func _on_pose_transition_finished(target_perspective: bool) -> void:
 	if not target_perspective:
-		camera.projection = Camera3D.PROJECTION_ORTHOGONAL
+		_set_camera_projection(false)
 		camera.size = controller_data.exterior_camera_orthogonal_size
 	
 	_apply_input_state(target_perspective)
