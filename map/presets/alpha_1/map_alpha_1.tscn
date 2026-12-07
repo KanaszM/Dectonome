@@ -10,7 +10,6 @@
 [ext_resource type="Script" uid="uid://dsf7qqo02tpu7" path="res://modules/ShaperTech/terrain/st_terrain.gd" id="7_es7bj"]
 [ext_resource type="Texture2D" uid="uid://ojrf1d72n456" path="res://modules/ShaperTech/resources/textures/st_txt_default.png" id="7_uao6u"]
 [ext_resource type="Script" uid="uid://lwiu3q5nhndu" path="res://modules/ShaperTech/terrain/st_terrain_data.gd" id="8_uao6u"]
-[ext_resource type="Shader" uid="uid://dtljpkufw4qo7" path="res://resources/shaders/spatial/shd_spatial_clouds_1.gdshader" id="10_djl2x"]
 [ext_resource type="PackedScene" uid="uid://3hfvviqwu4cj" path="res://map/props/ground_light_1/map_prop_ground_light_1.tscn" id="10_qmm6u"]
 [ext_resource type="Resource" uid="uid://c3e5c4ry53hfu" path="res://resources/st_materials/polygon/st_mat_poly_base_1.tres" id="11_5nafi"]
 [ext_resource type="Resource" uid="uid://djjmbjle3reev" path="res://resources/st_materials/polygon/st_mat_poly_platform_1.tres" id="14_0jfv5"]
@@ -39,27 +38,6 @@
 [ext_resource type="Script" uid="uid://c0irn1576ymdb" path="res://modules/ShaperTech/wall/st_wall_materials.gd" id="36_1w008"]
 [ext_resource type="Script" uid="uid://cjb8v4v5ck0as" path="res://modules/ShaperTech/classes/st_anchor_3d.gd" id="36_m7h5x"]
 
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_flio5"]
-noise_type = 3
-frequency = 0.0044
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_xctnq"]
-noise = SubResource("FastNoiseLite_flio5")
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_sjbxs"]
-render_priority = 0
-shader = ExtResource("10_djl2x")
-shader_parameter/noise_texture = SubResource("NoiseTexture2D_xctnq")
-shader_parameter/use_custom_texture = 0.0
-shader_parameter/clouds_speed = 24.9999994412
-shader_parameter/clouds_direction = -0.17000000737616
-shader_parameter/clouds_scale = 3.999999910592
-shader_parameter/clouds_cutoff = 0.23999999463552
-shader_parameter/clouds_fuzziness = 0.749999983236
-shader_parameter/clouds_color = Color(0.3372549, 0.2910386, 0.2, 1)
-shader_parameter/transparency = 0.5999999865888
-shader_parameter/edge_fade = 0.1999999955296
-
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_fdm8t"]
 noise_type = 2
 frequency = 0.011
@@ -71,18 +49,6 @@ noise = SubResource("FastNoiseLite_fdm8t")
 script = ExtResource("8_uao6u")
 geometry_starting_height = -1.4
 geometry_height_scale = 6.0
-
-[sub_resource type="Resource" id="Resource_4rk31"]
-script = ExtResource("21_mqkx8")
-geometry_distance = 12.5
-collision_enabled = false
-
-[sub_resource type="Resource" id="Resource_eilkk"]
-script = ExtResource("22_5nafi")
-top_material = SubResource("ShaderMaterial_sjbxs")
-top_tile_horizontal = false
-top_tile_vertical = false
-bottom_type = 1
 
 [sub_resource type="Resource" id="Resource_gtfqs"]
 script = ExtResource("4_23mtd")
@@ -252,8 +218,9 @@ override_material = SubResource("ShaderMaterial_tmvi6")
 [sub_resource type="Resource" id="Resource_djl2x"]
 script = ExtResource("28_i3bow")
 geometry_height = 3.5
+collision_enabled = false
 
-[sub_resource type="Shader" id="Shader_nbfkw"]
+[sub_resource type="Shader" id="Shader_1w008"]
 code = "shader_type spatial;
 
 uniform sampler2D tex : filter_linear;
@@ -317,9 +284,9 @@ void fragment() {
 }
 "
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_vlu68"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_nbfkw"]
 render_priority = 0
-shader = SubResource("Shader_nbfkw")
+shader = SubResource("Shader_1w008")
 shader_parameter/tex = ExtResource("32_8kvw8")
 shader_parameter/tilling = Vector2i(2, 1)
 shader_parameter/modulate_color = Color(0.07450981, 0.76862746, 0.95686275, 0.6392157)
@@ -327,16 +294,16 @@ shader_parameter/emission_energy_multiplier = 4.0
 shader_parameter/rotation_speed = 0.1
 shader_parameter/movement_speed = 0.15
 shader_parameter/max_radius = 1.0
-shader_parameter/min_radius = 0.0
+shader_parameter/min_radius = 1.0
 shader_parameter/translation = Vector2(0, 0)
 shader_parameter/scale = Vector2(1, 0.5)
 shader_parameter/rotation = 0.0
 
-[sub_resource type="Resource" id="Resource_30ig4"]
+[sub_resource type="Resource" id="Resource_4rk31"]
 script = ExtResource("36_1w008")
 override_apply_to_front = true
 override_apply_to_back = true
-override_material = SubResource("ShaderMaterial_vlu68")
+override_material = SubResource("ShaderMaterial_nbfkw")
 override_tile_horizontal = false
 override_tile_vertical = false
 
@@ -461,9 +428,6 @@ geometry_corner_right = 1.0
 [node name="MapAlpha1" unique_id=253987151 instance=ExtResource("1_nu3oy")]
 script = ExtResource("2_nbfkw")
 
-[node name="MapEnvironment" parent="." index="0" unique_id=1810887253]
-interior_sky_shader_material = SubResource("ShaderMaterial_sjbxs")
-
 [node name="PlayerSpawn0_1" type="Node2D" parent="PlayerSpawnMarkers" parent_id_path=PackedInt32Array(672068280) index="0" unique_id=354860139]
 z_index = 1
 position = Vector2(124, 560)
@@ -484,19 +448,7 @@ data = SubResource("Resource_6ujkq")
 materials = ExtResource("4_4ljle")
 metadata/_custom_type_script = "uid://dsf7qqo02tpu7"
 
-[node name="DustShader" type="Polygon2D" parent="Exterior" index="1" unique_id=1059701713]
-unique_name_in_owner = true
-texture_filter = 1
-texture_repeat = 2
-color = Color(0.66, 0.66, 0.66, 0.5921569)
-texture = ExtResource("7_uao6u")
-polygon = PackedVector2Array(-928, -1000, 792, -992, 792, 1088, -928, 1088)
-script = ExtResource("20_tmvi6")
-data = SubResource("Resource_4rk31")
-materials = SubResource("Resource_eilkk")
-metadata/_custom_type_script = "uid://dpw5ny0i8ukc2"
-
-[node name="Base1" type="Polygon2D" parent="Exterior" index="2" unique_id=418949688]
+[node name="Base1" type="Polygon2D" parent="Exterior" index="1" unique_id=418949688]
 texture_filter = 1
 texture_repeat = 2
 color = Color(0, 0, 0, 1)
@@ -507,7 +459,7 @@ data = SubResource("Resource_gtfqs")
 materials = ExtResource("11_5nafi")
 metadata/_custom_type_script = "uid://4axabfx3yfs7"
 
-[node name="Base2" type="Polygon2D" parent="Exterior" index="3" unique_id=1532330473]
+[node name="Base2" type="Polygon2D" parent="Exterior" index="2" unique_id=1532330473]
 texture_filter = 1
 texture_repeat = 2
 position = Vector2(84, -92)
@@ -519,7 +471,7 @@ data = SubResource("Resource_hh6bu")
 materials = ExtResource("11_5nafi")
 metadata/_custom_type_script = "uid://4axabfx3yfs7"
 
-[node name="Base3" type="Polygon2D" parent="Exterior" index="4" unique_id=729734832]
+[node name="Base3" type="Polygon2D" parent="Exterior" index="3" unique_id=729734832]
 texture_filter = 1
 texture_repeat = 2
 position = Vector2(148, -148)
@@ -531,7 +483,7 @@ data = SubResource("Resource_bc8yo")
 materials = ExtResource("11_5nafi")
 metadata/_custom_type_script = "uid://4axabfx3yfs7"
 
-[node name="Base4" type="Polygon2D" parent="Exterior" index="5" unique_id=750009018]
+[node name="Base4" type="Polygon2D" parent="Exterior" index="4" unique_id=750009018]
 texture_filter = 1
 texture_repeat = 2
 position = Vector2(228, -232)
@@ -543,7 +495,7 @@ data = SubResource("Resource_badoa")
 materials = ExtResource("11_5nafi")
 metadata/_custom_type_script = "uid://4axabfx3yfs7"
 
-[node name="Base5" type="Polygon2D" parent="Exterior" index="6" unique_id=1355444575]
+[node name="Base5" type="Polygon2D" parent="Exterior" index="5" unique_id=1355444575]
 texture_filter = 1
 texture_repeat = 2
 position = Vector2(76, -364)
@@ -555,7 +507,7 @@ data = SubResource("Resource_jgbfi")
 materials = ExtResource("11_5nafi")
 metadata/_custom_type_script = "uid://4axabfx3yfs7"
 
-[node name="Base6" type="Polygon2D" parent="Exterior" index="7" unique_id=585373839]
+[node name="Base6" type="Polygon2D" parent="Exterior" index="6" unique_id=585373839]
 texture_filter = 1
 texture_repeat = 2
 position = Vector2(100, -388)
@@ -567,7 +519,7 @@ data = SubResource("Resource_jgbfi")
 materials = ExtResource("11_5nafi")
 metadata/_custom_type_script = "uid://4axabfx3yfs7"
 
-[node name="GroundLight1" parent="Exterior" index="8" unique_id=1934987832 instance=ExtResource("10_qmm6u")]
+[node name="GroundLight1" parent="Exterior" index="7" unique_id=1934987832 instance=ExtResource("10_qmm6u")]
 position = Vector2(-348, 776)
 length = 4.0
 size = 6.0
@@ -576,7 +528,7 @@ wind_speed = 2.0
 wind_turbulence = 0.5
 height_offset = 0.12
 
-[node name="GroundLight2" parent="Exterior" index="9" unique_id=1745602797 instance=ExtResource("10_qmm6u")]
+[node name="GroundLight2" parent="Exterior" index="8" unique_id=1745602797 instance=ExtResource("10_qmm6u")]
 position = Vector2(-188, 624)
 length = 6.0
 size = 6.0
@@ -585,7 +537,7 @@ wind_speed = 2.0
 wind_turbulence = 0.5
 height_offset = 0.12
 
-[node name="GroundLight3" parent="Exterior" index="10" unique_id=886563931 instance=ExtResource("10_qmm6u")]
+[node name="GroundLight3" parent="Exterior" index="9" unique_id=886563931 instance=ExtResource("10_qmm6u")]
 position = Vector2(-48, 492)
 size = 6.0
 wind_strength = 10.0
@@ -593,7 +545,7 @@ wind_speed = 2.0
 wind_turbulence = 0.5
 height_offset = 0.12
 
-[node name="GroundLight4" parent="Exterior" index="11" unique_id=2048616905 instance=ExtResource("10_qmm6u")]
+[node name="GroundLight4" parent="Exterior" index="10" unique_id=2048616905 instance=ExtResource("10_qmm6u")]
 position = Vector2(92, 316)
 length = 3.0
 size = 6.0
@@ -602,7 +554,7 @@ wind_speed = 2.0
 wind_turbulence = 0.5
 height_offset = 0.12
 
-[node name="GroundLight5" parent="Exterior" index="12" unique_id=1334032478 instance=ExtResource("10_qmm6u")]
+[node name="GroundLight5" parent="Exterior" index="11" unique_id=1334032478 instance=ExtResource("10_qmm6u")]
 position = Vector2(8, 88)
 length = 5.0
 size = 6.0
@@ -611,7 +563,7 @@ wind_speed = 2.0
 wind_turbulence = 0.5
 height_offset = 0.12
 
-[node name="GroundLight6" parent="Exterior" index="13" unique_id=457123506 instance=ExtResource("10_qmm6u")]
+[node name="GroundLight6" parent="Exterior" index="12" unique_id=457123506 instance=ExtResource("10_qmm6u")]
 position = Vector2(204, 116)
 size = 6.0
 wind_strength = 10.0
@@ -939,7 +891,7 @@ points = PackedVector2Array(0, -100, 104, -100)
 state = false
 shader_texture = ExtResource("32_8kvw8")
 data = SubResource("Resource_djl2x")
-materials = SubResource("Resource_30ig4")
+materials = SubResource("Resource_4rk31")
 
 [node name="MapPropCamera1" parent="Structure2" index="22" unique_id=2126272799 instance=ExtResource("22_1w008")]
 position = Vector2(96, -128)

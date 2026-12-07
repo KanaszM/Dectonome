@@ -1,5 +1,9 @@
 extends Node # Autoload #4: Player
 
+#region Constants
+const MIN_HEIGHT: float = -50.0
+#endregion
+
 #region Signals
 signal player_controller_reset_completed(state: bool)
 #endregion
@@ -53,6 +57,12 @@ func _ready() -> void:
 func _on_session_game_mode_changed(mode: Session.GameMode) -> void:
 	if _current_player_controller != null:
 		_current_player_controller.apply_game_mode(mode)
+
+
+func _on_player_height_changed(new_height: float) -> void:
+	if new_height <= MIN_HEIGHT:
+		_current_player_controller.set_disabled(true)
+		Session.reset_session()
 #endregion
 
 #region Private Methods (Player Controller Reset Update Steps)
@@ -63,7 +73,8 @@ func _update_step_player_controller_reset_remove_current_player_controller() -> 
 		_updater_player_controller_reset.proceed()
 		return
 	
-	current_player_controller.hei
+	if current_player_controller.height_changed.is_connected(_on_player_height_changed):
+		current_player_controller.height_changed.disconnect(_on_player_height_changed)
 	
 	var func_on_current_player_controller_tree_exited: Callable = func() -> void:
 		_current_player_controller = null
@@ -108,6 +119,7 @@ func _update_step_player_controller_reset_add_new_player_controller() -> void:
 	
 	var func_on_current_player_controller_updated: Callable = func(state: bool) -> void:
 		if state:
+			_current_player_controller.height_changed.connect(_on_player_height_changed)
 			_current_player_controller.apply_game_mode(Session.game_mode, true)
 		
 		_updater_player_controller_reset.proceed_or_abort(state)
