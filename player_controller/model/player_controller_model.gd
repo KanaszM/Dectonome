@@ -23,6 +23,11 @@ const ANIMATION_SPEED_AIR_LAND: float = 1.0
 #region Public References
 @onready var mannequin := %Mannequin as Node3D
 @onready var mannequin_animation_player := mannequin.get_node(^"AnimationPlayer") as AnimationPlayer
+@onready var mannequin_mesh := mannequin.get_node(^"root/Skeleton3D/body_001") as MeshInstance3D
+
+@onready var material_azul := mannequin_mesh.mesh.surface_get_material(0) as StandardMaterial3D
+@onready var material_negro := mannequin_mesh.mesh.surface_get_material(1) as StandardMaterial3D
+@onready var material_blanco := mannequin_mesh.mesh.surface_get_material(2) as StandardMaterial3D
 #endregion
 
 #region Private Variables
@@ -51,6 +56,7 @@ func update(controller: FPSController) -> void:
 	#endregion
 	
 	set_physics_process(true)
+	_physics_process(0.0)
 #endregion
 
 #region Private Methods

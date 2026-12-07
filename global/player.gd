@@ -57,20 +57,22 @@ func _on_session_game_mode_changed(mode: Session.GameMode) -> void:
 
 #region Private Methods (Player Controller Reset Update Steps)
 func _update_step_player_controller_reset_remove_current_player_controller() -> void:
-	var current_map_preset: PlayerController = get_current_player_controller()
+	var current_player_controller: PlayerController = get_current_player_controller()
 	
-	if current_map_preset == null:
+	if current_player_controller == null:
 		_updater_player_controller_reset.proceed()
 		return
 	
-	var func_on_current_map_preset_tree_exited: Callable = func() -> void:
+	current_player_controller.hei
+	
+	var func_on_current_player_controller_tree_exited: Callable = func() -> void:
 		_current_player_controller = null
 		_updater_player_controller_reset.proceed()
 	
-	current_map_preset.tree_exited.connect(
-		func_on_current_map_preset_tree_exited, CONNECT_ONE_SHOT
+	current_player_controller.tree_exited.connect(
+		func_on_current_player_controller_tree_exited, CONNECT_ONE_SHOT
 		)
-	current_map_preset.queue_free()
+	current_player_controller.queue_free()
 
 
 func _update_step_player_controller_reset_add_new_player_controller() -> void:

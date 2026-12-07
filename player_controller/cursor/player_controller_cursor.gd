@@ -40,7 +40,7 @@ func update(player_controller_data: PlayerControllerData) -> void:
 
 
 func reset_position() -> void:
-	if not is_instance_valid(_origin):
+	if not is_inside_tree() or not is_instance_valid(_origin):
 		return
 	
 	global_position = _origin.global_position

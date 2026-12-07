@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://c6grovnk0ukwa" path="res://map/preset/map_preset.tscn" id="1_nu3oy"]
 [ext_resource type="Script" uid="uid://hlml8h02erde" path="res://modules/ShaperTech/classes/st_marker.gd" id="2_38nbf"]
+[ext_resource type="Script" uid="uid://djymnlgr2euke" path="res://map/presets/alpha_1/map_alpha_1.gd" id="2_nbfkw"]
 [ext_resource type="Script" uid="uid://4axabfx3yfs7" path="res://modules/ShaperTech/polygon/st_polygon.gd" id="3_exlav"]
 [ext_resource type="Resource" uid="uid://pkqisfvsk4ji" path="res://resources/st_materials/terrain/st_mat_terrain_1.tres" id="4_4ljle"]
 [ext_resource type="Script" uid="uid://65nx72dnfg35" path="res://modules/ShaperTech/polygon/st_polygon_data.gd" id="4_23mtd"]
@@ -23,6 +24,7 @@
 [ext_resource type="Resource" uid="uid://c2qlfp7odn1fr" path="res://resources/st_materials/slope/st_mat_slope_1.tres" id="19_mqkx8"]
 [ext_resource type="Script" uid="uid://dpw5ny0i8ukc2" path="res://modules/ShaperTech/floor/st_floor.gd" id="20_tmvi6"]
 [ext_resource type="Script" uid="uid://dr1ed3y8qk0km" path="res://modules/ShaperTech/floor/st_floor_data.gd" id="21_mqkx8"]
+[ext_resource type="PackedScene" uid="uid://2bsyew4rec15" path="res://map/props/camera_1/map_prop_camera_1.tscn" id="22_1w008"]
 [ext_resource type="Script" uid="uid://boobh3vpfjm53" path="res://modules/ShaperTech/floor/st_floor_materials.gd" id="22_5nafi"]
 [ext_resource type="Resource" uid="uid://dqppu3dpj1j4n" path="res://resources/st_materials/slope/st_mat_slope_base_1.tres" id="22_ak8x5"]
 [ext_resource type="Shader" uid="uid://quksjbllp1kj" path="res://resources/shaders/spatial/shd_spatial_glass_1.gdshader" id="22_mqkx8"]
@@ -35,23 +37,7 @@
 [ext_resource type="Script" uid="uid://cvkedpsyp3ryc" path="res://modules/ShaperTech/wall/st_wall_data.gd" id="28_i3bow"]
 [ext_resource type="Texture2D" uid="uid://ra3kxibgisk3" path="res://resources/textures/pattern/txt_pattern_14.png" id="32_8kvw8"]
 [ext_resource type="Script" uid="uid://c0irn1576ymdb" path="res://modules/ShaperTech/wall/st_wall_materials.gd" id="36_1w008"]
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_fdm8t"]
-noise_type = 2
-frequency = 0.011
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_sjbxs"]
-noise = SubResource("FastNoiseLite_fdm8t")
-
-[sub_resource type="Resource" id="Resource_6ujkq"]
-script = ExtResource("8_uao6u")
-geometry_starting_height = -1.4
-geometry_height_scale = 6.0
-
-[sub_resource type="Resource" id="Resource_4rk31"]
-script = ExtResource("21_mqkx8")
-geometry_distance = 12.5
-collision_enabled = false
+[ext_resource type="Script" uid="uid://cjb8v4v5ck0as" path="res://modules/ShaperTech/classes/st_anchor_3d.gd" id="36_m7h5x"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_flio5"]
 noise_type = 3
@@ -72,7 +58,24 @@ shader_parameter/clouds_cutoff = 0.23999999463552
 shader_parameter/clouds_fuzziness = 0.749999983236
 shader_parameter/clouds_color = Color(0.3372549, 0.2910386, 0.2, 1)
 shader_parameter/transparency = 0.5999999865888
-shader_parameter/edge_fade = 0.08999999798832
+shader_parameter/edge_fade = 0.1999999955296
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_fdm8t"]
+noise_type = 2
+frequency = 0.011
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_sjbxs"]
+noise = SubResource("FastNoiseLite_fdm8t")
+
+[sub_resource type="Resource" id="Resource_6ujkq"]
+script = ExtResource("8_uao6u")
+geometry_starting_height = -1.4
+geometry_height_scale = 6.0
+
+[sub_resource type="Resource" id="Resource_4rk31"]
+script = ExtResource("21_mqkx8")
+geometry_distance = 12.5
+collision_enabled = false
 
 [sub_resource type="Resource" id="Resource_eilkk"]
 script = ExtResource("22_5nafi")
@@ -142,14 +145,6 @@ geometry_height = 4.0
 geometry_width = 0.5
 geometry_curve_value = 1.0
 
-[sub_resource type="Resource" id="Resource_1w008"]
-script = ExtResource("17_tmvi6")
-geometry_distance = 9.0
-geometry_height = 4.0
-geometry_width = 0.5
-geometry_curve_value = 1.0
-geometry_curve_strength = 2.0
-
 [sub_resource type="Resource" id="Resource_vlu68"]
 script = ExtResource("17_tmvi6")
 geometry_distance = 0.5
@@ -157,6 +152,15 @@ geometry_height = 3.0
 geometry_width = 0.5
 geometry_flipped = true
 geometry_curve_value = 1.0
+
+[sub_resource type="Resource" id="Resource_q6r7x"]
+script = ExtResource("17_tmvi6")
+geometry_distance = 1.5
+geometry_width = 0.5
+geometry_reverse_points = true
+geometry_flipped = true
+geometry_curve_value = 1.0
+geometry_curve_strength = 2.0
 
 [sub_resource type="Resource" id="Resource_tmvi6"]
 script = ExtResource("4_23mtd")
@@ -249,7 +253,7 @@ override_material = SubResource("ShaderMaterial_tmvi6")
 script = ExtResource("28_i3bow")
 geometry_height = 3.5
 
-[sub_resource type="Shader" id="Shader_umpi0"]
+[sub_resource type="Shader" id="Shader_nbfkw"]
 code = "shader_type spatial;
 
 uniform sampler2D tex : filter_linear;
@@ -313,9 +317,9 @@ void fragment() {
 }
 "
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_m7h5x"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vlu68"]
 render_priority = 0
-shader = SubResource("Shader_umpi0")
+shader = SubResource("Shader_nbfkw")
 shader_parameter/tex = ExtResource("32_8kvw8")
 shader_parameter/tilling = Vector2i(2, 1)
 shader_parameter/modulate_color = Color(0.07450981, 0.76862746, 0.95686275, 0.6392157)
@@ -332,16 +336,139 @@ shader_parameter/rotation = 0.0
 script = ExtResource("36_1w008")
 override_apply_to_front = true
 override_apply_to_back = true
-override_material = SubResource("ShaderMaterial_m7h5x")
+override_material = SubResource("ShaderMaterial_vlu68")
 override_tile_horizontal = false
 override_tile_vertical = false
 
-[node name="MapPreset" unique_id=253987151 instance=ExtResource("1_nu3oy")]
+[sub_resource type="Resource" id="Resource_37f8h"]
+script = ExtResource("4_23mtd")
+geometry_distance = -1.0
+geometry_height = 2.0
+geometry_skew_top_x = -1.0
+geometry_skew_top_y = -1.0
+
+[sub_resource type="Resource" id="Resource_cvjce"]
+script = ExtResource("4_23mtd")
+geometry_distance = 1.0
+geometry_height = 0.5
+geometry_skew_top_x = -0.25
+geometry_skew_top_y = 0.25
+
+[sub_resource type="Resource" id="Resource_tgim2"]
+script = ExtResource("4_23mtd")
+geometry_distance = 1.0
+geometry_height = 0.25
+geometry_skew_top_x = -0.25
+geometry_skew_top_y = 0.25
+
+[sub_resource type="Resource" id="Resource_hrxyk"]
+script = ExtResource("4_23mtd")
+geometry_distance = 1.0
+geometry_height = 4.0
+geometry_skew_top_x = 1.0
+geometry_skew_top_y = 1.0
+
+[sub_resource type="Resource" id="Resource_amv1a"]
+script = ExtResource("4_23mtd")
+geometry_distance = 5.0
+geometry_height = 0.5
+
+[sub_resource type="Resource" id="Resource_lu6dq"]
+script = ExtResource("4_23mtd")
+geometry_distance = 15.5
+geometry_height = 0.5
+
+[sub_resource type="Resource" id="Resource_8wc2k"]
+script = ExtResource("4_23mtd")
+geometry_distance = 1.0
+geometry_height = 2.0
+geometry_skew_top_x = 0.5
+geometry_skew_top_y = 0.5
+
+[sub_resource type="Resource" id="Resource_njlxv"]
+script = ExtResource("4_23mtd")
+geometry_distance = 1.0
+geometry_height = 3.0
+geometry_skew_top_x = 0.75
+geometry_skew_top_y = 0.75
+
+[sub_resource type="Resource" id="Resource_xxtgu"]
+script = ExtResource("4_23mtd")
+geometry_distance = 1.0
+geometry_height = 5.0
+geometry_skew_top_x = 1.25
+geometry_skew_top_y = 1.25
+
+[sub_resource type="Resource" id="Resource_7te5m"]
+script = ExtResource("19_ghrrg")
+geometry_distance = 1.0999999999999943
+geometry_height = 3.0
+
+[sub_resource type="Resource" id="Resource_p1m1m"]
+script = ExtResource("17_tmvi6")
+geometry_distance = 5.0
+geometry_height = 0.5
+geometry_width = 3.0
+geometry_flipped = true
+geometry_curve_value = 0.5
+
+[sub_resource type="Resource" id="Resource_trbab"]
+script = ExtResource("17_tmvi6")
+geometry_distance = 5.5
+geometry_height = 5.0
+geometry_width = 1.0
+geometry_curve_value = 1.0
+
+[sub_resource type="Resource" id="Resource_a5syp"]
+script = ExtResource("17_tmvi6")
+geometry_distance = 10.5
+geometry_height = 5.0
+geometry_width = 1.0
+geometry_flipped = true
+geometry_curve_value = 1.0
+
+[sub_resource type="Resource" id="Resource_1w008"]
+script = ExtResource("17_tmvi6")
+geometry_distance = 8.5
+geometry_width = 1.0
+geometry_flipped = true
+geometry_curve_value = 1.0
+
+[sub_resource type="Resource" id="Resource_y4wxs"]
+script = ExtResource("17_tmvi6")
+geometry_distance = 4.5
+geometry_height = 1.0
+geometry_width = 1.0
+geometry_flipped = true
+geometry_corner_left = 1.0
+
+[sub_resource type="Resource" id="Resource_pfaso"]
+script = ExtResource("17_tmvi6")
+geometry_distance = 4.5
+geometry_height = 1.0
+geometry_width = 1.0
+geometry_flipped = true
+geometry_corner_left = 1.0
+
+[sub_resource type="Resource" id="Resource_2p1al"]
+script = ExtResource("17_tmvi6")
+geometry_distance = 4.5
+geometry_height = 1.0
+geometry_width = 1.0
+geometry_flipped = true
+geometry_corner_right = 1.0
+
+[node name="MapAlpha1" unique_id=253987151 instance=ExtResource("1_nu3oy")]
+script = ExtResource("2_nbfkw")
+
+[node name="MapEnvironment" parent="." index="0" unique_id=1810887253]
+interior_sky_shader_material = SubResource("ShaderMaterial_sjbxs")
 
 [node name="PlayerSpawn0_1" type="Node2D" parent="PlayerSpawnMarkers" parent_id_path=PackedInt32Array(672068280) index="0" unique_id=354860139]
 z_index = 1
-position = Vector2(96, 48)
+position = Vector2(124, 560)
 script = ExtResource("2_38nbf")
+height = 1.0
 metadata/_custom_type_script = "uid://hlml8h02erde"
 
 [node name="Exterior" type="Node2D" parent="." index="2" unique_id=185993077]
@@ -358,6 +485,7 @@ materials = ExtResource("4_4ljle")
 metadata/_custom_type_script = "uid://dsf7qqo02tpu7"
 
 [node name="DustShader" type="Polygon2D" parent="Exterior" index="1" unique_id=1059701713]
+unique_name_in_owner = true
 texture_filter = 1
 texture_repeat = 2
 color = Color(0.66, 0.66, 0.66, 0.5921569)
@@ -427,7 +555,19 @@ data = SubResource("Resource_jgbfi")
 materials = ExtResource("11_5nafi")
 metadata/_custom_type_script = "uid://4axabfx3yfs7"
 
-[node name="GroundLight1" parent="Exterior" index="7" unique_id=1934987832 instance=ExtResource("10_qmm6u")]
+[node name="Base6" type="Polygon2D" parent="Exterior" index="7" unique_id=585373839]
+texture_filter = 1
+texture_repeat = 2
+position = Vector2(100, -388)
+color = Color(0, 0, 0, 1)
+texture = ExtResource("7_uao6u")
+polygon = PackedVector2Array(84, 484, 76, 496, 84, 512, 88, 528, 108, 532, 124, 508, 128, 492, 120, 484, 108, 480, 92, 484)
+script = ExtResource("3_exlav")
+data = SubResource("Resource_jgbfi")
+materials = ExtResource("11_5nafi")
+metadata/_custom_type_script = "uid://4axabfx3yfs7"
+
+[node name="GroundLight1" parent="Exterior" index="8" unique_id=1934987832 instance=ExtResource("10_qmm6u")]
 position = Vector2(-348, 776)
 length = 4.0
 size = 6.0
@@ -436,7 +576,7 @@ wind_speed = 2.0
 wind_turbulence = 0.5
 height_offset = 0.12
 
-[node name="GroundLight2" parent="Exterior" index="8" unique_id=1745602797 instance=ExtResource("10_qmm6u")]
+[node name="GroundLight2" parent="Exterior" index="9" unique_id=1745602797 instance=ExtResource("10_qmm6u")]
 position = Vector2(-188, 624)
 length = 6.0
 size = 6.0
@@ -445,7 +585,7 @@ wind_speed = 2.0
 wind_turbulence = 0.5
 height_offset = 0.12
 
-[node name="GroundLight3" parent="Exterior" index="9" unique_id=886563931 instance=ExtResource("10_qmm6u")]
+[node name="GroundLight3" parent="Exterior" index="10" unique_id=886563931 instance=ExtResource("10_qmm6u")]
 position = Vector2(-48, 492)
 size = 6.0
 wind_strength = 10.0
@@ -453,7 +593,7 @@ wind_speed = 2.0
 wind_turbulence = 0.5
 height_offset = 0.12
 
-[node name="GroundLight4" parent="Exterior" index="10" unique_id=2048616905 instance=ExtResource("10_qmm6u")]
+[node name="GroundLight4" parent="Exterior" index="11" unique_id=2048616905 instance=ExtResource("10_qmm6u")]
 position = Vector2(92, 316)
 length = 3.0
 size = 6.0
@@ -462,9 +602,17 @@ wind_speed = 2.0
 wind_turbulence = 0.5
 height_offset = 0.12
 
-[node name="GroundLight5" parent="Exterior" index="11" unique_id=1334032478 instance=ExtResource("10_qmm6u")]
+[node name="GroundLight5" parent="Exterior" index="12" unique_id=1334032478 instance=ExtResource("10_qmm6u")]
 position = Vector2(8, 88)
 length = 5.0
+size = 6.0
+wind_strength = 10.0
+wind_speed = 2.0
+wind_turbulence = 0.5
+height_offset = 0.12
+
+[node name="GroundLight6" parent="Exterior" index="13" unique_id=457123506 instance=ExtResource("10_qmm6u")]
+position = Vector2(204, 116)
 size = 6.0
 wind_strength = 10.0
 wind_speed = 2.0
@@ -558,15 +706,7 @@ data = SubResource("Resource_m7h5x")
 materials = ExtResource("19_mqkx8")
 metadata/_custom_type_script = "uid://cu82hhgh2qcw6"
 
-[node name="Slope3" type="Line2D" parent="Structure1" index="8" unique_id=448143808]
-points = PackedVector2Array(-560, 720, -576, 704)
-default_color = Color(0.047058824, 0.3647059, 0.47843137, 1)
-script = ExtResource("16_wsp8l")
-data = SubResource("Resource_1w008")
-materials = ExtResource("19_mqkx8")
-metadata/_custom_type_script = "uid://cu82hhgh2qcw6"
-
-[node name="Slope4" type="Line2D" parent="Structure1" index="9" unique_id=1608734307]
+[node name="Slope4" type="Line2D" parent="Structure1" index="8" unique_id=1608734307]
 points = PackedVector2Array(-576, 808, -480, 808)
 default_color = Color(0.047058824, 0.3647059, 0.47843137, 1)
 script = ExtResource("16_wsp8l")
@@ -574,11 +714,19 @@ data = SubResource("Resource_vlu68")
 materials = ExtResource("19_mqkx8")
 metadata/_custom_type_script = "uid://cu82hhgh2qcw6"
 
-[node name="Slope5" type="Line2D" parent="Structure1" index="10" unique_id=1694161136]
+[node name="Slope5" type="Line2D" parent="Structure1" index="9" unique_id=1694161136]
 points = PackedVector2Array(-472, 704, -472, 800)
 default_color = Color(0.047058824, 0.3647059, 0.47843137, 1)
 script = ExtResource("16_wsp8l")
 data = SubResource("Resource_vlu68")
+materials = ExtResource("19_mqkx8")
+metadata/_custom_type_script = "uid://cu82hhgh2qcw6"
+
+[node name="Slope6" type="Line2D" parent="Structure1" index="10" unique_id=2054923906]
+points = PackedVector2Array(-480, 800, -568, 712)
+default_color = Color(0.047058824, 0.3647059, 0.47843137, 1)
+script = ExtResource("16_wsp8l")
+data = SubResource("Resource_q6r7x")
 materials = ExtResource("19_mqkx8")
 metadata/_custom_type_script = "uid://cu82hhgh2qcw6"
 
@@ -593,11 +741,10 @@ rotation = -1.5707964
 length_offset = 15.0
 height_offset = 4.5
 
-[node name="WallLight1" parent="Structure1" index="13" unique_id=728020991 instance=ExtResource("23_mqkx8")]
-position = Vector2(-575.00006, 705.00006)
-rotation = -0.7853982
-length = 2.0
-height_offset = 11.0
+[node name="Camera1" parent="Structure1" index="13" unique_id=701758564 instance=ExtResource("22_1w008")]
+position = Vector2(-568, 704)
+length = 3.5
+height_offset = 4.5
 
 [node name="Structure2" type="Node2D" parent="." index="4" unique_id=638153122]
 script = ExtResource("5_pg2sd")
@@ -789,6 +936,296 @@ metadata/_custom_type_script = "uid://dpw5ny0i8ukc2"
 
 [node name="ForceField1" parent="Structure2" index="21" unique_id=777979200 instance=ExtResource("27_bys22")]
 points = PackedVector2Array(0, -100, 104, -100)
+state = false
 shader_texture = ExtResource("32_8kvw8")
 data = SubResource("Resource_djl2x")
 materials = SubResource("Resource_30ig4")
+
+[node name="MapPropCamera1" parent="Structure2" index="22" unique_id=2126272799 instance=ExtResource("22_1w008")]
+position = Vector2(96, -128)
+height_offset = 3.75
+
+[node name="Structure3" type="Node2D" parent="." index="5" unique_id=1375961054]
+script = ExtResource("5_pg2sd")
+metadata/_custom_type_script = "uid://d130jmnwxtp6t"
+
+[node name="Base1" type="Polygon2D" parent="Structure3" index="0" unique_id=1225281325]
+texture_filter = 1
+texture_repeat = 2
+color = Color(0, 0, 0, 1)
+texture = ExtResource("7_uao6u")
+polygon = PackedVector2Array(12, 732, 28, 696, 36, 664, 40, 624, 40, 612, 52, 584, 56, 572, 68, 556, 84, 540, 120, 528, 164, 520, 196, 524, 236, 508, 248, 504, 276, 500, 312, 516, 320, 528, 336, 540, 344, 564, 344, 580, 344, 604, 356, 644, 348, 688, 332, 716, 288, 740, 264, 756, 224, 772, 192, 792, 152, 804, 88, 804, 64, 800, 36, 780, 20, 752)
+script = ExtResource("3_exlav")
+data = SubResource("Resource_37f8h")
+materials = ExtResource("11_5nafi")
+metadata/_custom_type_script = "uid://4axabfx3yfs7"
+
+[node name="Base2" type="Polygon2D" parent="Structure3" index="1" unique_id=1278336499]
+texture_filter = 1
+texture_repeat = 2
+color = Color(0, 0, 0, 1)
+texture = ExtResource("7_uao6u")
+polygon = PackedVector2Array(72, 752, 80, 736, 92, 720, 100, 704, 108, 700, 120, 696, 136, 692, 148, 684, 156, 692, 160, 700, 160, 708, 172, 716, 184, 716, 196, 712, 204, 704, 212, 696, 216, 684, 220, 664, 224, 656, 232, 652, 248, 644, 260, 624, 264, 612, 272, 592, 272, 576, 280, 568, 292, 560, 304, 556, 304, 556, 320, 564, 328, 576, 332, 592, 336, 604, 336, 628, 336, 660, 328, 684, 316, 700, 308, 708, 296, 720, 268, 732, 248, 740, 236, 744, 220, 756, 204, 760, 180, 768, 156, 784, 144, 788, 124, 788, 104, 784, 88, 780, 76, 768)
+script = ExtResource("3_exlav")
+data = SubResource("Resource_cvjce")
+materials = ExtResource("11_5nafi")
+metadata/_custom_type_script = "uid://4axabfx3yfs7"
+
+[node name="Base3" type="Polygon2D" parent="Structure3" index="2" unique_id=1155681396]
+texture_filter = 1
+texture_repeat = 2
+color = Color(0, 0, 0, 1)
+texture = ExtResource("7_uao6u")
+polygon = PackedVector2Array(72, 752, 80, 736, 92, 720, 100, 704, 136, 692, 148, 684, 144, 680, 136, 680, 128, 684, 116, 688, 108, 692, 96, 696, 92, 700, 84, 712, 76, 716, 72, 724, 68, 732, 68, 744)
+script = ExtResource("3_exlav")
+data = SubResource("Resource_tgim2")
+materials = ExtResource("11_5nafi")
+metadata/_custom_type_script = "uid://4axabfx3yfs7"
+
+[node name="Pillar1" type="Polygon2D" parent="Structure3" index="3" unique_id=1630393664]
+texture_filter = 1
+texture_repeat = 2
+position = Vector2(-32, 160)
+color = Color(0.047058824, 0.3647059, 0.47843137, 1)
+texture = ExtResource("7_uao6u")
+polygon = PackedVector2Array(96, 432, 96, 416, 112, 416, 112, 432)
+script = ExtResource("3_exlav")
+data = SubResource("Resource_hrxyk")
+materials = ExtResource("14_0jfv5")
+metadata/_custom_type_script = "uid://4axabfx3yfs7"
+
+[node name="Pillar2" type="Polygon2D" parent="Structure3" index="4" unique_id=250941404]
+texture_filter = 1
+texture_repeat = 2
+position = Vector2(48, 160)
+color = Color(0.047058824, 0.3647059, 0.47843137, 1)
+texture = ExtResource("7_uao6u")
+polygon = PackedVector2Array(96, 432, 96, 416, 112, 416, 112, 432)
+script = ExtResource("3_exlav")
+data = SubResource("Resource_hrxyk")
+materials = ExtResource("14_0jfv5")
+metadata/_custom_type_script = "uid://4axabfx3yfs7"
+
+[node name="Pillar3" type="Polygon2D" parent="Structure3" index="5" unique_id=1118341376]
+texture_filter = 1
+texture_repeat = 2
+position = Vector2(-32, 240)
+color = Color(0.047058824, 0.3647059, 0.47843137, 1)
+texture = ExtResource("7_uao6u")
+polygon = PackedVector2Array(96, 432, 96, 416, 112, 416, 112, 432)
+script = ExtResource("3_exlav")
+data = SubResource("Resource_hrxyk")
+materials = ExtResource("14_0jfv5")
+metadata/_custom_type_script = "uid://4axabfx3yfs7"
+
+[node name="Pillar4" type="Polygon2D" parent="Structure3" index="6" unique_id=1486478881]
+texture_filter = 1
+texture_repeat = 2
+position = Vector2(48, 240)
+color = Color(0.047058824, 0.3647059, 0.47843137, 1)
+texture = ExtResource("7_uao6u")
+polygon = PackedVector2Array(96, 432, 96, 416, 112, 416, 112, 432)
+script = ExtResource("3_exlav")
+data = SubResource("Resource_hrxyk")
+materials = ExtResource("14_0jfv5")
+metadata/_custom_type_script = "uid://4axabfx3yfs7"
+
+[node name="Floor1" type="Polygon2D" parent="Structure3" index="7" unique_id=441871811]
+texture_filter = 1
+texture_repeat = 2
+position = Vector2(0, 192)
+color = Color(0.047058824, 0.3647059, 0.47843137, 1)
+texture = ExtResource("7_uao6u")
+polygon = PackedVector2Array(96, 512, 96, 416, 192, 416, 192, 512)
+script = ExtResource("3_exlav")
+data = SubResource("Resource_amv1a")
+materials = ExtResource("14_0jfv5")
+metadata/_custom_type_script = "uid://4axabfx3yfs7"
+
+[node name="Floor2" type="Polygon2D" parent="Structure3" index="8" unique_id=407250468 node_paths=PackedStringArray("parent_custom_node")]
+texture_filter = 1
+texture_repeat = 2
+position = Vector2(0, 192)
+color = Color(0.047058824, 0.3647059, 0.47843137, 1)
+texture = ExtResource("7_uao6u")
+polygon = PackedVector2Array(128, 544, 128, 384, 256, 384, 256, 544)
+script = ExtResource("3_exlav")
+data = SubResource("Resource_lu6dq")
+materials = ExtResource("14_0jfv5")
+parent_custom_node = NodePath("../Anchor1")
+metadata/_custom_type_script = "uid://4axabfx3yfs7"
+
+[node name="Platform1" type="Polygon2D" parent="Structure3" index="9" unique_id=1016473893]
+texture_filter = 1
+texture_repeat = 2
+position = Vector2(48, 240)
+color = Color(0.047058824, 0.3647059, 0.47843137, 1)
+texture = ExtResource("7_uao6u")
+polygon = PackedVector2Array(112, 464, 112, 432, 144, 432, 144, 448, 140, 460, 128, 464)
+script = ExtResource("3_exlav")
+data = SubResource("Resource_8wc2k")
+materials = ExtResource("14_0jfv5")
+metadata/_custom_type_script = "uid://4axabfx3yfs7"
+
+[node name="Platform2" type="Polygon2D" parent="Structure3" index="10" unique_id=356849820]
+texture_filter = 1
+texture_repeat = 2
+position = Vector2(48, 208)
+color = Color(0.047058824, 0.3647059, 0.47843137, 1)
+texture = ExtResource("7_uao6u")
+polygon = PackedVector2Array(112, 464, 112, 432, 152, 432, 152, 456, 144, 464)
+script = ExtResource("3_exlav")
+data = SubResource("Resource_njlxv")
+materials = ExtResource("14_0jfv5")
+metadata/_custom_type_script = "uid://4axabfx3yfs7"
+
+[node name="Platform3" type="Polygon2D" parent="Structure3" index="11" unique_id=1938991323]
+texture_filter = 1
+texture_repeat = 2
+position = Vector2(72, 176)
+color = Color(0.047058824, 0.3647059, 0.47843137, 1)
+texture = ExtResource("7_uao6u")
+polygon = PackedVector2Array(112, 464, 112, 448, 116, 436, 128, 432, 152, 432, 152, 448, 148, 460, 136, 464)
+script = ExtResource("3_exlav")
+data = SubResource("Resource_xxtgu")
+materials = ExtResource("14_0jfv5")
+metadata/_custom_type_script = "uid://4axabfx3yfs7"
+
+[node name="Transition1" type="Polygon2D" parent="Structure3" index="12" unique_id=67052226]
+position = Vector2(32, 32)
+color = Color(0, 0.91764706, 1, 0.49803922)
+polygon = PackedVector2Array(68, 552, 136, 552, 136, 640, 68, 640)
+script = ExtResource("18_4ljle")
+data = SubResource("Resource_7te5m")
+metadata/_custom_type_script = "uid://dvyvmqky6ng83"
+
+[node name="Slope1" type="Line2D" parent="Structure3" index="13" unique_id=1045594658]
+points = PackedVector2Array(64, 656, 96, 656)
+default_color = Color(0.047058824, 0.3647059, 0.47843137, 1)
+script = ExtResource("16_wsp8l")
+data = SubResource("Resource_p1m1m")
+materials = ExtResource("19_mqkx8")
+metadata/_custom_type_script = "uid://cu82hhgh2qcw6"
+
+[node name="Slope2" type="Line2D" parent="Structure3" index="14" unique_id=1134287708]
+points = PackedVector2Array(128, 592, 64, 592)
+default_color = Color(0.047058824, 0.3647059, 0.47843137, 1)
+script = ExtResource("16_wsp8l")
+data = SubResource("Resource_trbab")
+materials = ExtResource("19_mqkx8")
+metadata/_custom_type_script = "uid://cu82hhgh2qcw6"
+
+[node name="Slope3" type="Line2D" parent="Structure3" index="15" unique_id=686044549]
+position = Vector2(0, 128)
+points = PackedVector2Array(128, 592, 64, 592)
+default_color = Color(0.047058824, 0.3647059, 0.47843137, 1)
+script = ExtResource("16_wsp8l")
+data = SubResource("Resource_trbab")
+materials = ExtResource("19_mqkx8")
+metadata/_custom_type_script = "uid://cu82hhgh2qcw6"
+
+[node name="Slope4" type="Line2D" parent="Structure3" index="16" unique_id=1676645988 node_paths=PackedStringArray("parent_custom_node")]
+points = PackedVector2Array(128, 592, 192, 592)
+default_color = Color(0.047058824, 0.3647059, 0.47843137, 1)
+script = ExtResource("16_wsp8l")
+data = SubResource("Resource_a5syp")
+materials = ExtResource("19_mqkx8")
+parent_custom_node = NodePath("../Anchor1")
+metadata/_custom_type_script = "uid://cu82hhgh2qcw6"
+
+[node name="Slope5" type="Line2D" parent="Structure3" index="17" unique_id=803584564 node_paths=PackedStringArray("parent_custom_node")]
+position = Vector2(0, 128)
+points = PackedVector2Array(128, 592, 192, 592)
+default_color = Color(0.047058824, 0.3647059, 0.47843137, 1)
+script = ExtResource("16_wsp8l")
+data = SubResource("Resource_a5syp")
+materials = ExtResource("19_mqkx8")
+parent_custom_node = NodePath("../Anchor1")
+metadata/_custom_type_script = "uid://cu82hhgh2qcw6"
+
+[node name="Slope6" type="Line2D" parent="Structure3" index="18" unique_id=1570852978 node_paths=PackedStringArray("parent_custom_node")]
+points = PackedVector2Array(256, 592, 192, 592)
+default_color = Color(0.047058824, 0.3647059, 0.47843137, 1)
+script = ExtResource("16_wsp8l")
+data = SubResource("Resource_a5syp")
+materials = ExtResource("19_mqkx8")
+parent_custom_node = NodePath("../Anchor1")
+metadata/_custom_type_script = "uid://cu82hhgh2qcw6"
+
+[node name="Slope7" type="Line2D" parent="Structure3" index="19" unique_id=1459981591 node_paths=PackedStringArray("parent_custom_node")]
+position = Vector2(0, 128)
+points = PackedVector2Array(256, 592, 192, 592)
+default_color = Color(0.047058824, 0.3647059, 0.47843137, 1)
+script = ExtResource("16_wsp8l")
+data = SubResource("Resource_a5syp")
+materials = ExtResource("19_mqkx8")
+parent_custom_node = NodePath("../Anchor1")
+metadata/_custom_type_script = "uid://cu82hhgh2qcw6"
+
+[node name="Slope8" type="Line2D" parent="Structure3" index="20" unique_id=1646299291]
+position = Vector2(0, 128)
+points = PackedVector2Array(32, 592, 64, 592)
+default_color = Color(0.047058824, 0.3647059, 0.47843137, 1)
+script = ExtResource("16_wsp8l")
+data = SubResource("Resource_1w008")
+materials = ExtResource("19_mqkx8")
+metadata/_custom_type_script = "uid://cu82hhgh2qcw6"
+
+[node name="Slope9" type="Line2D" parent="Structure3" index="21" unique_id=1959428119]
+points = PackedVector2Array(32, 592, 64, 592)
+default_color = Color(0.047058824, 0.3647059, 0.47843137, 1)
+script = ExtResource("16_wsp8l")
+data = SubResource("Resource_1w008")
+materials = ExtResource("19_mqkx8")
+metadata/_custom_type_script = "uid://cu82hhgh2qcw6"
+
+[node name="SlopeCorner1" type="Line2D" parent="Structure3" index="22" unique_id=71443127]
+position = Vector2(-64, 0)
+points = PackedVector2Array(144, 736, 144, 704)
+default_color = Color(0.047058824, 0.3647059, 0.47843137, 1)
+script = ExtResource("16_wsp8l")
+data = SubResource("Resource_y4wxs")
+materials = ExtResource("19_mqkx8")
+metadata/_custom_type_script = "uid://cu82hhgh2qcw6"
+
+[node name="SlopeCorner2" type="Line2D" parent="Structure3" index="23" unique_id=390939605]
+position = Vector2(-64, 0)
+points = PackedVector2Array(128, 592, 160, 592)
+default_color = Color(0.047058824, 0.3647059, 0.47843137, 1)
+script = ExtResource("16_wsp8l")
+data = SubResource("Resource_y4wxs")
+materials = ExtResource("19_mqkx8")
+metadata/_custom_type_script = "uid://cu82hhgh2qcw6"
+
+[node name="SlopeCorner3" type="Line2D" parent="Structure3" index="24" unique_id=1950520669]
+points = PackedVector2Array(128, 720, 96, 720)
+default_color = Color(0.047058824, 0.3647059, 0.47843137, 1)
+script = ExtResource("16_wsp8l")
+data = SubResource("Resource_pfaso")
+materials = ExtResource("19_mqkx8")
+metadata/_custom_type_script = "uid://cu82hhgh2qcw6"
+
+[node name="SlopeCorner4" type="Line2D" parent="Structure3" index="25" unique_id=568693740]
+position = Vector2(-64, 0)
+points = PackedVector2Array(192, 592, 160, 592)
+default_color = Color(0.047058824, 0.3647059, 0.47843137, 1)
+script = ExtResource("16_wsp8l")
+data = SubResource("Resource_2p1al")
+materials = ExtResource("19_mqkx8")
+metadata/_custom_type_script = "uid://cu82hhgh2qcw6"
+
+[node name="Anchor1" type="Node3D" parent="Structure3" index="26" unique_id=1633152708]
+transform = Transform3D(0.885645, 0.464363, 0, -0.464363, 0.885645, 0, 0, 0, 1, 0, 0, 0)
+script = ExtResource("36_m7h5x")
+metadata/_custom_type_script = "uid://cjb8v4v5ck0as"
+
+[node name="Camera1" parent="Structure3" index="27" unique_id=1029139000 instance=ExtResource("22_1w008")]
+position = Vector2(48, 592)
+length = 2.0
+height_offset = 5.25
+
+[node name="Camera2" parent="Structure3" index="28" unique_id=1763769463 instance=ExtResource("22_1w008")]
+position = Vector2(300, 592)
+length = 2.0
+rotation_z = -20.0
+height_offset = 7.4

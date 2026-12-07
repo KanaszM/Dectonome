@@ -25,4 +25,13 @@ func _ready() -> void:
 	Session.data.map_spawn_id = 0
 	
 	Session.reset_session()
+
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventKey:
+		var key_event := event as InputEventKey
+		
+		if key_event.is_pressed():
+			match key_event.keycode:
+				KEY_P: Session.reset_session()
 #endregion

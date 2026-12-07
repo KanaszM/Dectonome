@@ -17,6 +17,8 @@ func build() -> void:
 		super.build()
 		build_completed.emit()
 	
+	map_environment.update()
+	
 	_local_init_completed.connect(func_on_local_init_completed, CONNECT_ONE_SHOT)
 	_local_init()
 

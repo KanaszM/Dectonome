@@ -1,15 +1,11 @@
 [gd_resource type="Resource" script_class="STPolygonMaterials" format=3 uid="uid://sjifm2bqrlts"]
 
 [ext_resource type="Script" uid="uid://dndwpiiglyl15" path="res://modules/ShaperTech/polygon/st_polygon_materials.gd" id="1_oxlwc"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pg2sd"]
-emission_enabled = true
-emission = Color(0.90078163, 0, 1, 1)
-emission_energy_multiplier = 3.5
+[ext_resource type="Material" uid="uid://hnjq6ld060yu" path="res://resources/materials/mat_light_1.tres" id="1_w2k6f"]
 
 [resource]
 script = ExtResource("1_oxlwc")
 override_apply_to_top = true
 override_apply_to_bottom = true
 override_apply_to_sides = true
-override_material = SubResource("StandardMaterial3D_pg2sd")
+override_material = ExtResource("1_w2k6f")
