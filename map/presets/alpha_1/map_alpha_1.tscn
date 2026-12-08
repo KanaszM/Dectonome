@@ -218,7 +218,6 @@ override_material = SubResource("ShaderMaterial_tmvi6")
 [sub_resource type="Resource" id="Resource_djl2x"]
 script = ExtResource("28_i3bow")
 geometry_height = 3.5
-collision_enabled = false
 
 [sub_resource type="Shader" id="Shader_1w008"]
 code = "shader_type spatial;
@@ -294,7 +293,7 @@ shader_parameter/emission_energy_multiplier = 4.0
 shader_parameter/rotation_speed = 0.1
 shader_parameter/movement_speed = 0.15
 shader_parameter/max_radius = 1.0
-shader_parameter/min_radius = 1.0
+shader_parameter/min_radius = 0.0
 shader_parameter/translation = Vector2(0, 0)
 shader_parameter/scale = Vector2(1, 0.5)
 shader_parameter/rotation = 0.0
@@ -428,9 +427,12 @@ geometry_corner_right = 1.0
 [node name="MapAlpha1" unique_id=253987151 instance=ExtResource("1_nu3oy")]
 script = ExtResource("2_nbfkw")
 
-[node name="PlayerSpawn0_1" type="Node2D" parent="PlayerSpawnMarkers" parent_id_path=PackedInt32Array(672068280) index="0" unique_id=354860139]
+[node name="PlayerSpawnMarkers" parent="." index="1" unique_id=672068280]
+position = Vector2(0, 84)
+
+[node name="PlayerSpawn0_1" type="Node2D" parent="PlayerSpawnMarkers" index="0" unique_id=354860139]
 z_index = 1
-position = Vector2(124, 560)
+position = Vector2(52, -84)
 script = ExtResource("2_38nbf")
 height = 1.0
 metadata/_custom_type_script = "uid://hlml8h02erde"
@@ -1046,7 +1048,7 @@ metadata/_custom_type_script = "uid://4axabfx3yfs7"
 [node name="Transition1" type="Polygon2D" parent="Structure3" index="12" unique_id=67052226]
 position = Vector2(32, 32)
 color = Color(0, 0.91764706, 1, 0.49803922)
-polygon = PackedVector2Array(68, 552, 136, 552, 136, 640, 68, 640)
+polygon = PackedVector2Array(52, 552, 136, 552, 136, 640, 52, 640)
 script = ExtResource("18_4ljle")
 data = SubResource("Resource_7te5m")
 metadata/_custom_type_script = "uid://dvyvmqky6ng83"

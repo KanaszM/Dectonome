@@ -2,8 +2,6 @@
 class_name MapPropForceField1 extends STWall
 
 #region Constants
-const SHADER: Shader = preload("uid://chrnegpuea3n1")
-
 const SHADER_PARAM_TEXTURE: StringName = &"tex"
 const SHADER_PARAM_TILING: StringName = &"tilling"
 const SHADER_PARAM_MODULATE_COLOR: StringName = &"modulate_color"
@@ -66,7 +64,7 @@ func build() -> void:
 #region Private Methods
 func _ready() -> void:
 	_material = ShaderMaterial.new()
-	_material.shader = SHADER.duplicate() as Shader
+	_material.shader = Resources.SHD_SPATIAL_FORCE_FIELD_1.duplicate() as Shader
 	
 	materials = STWallMaterials.new()
 	materials.override_material = _material

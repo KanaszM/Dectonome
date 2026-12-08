@@ -1,10 +1,6 @@
 @tool
 class_name MapPropWallDetail2 extends STContainer
 
-#region Constants
-const DEFAULT_TEXTURE: CompressedTexture2D = preload("uid://bbuug2reykrq")
-#endregion
-
 #region Exports
 @export_range(0.0, 100.0, 0.001, "or_greater") var height: float = 4.0
 @export_range(0.0, 100.0, 0.001, "or_greater") var length_back: float = 12.0
@@ -36,7 +32,7 @@ func build() -> void:
 	var override_material: StandardMaterial3D = StandardMaterial3D.new()
 	var materials: STPolygonMaterials = STPolygonMaterials.new()
 	
-	override_material.albedo_texture = DEFAULT_TEXTURE
+	override_material.albedo_texture = Resources.TXT_PATTERN_11
 	override_material.albedo_color = color
 	
 	materials.override_apply_to_top = true

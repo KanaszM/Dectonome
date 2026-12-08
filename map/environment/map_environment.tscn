@@ -259,6 +259,7 @@ environment = SubResource("Environment_dyv1e")
 
 [node name="PlayerFollowNodes" type="Node3D" parent="." unique_id=1284131521]
 unique_name_in_owner = true
+visible = false
 
 [node name="PFExterior" type="Node3D" parent="PlayerFollowNodes" unique_id=1159085617]
 unique_name_in_owner = true
@@ -277,4 +278,5 @@ mesh = SubResource("SphereMesh_ojipc")
 
 [node name="PFIDust" type="MeshInstance3D" parent="PlayerFollowNodes/PFInterior" unique_id=215419582]
 unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 mesh = SubResource("SphereMesh_a74uv")

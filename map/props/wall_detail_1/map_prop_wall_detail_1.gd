@@ -2,7 +2,6 @@
 class_name MapPropWallDetail1 extends STContainer
 
 #region Constants
-const DEFAULT_TEXTURE: CompressedTexture2D = preload("uid://8rssv0horsrp")
 const DEFAULT_SCALE: Vector3 = Vector3(0.5, 0.5, 1.0)
 #endregion
 
@@ -40,7 +39,7 @@ func build() -> void:
 	
 	override_material.albedo_color = Color.BLACK
 	
-	sides_material.albedo_texture = DEFAULT_TEXTURE
+	sides_material.albedo_texture = Resources.TXT_PATTERN_12
 	sides_material.albedo_color = color
 	sides_material.uv1_scale = DEFAULT_SCALE
 	

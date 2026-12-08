@@ -1,7 +1,7 @@
 class_name PlayerController extends FPSController
 
 #region Constants
-const PACK_UID_LOCAL: String = "uid://dxo8xx7d1f5yd"
+const PACK_PATH: String = "res://player_controller/player_controller.tscn"
 
 const DEFAULT_CAMERA_RIG_POSITION: Vector3 = Vector3(0.0, 1.7, 0.0)
 #endregion
@@ -15,15 +15,11 @@ const DEFAULT_CAMERA_RIG_POSITION: Vector3 = Vector3(0.0, 1.7, 0.0)
 @onready var cursor := %Cursor as PlayerControllerCursor
 #endregion
 
-#region Private Variables
-var _current_game_mode: Session.GameMode
-#endregion
-
 #region Public Methods
 static func instantiate(
 	data_reference: FPSControllerData = null,
 	camera_data_reference: FPSControllerCameraData = null,
-	pack_uid_override: String = PACK_UID_LOCAL,
+	pack_uid_override: String = PACK_PATH,
 	controller_data_reference: PlayerControllerData = null,
 	) -> PlayerController:
 		var instance := super.instantiate(
@@ -44,7 +40,7 @@ func update() -> void:
 			controller_data = PlayerControllerData.new()
 		
 		cursor.update(controller_data)
-		model.update(self)
+		model.update()
 	
 	updated.connect(func_on_updated, CONNECT_ONE_SHOT)
 	super.update()
@@ -72,7 +68,6 @@ func apply_game_mode(mode: Session.GameMode, instant: bool = false) -> void:
 		else Vector3(0.0, 0.0, controller_data.exterior_camera_distance_offset)
 		)
 	
-	_current_game_mode = mode
 	model.visible = not target_perspective
 	cursor.visible = not target_perspective and controller_data.exterior_cursor_enabled
 	
@@ -106,20 +101,22 @@ func apply_game_mode(mode: Session.GameMode, instant: bool = false) -> void:
 func _physics_process(delta: float) -> void:
 	super._physics_process(delta)
 	
-	if _current_game_mode != Session.GameMode.EXTERIOR:
+	if Session.game_mode != Session.GameMode.EXTERIOR:
 		return
 	
 	cursor.apply_physics_process(
 		delta,
 		)
 	
-	var movement_direction: Vector3 = Vector3(velocity.x, 0.0, velocity.z)
+	var turn_direction: Vector3 = Vector3(velocity.x, 0.0, velocity.z)
 	
-	if movement_direction.is_zero_approx():
+	if turn_direction.is_zero_approx():
 		return
 	
-	var target_basis: Basis = Basis.looking_at(movement_direction, Vector3.UP)
-	var turn_weight: float = 1.0 - exp(-maxf(0.0, controller_data.exterior_model_turn_speed) * delta)
+	var target_basis: Basis = Basis.looking_at(turn_direction, Vector3.UP)
+	var turn_weight: float = (
+		1.0 - exp(-maxf(0.0, controller_data.exterior_model_turn_speed) * delta)
+		)
 	
 	model.basis = model.basis.slerp(target_basis, turn_weight)
 

@@ -26,25 +26,28 @@ class_name MapEnvironment extends Node3D
 @onready var pfi_dust_shader := pfi_dust_material.shader as Shader
 #endregion
 
+
 #region Public Methods
 func update() -> void:
+	if Engine.is_editor_hint():
+		return
+	
+	if not Session.game_mode_changed.is_connected(_on_session_game_mode_changed):
+		Session.game_mode_changed.connect(_on_session_game_mode_changed)
+	
 	_update_player_follow_nodes_visibility()
-	set_physics_process(not Engine.is_editor_hint())
+	set_physics_process(true)
 #endregion
 
 #region Private Methods
 func _ready() -> void:
 	set_physics_process(false)
-	
-	if Engine.is_editor_hint():
-		player_follow_nodes.visible = false
-	
-	else:
-		player_follow_nodes.visible = true
-		Session.game_mode_changed.connect(_on_session_game_mode_changed)
+	player_follow_nodes.visible = false
 
 
 func _update_player_follow_nodes_visibility() -> void:
+	player_follow_nodes.visible = true
+	
 	match Session.game_mode:
 		Session.GameMode.EXTERIOR:
 			pf_interior.visible = false

@@ -9,7 +9,12 @@ signal player_controller_reset_completed(state: bool)
 #endregion
 
 #region Private Variables
+var _player_dummy_models_removed_bounds: Vector2i
+#endregion
+
+#region Private Variables
 var _updater_player_controller_reset: Updater = Updater.new(self, [
+	_update_step_player_controller_reset_remove_dummy_models,
 	_update_step_player_controller_reset_remove_current_player_controller,
 	_update_step_player_controller_reset_add_new_player_controller,
 	], true, true)
@@ -50,13 +55,22 @@ func reset_player_controller() -> void:
 #endregion
 
 #region Private Methods
-func _ready() -> void:
-	Session.game_mode_changed.connect(_on_session_game_mode_changed)
+func _update_dummy_models() -> void:
+	for child: Node in Hub.player_controller_container.get_children():
+		if child is PlayerControllerModel:
+			(child as PlayerControllerModel).queue_free()
+	
+	var player_controller: PlayerController = get_current_player_controller()
+	var next_dummy_model: PlayerControllerModel = PlayerControllerModel.instantiate_as_dummy(
+		player_controller.global_transform
+		)
+	
+	Hub.player_controller_container.add_child.call_deferred(next_dummy_model)
 
 
 func _on_session_game_mode_changed(mode: Session.GameMode) -> void:
-	if _current_player_controller != null:
-		_current_player_controller.apply_game_mode(mode)
+	_update_dummy_models()
+	_current_player_controller.apply_game_mode(mode)
 
 
 func _on_player_height_changed(new_height: float) -> void:
@@ -66,6 +80,32 @@ func _on_player_height_changed(new_height: float) -> void:
 #endregion
 
 #region Private Methods (Player Controller Reset Update Steps)
+func _update_step_player_controller_reset_remove_dummy_models() -> void:
+	var player_dummy_models: Array[PlayerControllerModel]
+	
+	for child: Node in Hub.player_controller_container.get_children():
+		if child is PlayerControllerModel:
+			player_dummy_models.append(child as PlayerControllerModel)
+	
+	if player_dummy_models.is_empty():
+		_updater_player_controller_reset.proceed()
+		return
+	
+	var func_on_player_dummy_model_tree_exited: Callable = func() -> void:
+		_player_dummy_models_removed_bounds.x += 1
+		
+		if _player_dummy_models_removed_bounds.x == _player_dummy_models_removed_bounds.y:
+			_updater_player_controller_reset.proceed()
+	
+	_player_dummy_models_removed_bounds = Vector2i(0, player_dummy_models.size())
+	
+	for player_dummy_model: PlayerControllerModel in player_dummy_models:
+		player_dummy_model.tree_exited.connect(
+			func_on_player_dummy_model_tree_exited, CONNECT_ONE_SHOT
+			)
+		player_dummy_model.queue_free()
+
+
 func _update_step_player_controller_reset_remove_current_player_controller() -> void:
 	var current_player_controller: PlayerController = get_current_player_controller()
 	
@@ -75,6 +115,9 @@ func _update_step_player_controller_reset_remove_current_player_controller() -> 
 	
 	if current_player_controller.height_changed.is_connected(_on_player_height_changed):
 		current_player_controller.height_changed.disconnect(_on_player_height_changed)
+	
+	if Session.game_mode_changed.is_connected(_on_session_game_mode_changed):
+		Session.game_mode_changed.disconnect(_on_session_game_mode_changed)
 	
 	var func_on_current_player_controller_tree_exited: Callable = func() -> void:
 		_current_player_controller = null
@@ -101,7 +144,7 @@ func _update_step_player_controller_reset_add_new_player_controller() -> void:
 	_current_player_controller = PlayerController.instantiate(
 		controller_data,
 		FPSControllerCameraData.new(),
-		PlayerController.PACK_UID_LOCAL,
+		PlayerController.PACK_PATH,
 		Session.data.player_data,
 		)
 	
@@ -119,6 +162,7 @@ func _update_step_player_controller_reset_add_new_player_controller() -> void:
 	
 	var func_on_current_player_controller_updated: Callable = func(state: bool) -> void:
 		if state:
+			Session.game_mode_changed.connect(_on_session_game_mode_changed)
 			_current_player_controller.height_changed.connect(_on_player_height_changed)
 			_current_player_controller.apply_game_mode(Session.game_mode, true)
 		
