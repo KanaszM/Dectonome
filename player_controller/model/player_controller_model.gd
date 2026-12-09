@@ -2,7 +2,7 @@
 class_name PlayerControllerModel extends Node3D
 
 #region Enums
-enum MaterialType {INTERIOR, EXTERIOR}
+enum MaterialType {INTERIOR, EXTERIOR, TRANSPARENT}
 #endregion
 
 #region Constants
@@ -55,10 +55,11 @@ const ANIMATION_SPEED_AIR_LAND: float = 1.0
 #region Private Variables
 var _controller: PlayerController
 
+var _is_initialized: bool
 var _is_dummy: bool
-var _initial_dummy_transform: Transform3D
+
+var _dummy_initial_transform: Transform3D
 var _dummy_head_look_at_modifier: LookAtModifier3D
-var _dummy_material_type: MaterialType
 
 var _animation_air_jump_played: bool
 var _animation_air_land_played: bool
@@ -66,40 +67,38 @@ var _can_animate_locomotion: bool
 #endregion
 
 #region Public Methods
-static func instantiate_as_dummy(
-	initial_dummy_transform: Transform3D, material_type: MaterialType
-	) -> PlayerControllerModel:
-		var pack := load(PACK_PATH) as PackedScene
-		
-		if pack == null or not pack.can_instantiate():
-			push_error("PlayerControllerModel could not be loaded from path: %s!" % PACK_PATH)
-			return null
-		
-		var instance := pack.instantiate() as PlayerControllerModel
-		
-		if instance == null:
-			push_error("PlayerControllerModel could not be instantiated from path: %s!" % PACK_PATH)
-			return null
-		
-		instance._is_dummy = true
-		instance._initial_dummy_transform = initial_dummy_transform
-		instance._dummy_material_type = material_type
-		
-		return instance
-
-
-func update(material_type: MaterialType) -> void:
-	set_physics_process(false)
-	_controller = Player.get_current_player_controller()
+static func instantiate_as_dummy(dummy_initial_transform: Transform3D) -> PlayerControllerModel:
+	var pack := load(PACK_PATH) as PackedScene
 	
-	#region General Updates
-	_update_animations()
-	apply_material_type(material_type)
+	if pack == null or not pack.can_instantiate():
+		push_error("PlayerControllerModel could not be loaded from path: %s!" % PACK_PATH)
+		return null
+	
+	var instance := pack.instantiate() as PlayerControllerModel
+	
+	if instance == null:
+		push_error("PlayerControllerModel could not be instantiated from path: %s!" % PACK_PATH)
+		return null
+	
+	instance._is_dummy = true
+	instance._dummy_initial_transform = dummy_initial_transform
+	
+	return instance
+
+
+func update() -> void:
+	set_physics_process(false)
+	
+	#region Init
+	if not _is_initialized:
+		_controller = Player.get_current_player_controller()
+		_update_animations()
+		_is_initialized = true
 	#endregion
 	
 	#region Dummy Mode Setup
 	if _is_dummy:
-		transform = _initial_dummy_transform
+		transform = _dummy_initial_transform
 		_update_dummy_head_look()
 		_update_dummy_rotation()
 		_update_dummy_position()
@@ -110,7 +109,7 @@ func update(material_type: MaterialType) -> void:
 	_physics_process(0.0)
 
 
-func apply_material_type(material_type: MaterialType) -> void:
+func set_materials(material_type: MaterialType, shadows_only: bool = false) -> void:
 	var material_base: StandardMaterial3D
 	var material_misc: StandardMaterial3D
 	var material_accent: StandardMaterial3D
@@ -126,6 +125,11 @@ func apply_material_type(material_type: MaterialType) -> void:
 			material_misc = Resources.MAT_PLAYER_MISC_ALL
 			material_accent = Resources.MAT_PLAYER_ACCENT_EXTERIOR
 	
+	mannequin_mesh.cast_shadow = (
+		GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+		if shadows_only
+		else GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+		)
 	_apply_materials(material_base, material_misc, material_accent)
 #endregion
 
@@ -134,18 +138,18 @@ func _ready() -> void:
 	set_physics_process(false)
 	
 	if _is_dummy and not Engine.is_editor_hint():
-		update(_dummy_material_type)
+		update()
 
 
 func _physics_process(delta: float) -> void:
 	if _is_dummy:
-		_process_dummy(delta)
+		_update_dummy_rotation(delta)
 	
 	else:
-		_process_player()
+		_process_animations()
 
 
-func _process_player() -> void:
+func _process_animations() -> void:
 	if _controller.is_grounded():
 		if _animation_air_jump_played:
 			var func_on_animation_finished: Callable = func(_anim_name: StringName) -> void:
@@ -179,10 +183,6 @@ func _process_player() -> void:
 			_play_animation(ANIMATION_AIR_JUMP, ANIMATION_SPEED_AIR_JUMP)
 			_animation_air_land_played = false
 			_animation_air_jump_played = true
-
-
-func _process_dummy(delta: float) -> void:
-	_update_dummy_rotation(delta)
 
 
 func _update_animations() -> void:

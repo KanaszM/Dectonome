@@ -31,23 +31,8 @@ static func instantiate(
 		return instance
 
 
-func update() -> void:
-	var func_on_updated: Callable = func(state: bool) -> void:
-		if not state:
-			return
-		
-		if controller_data == null:
-			controller_data = PlayerControllerData.new()
-		
-		cursor.update(controller_data)
-		model.update(PlayerControllerModel.MaterialType.EXTERIOR)
-	
-	updated.connect(func_on_updated, CONNECT_ONE_SHOT)
-	super.update()
-
-
 func apply_game_mode(mode: Session.GameMode, instant: bool = false) -> void:
-	var target_perspective: bool = mode != Session.GameMode.EXTERIOR
+	var target_perspective: bool = mode == Session.GameMode.INTERIOR
 	var target_yaw: float = deg_to_rad(controller_data.exterior_camera_yaw_degrees)
 	
 	if target_perspective:
@@ -68,10 +53,19 @@ func apply_game_mode(mode: Session.GameMode, instant: bool = false) -> void:
 		else Vector3(0.0, 0.0, controller_data.exterior_camera_distance_offset)
 		)
 	
-	model.visible = not target_perspective
+	model.update()
+	model.set_materials(
+		(
+			PlayerControllerModel.MaterialType.INTERIOR 
+			if target_perspective
+			else PlayerControllerModel.MaterialType.EXTERIOR
+			),
+		target_perspective
+		)
 	cursor.visible = not target_perspective and controller_data.exterior_cursor_enabled
 	
 	if cursor.visible:
+		cursor.update()
 		cursor.reset_position()
 	
 	if camera_rig.pose_transition_finished.is_connected(_on_pose_transition_finished):

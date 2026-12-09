@@ -62,14 +62,16 @@ func _update_dummy_models() -> void:
 	
 	var player_controller: PlayerController = get_current_player_controller()
 	var next_dummy_model: PlayerControllerModel = PlayerControllerModel.instantiate_as_dummy(
-		player_controller.global_transform,
-		(
+		player_controller.global_transform
+		)
+	var func_on_dummy_model_ready: Callable = func() -> void:
+		next_dummy_model.set_materials(
 			PlayerControllerModel.MaterialType.INTERIOR
 			if Session.game_mode == Session.GameMode.EXTERIOR
 			else PlayerControllerModel.MaterialType.EXTERIOR
 			)
-		)
 	
+	next_dummy_model.ready.connect(func_on_dummy_model_ready, CONNECT_ONE_SHOT)
 	Hub.player_controller_container.add_child.call_deferred(next_dummy_model)
 
 
