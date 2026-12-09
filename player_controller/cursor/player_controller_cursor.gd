@@ -27,6 +27,9 @@ func update() -> void:
 
 
 func reset_position() -> void:
+	if not is_inside_tree():
+		return
+	
 	global_position = _controller.global_position
 	_previous_position = global_position
 	_is_mouse_moved = false

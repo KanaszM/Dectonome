@@ -95,13 +95,17 @@ func apply_game_mode(mode: Session.GameMode, instant: bool = false) -> void:
 func _physics_process(delta: float) -> void:
 	super._physics_process(delta)
 	
-	if Session.game_mode != Session.GameMode.EXTERIOR:
+	#region First Person Model Turning
+	if Session.game_mode == Session.GameMode.INTERIOR:
+		model.basis = camera_rig.get_yaw_basis()
 		return
+	#endregion
 	
-	cursor.apply_physics_process(
-		delta,
-		)
+	#region Cursor Position Update
+	cursor.apply_physics_process(delta)
+	#endregion
 	
+	#region Top Down Model Turning
 	var turn_direction: Vector3 = Vector3(velocity.x, 0.0, velocity.z)
 	
 	if turn_direction.is_zero_approx():
@@ -113,6 +117,7 @@ func _physics_process(delta: float) -> void:
 		)
 	
 	model.basis = model.basis.slerp(target_basis, turn_weight)
+	#endregion
 
 
 func _set_camera_projection(target_perspective: bool) -> void:

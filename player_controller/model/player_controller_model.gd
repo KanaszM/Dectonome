@@ -57,6 +57,7 @@ var _controller: PlayerController
 
 var _is_initialized: bool
 var _is_dummy: bool
+var _is_shadows_only: bool
 
 var _dummy_initial_transform: Transform3D
 var _dummy_head_look_at_modifier: LookAtModifier3D
@@ -125,6 +126,7 @@ func set_materials(material_type: MaterialType, shadows_only: bool = false) -> v
 			material_misc = Resources.MAT_PLAYER_MISC_ALL
 			material_accent = Resources.MAT_PLAYER_ACCENT_EXTERIOR
 	
+	_is_shadows_only = shadows_only
 	mannequin_mesh.cast_shadow = (
 		GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
 		if shadows_only
@@ -152,16 +154,20 @@ func _physics_process(delta: float) -> void:
 func _process_animations() -> void:
 	if _controller.is_grounded():
 		if _animation_air_jump_played:
-			var func_on_animation_finished: Callable = func(_anim_name: StringName) -> void:
-				_can_animate_locomotion = true
+			if _is_shadows_only:
+				_animation_air_jump_played = false
 			
-			_can_animate_locomotion = false
-			_animation_air_jump_played = false
-			
-			mannequin_animations.animation_finished.connect(
-				func_on_animation_finished, CONNECT_ONE_SHOT
-				)
-			_play_animation(ANIMATION_AIR_LAND, ANIMATION_SPEED_AIR_LAND)
+			else:
+				var func_on_animation_finished: Callable = func(_anim_name: StringName) -> void:
+					_can_animate_locomotion = true
+				
+				_can_animate_locomotion = false
+				_animation_air_jump_played = false
+				
+				mannequin_animations.animation_finished.connect(
+					func_on_animation_finished, CONNECT_ONE_SHOT
+					)
+				_play_animation(ANIMATION_AIR_LAND, ANIMATION_SPEED_AIR_LAND)
 		
 		if _can_animate_locomotion:
 			if _controller.is_moving():
