@@ -16,6 +16,7 @@
 script = ExtResource("5_y45q5")
 geometry_distance = 2.0
 geometry_height = 0.15
+geometry_sync_visibility = false
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_idlf1"]
 albedo_color = Color(0, 0.9372549, 1, 1)
@@ -33,11 +34,13 @@ override_material = SubResource("StandardMaterial3D_idlf1")
 [sub_resource type="Resource" id="Resource_idlf1"]
 script = ExtResource("5_y45q5")
 geometry_height = 0.1
+geometry_sync_visibility = false
 
 [sub_resource type="Resource" id="Resource_lxk7k"]
 script = ExtResource("11_uo684")
 geometry_width = 0.1
 geometry_flipped = true
+geometry_sync_visibility = false
 geometry_curve_value = 0.5
 geometry_curve_segments = 4
 geometry_curve_strength = 5.0
@@ -80,6 +83,7 @@ omni_range = 4.0
 
 [node name="PolyLight1" type="Polygon2D" parent="Anchor" unique_id=498863952 node_paths=PackedStringArray("parent_custom_node")]
 unique_name_in_owner = true
+visible = false
 texture_filter = 1
 texture_repeat = 2
 color = Color(0, 0.9372549, 1, 1)
@@ -93,6 +97,7 @@ metadata/_custom_type_script = "uid://4axabfx3yfs7"
 
 [node name="PolyLight2" type="Polygon2D" parent="Anchor" unique_id=2044382914 node_paths=PackedStringArray("parent_custom_node")]
 unique_name_in_owner = true
+visible = false
 texture_filter = 1
 texture_repeat = 2
 color = Color(0, 0.9372549, 1, 1)
@@ -106,6 +111,7 @@ metadata/_custom_type_script = "uid://4axabfx3yfs7"
 
 [node name="Slope1" type="Line2D" parent="Anchor" unique_id=1586920075 node_paths=PackedStringArray("parent_custom_node")]
 unique_name_in_owner = true
+visible = false
 points = PackedVector2Array(5, 5, 1, 1)
 width = 1.0
 default_color = Color(0, 0, 0, 1)
@@ -117,6 +123,7 @@ metadata/_custom_type_script = "uid://cu82hhgh2qcw6"
 
 [node name="Slope2" type="Line2D" parent="Anchor" unique_id=497081757 node_paths=PackedStringArray("parent_custom_node")]
 unique_name_in_owner = true
+visible = false
 points = PackedVector2Array(-5, -5, -1, -1)
 width = 1.0
 default_color = Color(0, 0, 0, 1)
@@ -128,6 +135,7 @@ metadata/_custom_type_script = "uid://cu82hhgh2qcw6"
 
 [node name="Slope3" type="Line2D" parent="Anchor" unique_id=579265937 node_paths=PackedStringArray("parent_custom_node")]
 unique_name_in_owner = true
+visible = false
 points = PackedVector2Array(-5, 5, -1, 1)
 width = 1.0
 default_color = Color(0, 0, 0, 1)
@@ -139,6 +147,7 @@ metadata/_custom_type_script = "uid://cu82hhgh2qcw6"
 
 [node name="Slope4" type="Line2D" parent="Anchor" unique_id=1129677129 node_paths=PackedStringArray("parent_custom_node")]
 unique_name_in_owner = true
+visible = false
 points = PackedVector2Array(5, -5, 1, -1)
 width = 1.0
 default_color = Color(0, 0, 0, 1)

@@ -62,7 +62,12 @@ func _update_dummy_models() -> void:
 	
 	var player_controller: PlayerController = get_current_player_controller()
 	var next_dummy_model: PlayerControllerModel = PlayerControllerModel.instantiate_as_dummy(
-		player_controller.global_transform
+		player_controller.global_transform,
+		(
+			PlayerControllerModel.MaterialType.INTERIOR
+			if Session.game_mode == Session.GameMode.EXTERIOR
+			else PlayerControllerModel.MaterialType.EXTERIOR
+			)
 		)
 	
 	Hub.player_controller_container.add_child.call_deferred(next_dummy_model)
@@ -152,7 +157,7 @@ func _update_step_player_controller_reset_add_new_player_controller() -> void:
 		_updater_player_controller_reset.abort()
 		return
 	
-	var spawn_marker: STMarker = current_map_preset.get_player_spawn_marker(
+	var spawn_marker: MapMarkerSpawnPlayer = current_map_preset.get_player_spawn_marker(
 		Session.data.map_spawn_id
 		)
 	
@@ -162,7 +167,9 @@ func _update_step_player_controller_reset_add_new_player_controller() -> void:
 	
 	var func_on_current_player_controller_updated: Callable = func(state: bool) -> void:
 		if state:
+			Session.set_game_mode(spawn_marker.game_mode)
 			Session.game_mode_changed.connect(_on_session_game_mode_changed)
+			
 			_current_player_controller.height_changed.connect(_on_player_height_changed)
 			_current_player_controller.apply_game_mode(Session.game_mode, true)
 		

@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://dwdt1n8ymwbbt"]
 
 [ext_resource type="PackedScene" uid="uid://c6grovnk0ukwa" path="res://map/preset/map_preset.tscn" id="1_nu3oy"]
-[ext_resource type="Script" uid="uid://hlml8h02erde" path="res://modules/ShaperTech/classes/st_marker.gd" id="2_38nbf"]
 [ext_resource type="Script" uid="uid://djymnlgr2euke" path="res://map/presets/alpha_1/map_alpha_1.gd" id="2_nbfkw"]
+[ext_resource type="Script" uid="uid://ca06xx1xge1i3" path="res://map/marker/map_marker_spawn_player.gd" id="3_1w008"]
 [ext_resource type="Script" uid="uid://4axabfx3yfs7" path="res://modules/ShaperTech/polygon/st_polygon.gd" id="3_exlav"]
 [ext_resource type="Resource" uid="uid://pkqisfvsk4ji" path="res://resources/st_materials/terrain/st_mat_terrain_1.tres" id="4_4ljle"]
 [ext_resource type="Script" uid="uid://65nx72dnfg35" path="res://modules/ShaperTech/polygon/st_polygon_data.gd" id="4_23mtd"]
@@ -218,6 +218,7 @@ override_material = SubResource("ShaderMaterial_tmvi6")
 [sub_resource type="Resource" id="Resource_djl2x"]
 script = ExtResource("28_i3bow")
 geometry_height = 3.5
+collision_enabled = false
 
 [sub_resource type="Shader" id="Shader_1w008"]
 code = "shader_type spatial;
@@ -293,7 +294,7 @@ shader_parameter/emission_energy_multiplier = 4.0
 shader_parameter/rotation_speed = 0.1
 shader_parameter/movement_speed = 0.15
 shader_parameter/max_radius = 1.0
-shader_parameter/min_radius = 0.0
+shader_parameter/min_radius = 1.0
 shader_parameter/translation = Vector2(0, 0)
 shader_parameter/scale = Vector2(1, 0.5)
 shader_parameter/rotation = 0.0
@@ -427,15 +428,12 @@ geometry_corner_right = 1.0
 [node name="MapAlpha1" unique_id=253987151 instance=ExtResource("1_nu3oy")]
 script = ExtResource("2_nbfkw")
 
-[node name="PlayerSpawnMarkers" parent="." index="1" unique_id=672068280]
-position = Vector2(0, 84)
-
-[node name="PlayerSpawn0_1" type="Node2D" parent="PlayerSpawnMarkers" index="0" unique_id=354860139]
+[node name="PlayerSpawn0_1" type="Node2D" parent="PlayerSpawnMarkers" parent_id_path=PackedInt32Array(672068280) index="0" unique_id=1484496782]
 z_index = 1
-position = Vector2(52, -84)
-script = ExtResource("2_38nbf")
+position = Vector2(140, -36)
+script = ExtResource("3_1w008")
 height = 1.0
-metadata/_custom_type_script = "uid://hlml8h02erde"
+metadata/_custom_type_script = "uid://ca06xx1xge1i3"
 
 [node name="Exterior" type="Node2D" parent="." index="2" unique_id=185993077]
 script = ExtResource("5_pg2sd")

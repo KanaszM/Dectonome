@@ -1,4 +1,9 @@
+@tool
 class_name PlayerControllerModel extends Node3D
+
+#region Enums
+enum MaterialType {INTERIOR, EXTERIOR}
+#endregion
 
 #region Constants
 const PACK_PATH: String = "res://player_controller/model/player_controller_model.tscn"
@@ -8,17 +13,19 @@ const ANIMATION_WALK: StringName = &"walk"
 const ANIMATION_RUN: StringName = &"run"
 const ANIMATION_AIR_JUMP: StringName = &"air_jump"
 const ANIMATION_AIR_LAND: StringName = &"air_jump_anticipation"
-const ANIMATIONS_LOOPED: Array[StringName] = [
-	ANIMATION_IDLE, ANIMATION_WALK, ANIMATION_RUN,
-	]
+const ANIMATIONS_LOOPED: Array[StringName] = [ANIMATION_IDLE, ANIMATION_WALK, ANIMATION_RUN]
 
 const BLEND_TIME: float = 0.2
 
-const DUMMY_TURN_SPEED: float = 1.5
+const DUMMY_TURN_SPEED: float = 0.1
 const DUMMY_POSITION_OFFSET: float = 1.0
 const DUMMY_POSITION_MIN_DIRECTION: float = 0.001
 const DUMMY_POSITION_SNAP_OFFSET_Y: float = 0.5
 const DUMMY_POSITION_SNAP_DEPTH: float = 20.0
+
+const DUMMY_HEAD_LOOK_AT_BONE_NAME: StringName = &"head"
+const DUMMY_HEAD_LOOK_AT_MAX_ANGLE_DEGREES: float = 90.0
+const DUMMY_HEAD_LOOK_AT_RETARGET_DURATION: float = 0.15
 
 const ANIMATION_SPEED_IDLE: float = 1.0
 const ANIMATION_SPEED_MOVE_WALK: float = 0.8
@@ -28,14 +35,21 @@ const ANIMATION_SPEED_AIR_JUMP: float = 0.75
 const ANIMATION_SPEED_AIR_LAND: float = 1.0
 #endregion
 
+#region Exports
+@export_group("Editor", "editor_")
+@export_subgroup("Materials", "editor_material_")
+@export_tool_button("Apply") var editor_material_apply: Callable = _update_editor_materials
+@export var editor_material_base: StandardMaterial3D
+@export var editor_material_misc: StandardMaterial3D
+@export var editor_material_accent: StandardMaterial3D
+#endregion
+
 #region Public References
 @onready var mannequin := %Mannequin as Node3D
-@onready var mannequin_animation_player := mannequin.get_node(^"AnimationPlayer") as AnimationPlayer
-@onready var mannequin_mesh := mannequin.get_node(^"root/Skeleton3D/body_001") as MeshInstance3D
-
-@onready var material_azul := mannequin_mesh.mesh.surface_get_material(0) as StandardMaterial3D
-@onready var material_negro := mannequin_mesh.mesh.surface_get_material(1) as StandardMaterial3D
-@onready var material_blanco := mannequin_mesh.mesh.surface_get_material(2) as StandardMaterial3D
+@onready var mannequin_root := mannequin.get_node(^"root") as Node3D
+@onready var mannequin_skeleton := mannequin_root.get_node(^"Skeleton3D") as Skeleton3D
+@onready var mannequin_mesh := mannequin_skeleton.get_node(^"body_001") as MeshInstance3D
+@onready var mannequin_animations := mannequin.get_node(^"AnimationPlayer") as AnimationPlayer
 #endregion
 
 #region Private Variables
@@ -43,6 +57,8 @@ var _controller: PlayerController
 
 var _is_dummy: bool
 var _initial_dummy_transform: Transform3D
+var _dummy_head_look_at_modifier: LookAtModifier3D
+var _dummy_material_type: MaterialType
 
 var _animation_air_jump_played: bool
 var _animation_air_land_played: bool
@@ -51,7 +67,7 @@ var _can_animate_locomotion: bool
 
 #region Public Methods
 static func instantiate_as_dummy(
-	initial_dummy_transform: Transform3D = Transform3D.IDENTITY
+	initial_dummy_transform: Transform3D, material_type: MaterialType
 	) -> PlayerControllerModel:
 		var pack := load(PACK_PATH) as PackedScene
 		
@@ -67,37 +83,58 @@ static func instantiate_as_dummy(
 		
 		instance._is_dummy = true
 		instance._initial_dummy_transform = initial_dummy_transform
+		instance._dummy_material_type = material_type
 		
 		return instance
 
 
-func update() -> void:
+func update(material_type: MaterialType) -> void:
 	set_physics_process(false)
 	_controller = Player.get_current_player_controller()
 	
-	#region Update Animations
-	for looped_animation_name: StringName in ANIMATIONS_LOOPED:
-		mannequin_animation_player.get_animation(
-			looped_animation_name
-			).loop_mode = Animation.LOOP_LINEAR
+	#region General Updates
+	_update_animations()
+	apply_material_type(material_type)
 	#endregion
 	
+	#region Dummy Mode Setup
 	if _is_dummy:
+		transform = _initial_dummy_transform
+		_update_dummy_head_look()
 		_update_dummy_rotation()
 		_update_dummy_position()
 		_play_animation(ANIMATION_IDLE, ANIMATION_SPEED_IDLE)
+	#endregion
 	
 	set_physics_process(true)
 	_physics_process(0.0)
+
+
+func apply_material_type(material_type: MaterialType) -> void:
+	var material_base: StandardMaterial3D
+	var material_misc: StandardMaterial3D
+	var material_accent: StandardMaterial3D
+	
+	match material_type:
+		MaterialType.INTERIOR:
+			material_base = Resources.MAT_PLAYER_BASE_INTERIOR
+			material_misc = Resources.MAT_PLAYER_MISC_ALL
+			material_accent = Resources.MAT_PLAYER_ACCENT_INTERIOR
+		
+		MaterialType.EXTERIOR:
+			material_base = Resources.MAT_PLAYER_BASE_EXTERIOR
+			material_misc = Resources.MAT_PLAYER_MISC_ALL
+			material_accent = Resources.MAT_PLAYER_ACCENT_EXTERIOR
+	
+	_apply_materials(material_base, material_misc, material_accent)
 #endregion
 
 #region Private Methods
 func _ready() -> void:
 	set_physics_process(false)
 	
-	if _is_dummy:
-		transform = _initial_dummy_transform
-		update()
+	if _is_dummy and not Engine.is_editor_hint():
+		update(_dummy_material_type)
 
 
 func _physics_process(delta: float) -> void:
@@ -117,7 +154,7 @@ func _process_player() -> void:
 			_can_animate_locomotion = false
 			_animation_air_jump_played = false
 			
-			mannequin_animation_player.animation_finished.connect(
+			mannequin_animations.animation_finished.connect(
 				func_on_animation_finished, CONNECT_ONE_SHOT
 				)
 			_play_animation(ANIMATION_AIR_LAND, ANIMATION_SPEED_AIR_LAND)
@@ -146,6 +183,16 @@ func _process_player() -> void:
 
 func _process_dummy(delta: float) -> void:
 	_update_dummy_rotation(delta)
+
+
+func _update_animations() -> void:
+	for looped_animation_name: StringName in ANIMATIONS_LOOPED:
+		mannequin_animations.get_animation(looped_animation_name).loop_mode = Animation.LOOP_LINEAR
+
+
+func _update_editor_materials() -> void:
+	_apply_materials(editor_material_base, editor_material_misc, editor_material_accent)
+	_play_animation(ANIMATION_IDLE, ANIMATION_SPEED_IDLE)
 
 
 func _update_dummy_rotation(delta: float = 0.0) -> void:
@@ -188,9 +235,36 @@ func _update_dummy_position() -> void:
 		global_position.y = result.position.y
 
 
-func _play_animation(animation_name: StringName, speed_scale: float = 1.0) -> void:
-	mannequin_animation_player.speed_scale = speed_scale
+func _update_dummy_head_look() -> void:
+	var max_angle: float = deg_to_rad(DUMMY_HEAD_LOOK_AT_MAX_ANGLE_DEGREES)
 	
-	if mannequin_animation_player.current_animation != animation_name:
-		mannequin_animation_player.play(animation_name, BLEND_TIME)
+	_dummy_head_look_at_modifier = LookAtModifier3D.new()
+	_dummy_head_look_at_modifier.bone_name = DUMMY_HEAD_LOOK_AT_BONE_NAME
+	_dummy_head_look_at_modifier.forward_axis = SkeletonModifier3D.BONE_AXIS_PLUS_Z
+	_dummy_head_look_at_modifier.primary_rotation_axis = Vector3.AXIS_Y
+	_dummy_head_look_at_modifier.use_secondary_rotation = true
+	_dummy_head_look_at_modifier.use_angle_limitation = true
+	_dummy_head_look_at_modifier.symmetry_limitation = true
+	_dummy_head_look_at_modifier.primary_limit_angle = max_angle
+	_dummy_head_look_at_modifier.secondary_limit_angle = max_angle
+	_dummy_head_look_at_modifier.duration = DUMMY_HEAD_LOOK_AT_RETARGET_DURATION
+	_dummy_head_look_at_modifier.active = true
+	_dummy_head_look_at_modifier.target_node = _controller.camera.get_path()
+	
+	mannequin_skeleton.add_child(_dummy_head_look_at_modifier)
+
+
+func _apply_materials(
+	base: StandardMaterial3D, misc: StandardMaterial3D, accent: StandardMaterial3D
+	) -> void:
+		mannequin_mesh.set_surface_override_material(0, base)
+		mannequin_mesh.set_surface_override_material(1, misc)
+		mannequin_mesh.set_surface_override_material(2, accent)
+
+
+func _play_animation(animation_name: StringName, speed_scale: float = 1.0) -> void:
+	mannequin_animations.speed_scale = speed_scale
+	
+	if mannequin_animations.current_animation != animation_name:
+		mannequin_animations.play(animation_name, BLEND_TIME)
 #endregion

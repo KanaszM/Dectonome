@@ -1,0 +1,21 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://3chwbwsso7ry"]
+
+[ext_resource type="Texture2D" uid="uid://gxvgm7fpcleb" path="res://resources/pbr/acg_metal_plates_008/MetalPlates008_1K-JPG_Color.jpg" id="1_f1e62"]
+[ext_resource type="Texture2D" uid="uid://ljy3b50i1adg" path="res://resources/pbr/acg_metal_plates_008/MetalPlates008_1K-JPG_Metalness.jpg" id="2_f35do"]
+[ext_resource type="Texture2D" uid="uid://c1mrpge5qboan" path="res://resources/pbr/acg_metal_plates_008/MetalPlates008_1K-JPG_NormalGL.jpg" id="3_qtjrq"]
+[ext_resource type="Texture2D" uid="uid://c158t67fty1bg" path="res://resources/pbr/acg_metal_plates_008/MetalPlates008_1K-JPG_Roughness.jpg" id="4_pclob"]
+
+[resource]
+albedo_color = Color(1, 0.38985318, 0.32070315, 1)
+albedo_texture = ExtResource("1_f1e62")
+metallic = 1.0
+metallic_texture = ExtResource("2_f35do")
+metallic_texture_channel = 4
+roughness_texture = ExtResource("4_pclob")
+roughness_texture_channel = 4
+normal_enabled = true
+normal_scale = 4.0
+normal_texture = ExtResource("3_qtjrq")
+uv1_triplanar = true
+uv1_triplanar_sharpness = 2.0540247e-05
+stencil_flags = 2

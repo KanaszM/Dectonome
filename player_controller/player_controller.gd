@@ -40,7 +40,7 @@ func update() -> void:
 			controller_data = PlayerControllerData.new()
 		
 		cursor.update(controller_data)
-		model.update()
+		model.update(PlayerControllerModel.MaterialType.EXTERIOR)
 	
 	updated.connect(func_on_updated, CONNECT_ONE_SHOT)
 	super.update()

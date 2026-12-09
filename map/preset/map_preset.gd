@@ -23,12 +23,12 @@ func build() -> void:
 	_local_init()
 
 
-func get_player_spawn_marker(id: int) -> STMarker:
-	var markers: Array[STMarker]
+func get_player_spawn_marker(id: int) -> MapMarkerSpawnPlayer:
+	var markers: Array[MapMarkerSpawnPlayer]
 	
 	for child: Node in player_spawn_markers.get_children():
-		if child is STMarker:
-			var marker := child as STMarker
+		if child is MapMarkerSpawnPlayer:
+			var marker := child as MapMarkerSpawnPlayer
 			
 			if marker.id_index == id:
 				markers.append(marker)
