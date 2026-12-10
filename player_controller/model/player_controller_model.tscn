@@ -1,16 +1,10 @@
 [gd_scene format=3 uid="uid://bpli40n1bbb88"]
 
 [ext_resource type="Script" uid="uid://dd42xlarpk1c2" path="res://player_controller/model/player_controller_model.gd" id="1_6alfk"]
-[ext_resource type="Material" uid="uid://3chwbwsso7ry" path="res://resources/materials/mat_player_base_interior.tres" id="2_ol3hw"]
 [ext_resource type="PackedScene" uid="uid://mdwrex241b3n" path="res://resources/models/mod_mannequin_1.glb" id="2_rqhmf"]
-[ext_resource type="Material" uid="uid://b3vaa4n02bg8o" path="res://resources/materials/mat_player_misc_all.tres" id="3_qypko"]
-[ext_resource type="Material" uid="uid://byxl30wwlnaw0" path="res://resources/materials/mat_player_accent_interior.tres" id="4_fmxvr"]
 
 [node name="PlayerControllerModel" type="Node3D" unique_id=1565283416]
 script = ExtResource("1_6alfk")
-editor_material_base = ExtResource("2_ol3hw")
-editor_material_misc = ExtResource("3_qypko")
-editor_material_accent = ExtResource("4_fmxvr")
 
 [node name="Mannequin" parent="." unique_id=2018984167 instance=ExtResource("2_rqhmf")]
 unique_name_in_owner = true

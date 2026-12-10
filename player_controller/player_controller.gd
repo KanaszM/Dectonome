@@ -53,7 +53,6 @@ func apply_game_mode(mode: Session.GameMode, instant: bool = false) -> void:
 		else Vector3(0.0, 0.0, controller_data.exterior_camera_distance_offset)
 		)
 	
-	model.update()
 	model.set_materials(
 		(
 			PlayerControllerModel.MaterialType.INTERIOR 
@@ -62,11 +61,9 @@ func apply_game_mode(mode: Session.GameMode, instant: bool = false) -> void:
 			),
 		target_perspective
 		)
-	cursor.visible = not target_perspective and controller_data.exterior_cursor_enabled
-	
-	if cursor.visible:
-		cursor.update()
-		cursor.reset_position()
+	cursor.set_enabled(
+		not target_perspective and controller_data.exterior_cursor_enabled
+		)
 	
 	if camera_rig.pose_transition_finished.is_connected(_on_pose_transition_finished):
 		camera_rig.pose_transition_finished.disconnect(_on_pose_transition_finished)
@@ -132,14 +129,6 @@ func _set_camera_projection(target_perspective: bool) -> void:
 		)
 
 
-func _on_pose_transition_finished(target_perspective: bool) -> void:
-	if not target_perspective:
-		_set_camera_projection(false)
-		camera.size = controller_data.exterior_camera_orthogonal_size
-	
-	_apply_input_state(target_perspective)
-
-
 func _apply_input_state(target_perspective: bool) -> void:
 	camera_rig.data.look_enabled = target_perspective
 	movement_requires_mouse_capture = target_perspective
@@ -148,4 +137,12 @@ func _apply_input_state(target_perspective: bool) -> void:
 	
 	if not target_perspective and controller_data.exterior_cursor_enabled:
 		Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
+
+
+func _on_pose_transition_finished(target_perspective: bool) -> void:
+	if not target_perspective:
+		_set_camera_projection(false)
+		camera.size = controller_data.exterior_camera_orthogonal_size
+	
+	_apply_input_state(target_perspective)
 #endregion

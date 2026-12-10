@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="STFloorMaterials" format=3 uid="uid://quttan3at3fq"]
+
+[ext_resource type="Texture2D" uid="uid://cysb8086hsccb" path="res://resources/textures/pattern/txt_pattern_74.png" id="1_gvuug"]
+[ext_resource type="Script" uid="uid://boobh3vpfjm53" path="res://modules/ShaperTech/floor/st_floor_materials.gd" id="2_cx24q"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1xaad"]
+albedo_color = Color(0, 0.1675781, 0.14064594, 1)
+albedo_texture = ExtResource("1_gvuug")
+uv1_scale = Vector3(2, 2, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_qmm6u"]
+load_path = "res://.godot/imported/txt_pattern_60.png-e1ef0eaf0aa679bd0be65be534606a99.s3tc.ctex"
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ieo8j"]
+albedo_color = Color(0, 0.1675781, 0.14064594, 1)
+albedo_texture = SubResource("CompressedTexture2D_qmm6u")
+
+[resource]
+script = ExtResource("2_cx24q")
+top_material = SubResource("StandardMaterial3D_ieo8j")
+bottom_material = SubResource("StandardMaterial3D_1xaad")

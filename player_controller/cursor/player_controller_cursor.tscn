@@ -28,19 +28,20 @@ albedo_color = Color(0.92, 1, 1, 1)
 [node name="PlayerControllerCursor" type="Node3D" unique_id=1709343727]
 script = ExtResource("1_cursor")
 
-[node name="MarkerExterior" type="MeshInstance3D" parent="." unique_id=134641195]
+[node name="Outer" type="MeshInstance3D" parent="." unique_id=134641195]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
 mesh = SubResource("TorusMesh_marker")
 surface_material_override/0 = SubResource("StandardMaterial3D_marker")
 
-[node name="MarkerInterior" type="MeshInstance3D" parent="." unique_id=2050338667]
+[node name="Inner" type="MeshInstance3D" parent="." unique_id=2050338667]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
 mesh = SubResource("CapsuleMesh_hknwd")
 surface_material_override/0 = SubResource("StandardMaterial3D_marker_center")
 
-[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1100104873]
+[node name="Light" type="OmniLight3D" parent="." unique_id=1100104873]
+unique_name_in_owner = true
 light_color = Color(0, 1, 0.95078135, 1)
 light_energy = 4.0
 shadow_enabled = true

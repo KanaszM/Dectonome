@@ -7,8 +7,8 @@ signal _local_init_completed
 #endregion
 
 #region Public References
-@onready var map_environment := %MapEnvironment as MapEnvironment
-@onready var player_spawn_markers := %PlayerSpawnMarkers as STContainer
+@onready var environment := %Environment as MapEnvironment
+@onready var checkpoints := %Checkpoints as STContainer
 #endregion
 
 #region Public Methods
@@ -17,27 +17,27 @@ func build() -> void:
 		super.build()
 		build_completed.emit()
 	
-	map_environment.update()
+	environment.update()
 	
 	_local_init_completed.connect(func_on_local_init_completed, CONNECT_ONE_SHOT)
 	_local_init()
 
 
-func get_player_spawn_marker(id: int) -> MapMarkerSpawnPlayer:
-	var markers: Array[MapMarkerSpawnPlayer]
+func get_checkpoint(id: int) -> MapPropCheckpoint:
+	var valid_checkpoints: Array[MapPropCheckpoint]
 	
-	for child: Node in player_spawn_markers.get_children():
-		if child is MapMarkerSpawnPlayer:
-			var marker := child as MapMarkerSpawnPlayer
+	for child: Node in checkpoints.get_children():
+		if child is MapPropCheckpoint:
+			var checkpoint := child as MapPropCheckpoint
 			
-			if marker.id_index == id:
-				markers.append(marker)
+			if checkpoint.id_index == id:
+				valid_checkpoints.append(checkpoint)
 	
-	if markers.is_empty():
-		push_error("No player spawn markers exists with ID: %d!" % id)
+	if valid_checkpoints.is_empty():
+		push_error("No checkpoints exists with ID: %d!" % id)
 		return null
 	
-	return markers[randi() % markers.size()]
+	return valid_checkpoints[randi() % valid_checkpoints.size()]
 #endregion
 
 #region Private Methods

@@ -1,4 +1,3 @@
-@tool
 class_name PlayerControllerModel extends Node3D
 
 #region Enums
@@ -13,7 +12,6 @@ const ANIMATION_WALK: StringName = &"walk"
 const ANIMATION_RUN: StringName = &"run"
 const ANIMATION_AIR_JUMP: StringName = &"air_jump"
 const ANIMATION_AIR_LAND: StringName = &"air_jump_anticipation"
-const ANIMATIONS_LOOPED: Array[StringName] = [ANIMATION_IDLE, ANIMATION_WALK, ANIMATION_RUN]
 
 const BLEND_TIME: float = 0.2
 
@@ -36,12 +34,7 @@ const ANIMATION_SPEED_AIR_LAND: float = 1.0
 #endregion
 
 #region Exports
-@export_group("Editor", "editor_")
-@export_subgroup("Materials", "editor_material_")
-@export_tool_button("Apply") var editor_material_apply: Callable = _update_editor_materials
-@export var editor_material_base: StandardMaterial3D
-@export var editor_material_misc: StandardMaterial3D
-@export var editor_material_accent: StandardMaterial3D
+@export var player: PlayerController
 #endregion
 
 #region Public References
@@ -53,22 +46,23 @@ const ANIMATION_SPEED_AIR_LAND: float = 1.0
 #endregion
 
 #region Private Variables
-var _controller: PlayerController
-
-var _is_initialized: bool
+var _is_valid: bool
 var _is_dummy: bool
 var _is_shadows_only: bool
 
-var _dummy_initial_transform: Transform3D
 var _dummy_head_look_at_modifier: LookAtModifier3D
 
 var _animation_air_jump_played: bool
 var _animation_air_land_played: bool
-var _can_animate_locomotion: bool
+var _animation_locomotion_enabled: bool = true
 #endregion
 
 #region Public Methods
-static func instantiate_as_dummy(dummy_initial_transform: Transform3D) -> PlayerControllerModel:
+static func instantiate_as_dummy(player_reference: PlayerController) -> PlayerControllerModel:
+	if player_reference == null:
+		push_error("No PlayerController reference was provided!")
+		return null
+	
 	var pack := load(PACK_PATH) as PackedScene
 	
 	if pack == null or not pack.can_instantiate():
@@ -81,33 +75,10 @@ static func instantiate_as_dummy(dummy_initial_transform: Transform3D) -> Player
 		push_error("PlayerControllerModel could not be instantiated from path: %s!" % PACK_PATH)
 		return null
 	
+	instance.player = player_reference
 	instance._is_dummy = true
-	instance._dummy_initial_transform = dummy_initial_transform
 	
 	return instance
-
-
-func update() -> void:
-	set_physics_process(false)
-	
-	#region Init
-	if not _is_initialized:
-		_controller = Player.get_current_player_controller()
-		_update_animations()
-		_is_initialized = true
-	#endregion
-	
-	#region Dummy Mode Setup
-	if _is_dummy:
-		transform = _dummy_initial_transform
-		_update_dummy_head_look()
-		_update_dummy_rotation()
-		_update_dummy_position()
-		_play_animation(ANIMATION_IDLE, ANIMATION_SPEED_IDLE)
-	#endregion
-	
-	set_physics_process(true)
-	_physics_process(0.0)
 
 
 func set_materials(material_type: MaterialType, shadows_only: bool = false) -> void:
@@ -137,13 +108,24 @@ func set_materials(material_type: MaterialType, shadows_only: bool = false) -> v
 
 #region Private Methods
 func _ready() -> void:
-	set_physics_process(false)
+	if player == null:
+		push_error("No PlayerController reference was provided!")
+		return
 	
-	if _is_dummy and not Engine.is_editor_hint():
-		update()
+	_is_valid = true
+	
+	for animation_name: StringName in [
+		ANIMATION_IDLE, ANIMATION_WALK, ANIMATION_RUN
+		] as Array[StringName]:
+			mannequin_animations.get_animation(animation_name).loop_mode = Animation.LOOP_LINEAR
+	
+	_update_dummy()
 
 
 func _physics_process(delta: float) -> void:
+	if not _is_valid:
+		return
+	
 	if _is_dummy:
 		_update_dummy_rotation(delta)
 	
@@ -152,16 +134,17 @@ func _physics_process(delta: float) -> void:
 
 
 func _process_animations() -> void:
-	if _controller.is_grounded():
+	if player.is_grounded():
 		if _animation_air_jump_played:
 			if _is_shadows_only:
 				_animation_air_jump_played = false
+				_animation_locomotion_enabled = true
 			
 			else:
 				var func_on_animation_finished: Callable = func(_anim_name: StringName) -> void:
-					_can_animate_locomotion = true
+					_animation_locomotion_enabled = true
 				
-				_can_animate_locomotion = false
+				_animation_locomotion_enabled = false
 				_animation_air_jump_played = false
 				
 				mannequin_animations.animation_finished.connect(
@@ -169,9 +152,9 @@ func _process_animations() -> void:
 					)
 				_play_animation(ANIMATION_AIR_LAND, ANIMATION_SPEED_AIR_LAND)
 		
-		if _can_animate_locomotion:
-			if _controller.is_moving():
-				match _controller.get_move_type():
+		if _animation_locomotion_enabled:
+			if player.is_moving():
+				match player.get_move_type():
 					FPSControllerData.MoveType.WALK:
 						_play_animation(ANIMATION_WALK, ANIMATION_SPEED_MOVE_WALK)
 					
@@ -191,18 +174,19 @@ func _process_animations() -> void:
 			_animation_air_jump_played = true
 
 
-func _update_animations() -> void:
-	for looped_animation_name: StringName in ANIMATIONS_LOOPED:
-		mannequin_animations.get_animation(looped_animation_name).loop_mode = Animation.LOOP_LINEAR
-
-
-func _update_editor_materials() -> void:
-	_apply_materials(editor_material_base, editor_material_misc, editor_material_accent)
+func _update_dummy() -> void:
+	if not _is_dummy or Engine.is_editor_hint():
+		return
+	
+	transform = player.global_transform
+	_update_dummy_head_look()
+	_update_dummy_rotation()
+	_update_dummy_position()
 	_play_animation(ANIMATION_IDLE, ANIMATION_SPEED_IDLE)
 
 
 func _update_dummy_rotation(delta: float = 0.0) -> void:
-	var target_position: Vector3 = _controller.global_position
+	var target_position: Vector3 = player.global_position
 	
 	target_position.y = global_position.y
 	
@@ -216,7 +200,7 @@ func _update_dummy_rotation(delta: float = 0.0) -> void:
 
 
 func _update_dummy_position() -> void:
-	var player_direction: Vector3 = _controller.global_position.direction_to(global_position)
+	var player_direction: Vector3 = player.global_position.direction_to(global_position)
 	
 	player_direction.y = 0.0
 	
@@ -227,13 +211,13 @@ func _update_dummy_position() -> void:
 	var space_state: PhysicsDirectSpaceState3D = get_world_3d().direct_space_state
 	var ray_start: Vector3 = Vector3(
 		global_position.x,
-		_controller.global_position.y + DUMMY_POSITION_SNAP_OFFSET_Y,
+		player.global_position.y + DUMMY_POSITION_SNAP_OFFSET_Y,
 		global_position.z
 		)
 	var ray_end: Vector3 = ray_start + Vector3.DOWN * DUMMY_POSITION_SNAP_DEPTH
 	var query: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(ray_start, ray_end)
 	
-	query.exclude = [_controller.get_rid()]
+	query.exclude = [player.get_rid()]
 	
 	var result: Dictionary = space_state.intersect_ray(query)
 	
@@ -255,7 +239,7 @@ func _update_dummy_head_look() -> void:
 	_dummy_head_look_at_modifier.secondary_limit_angle = max_angle
 	_dummy_head_look_at_modifier.duration = DUMMY_HEAD_LOOK_AT_RETARGET_DURATION
 	_dummy_head_look_at_modifier.active = true
-	_dummy_head_look_at_modifier.target_node = _controller.camera.get_path()
+	_dummy_head_look_at_modifier.target_node = player.camera.get_path()
 	
 	mannequin_skeleton.add_child(_dummy_head_look_at_modifier)
 

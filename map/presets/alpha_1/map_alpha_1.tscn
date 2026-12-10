@@ -2,10 +2,10 @@
 
 [ext_resource type="PackedScene" uid="uid://c6grovnk0ukwa" path="res://map/preset/map_preset.tscn" id="1_nu3oy"]
 [ext_resource type="Script" uid="uid://djymnlgr2euke" path="res://map/presets/alpha_1/map_alpha_1.gd" id="2_nbfkw"]
-[ext_resource type="Script" uid="uid://ca06xx1xge1i3" path="res://map/marker/map_marker_spawn_player.gd" id="3_1w008"]
 [ext_resource type="Script" uid="uid://4axabfx3yfs7" path="res://modules/ShaperTech/polygon/st_polygon.gd" id="3_exlav"]
 [ext_resource type="Resource" uid="uid://pkqisfvsk4ji" path="res://resources/st_materials/terrain/st_mat_terrain_1.tres" id="4_4ljle"]
 [ext_resource type="Script" uid="uid://65nx72dnfg35" path="res://modules/ShaperTech/polygon/st_polygon_data.gd" id="4_23mtd"]
+[ext_resource type="PackedScene" uid="uid://b3uahnrck70i4" path="res://map/props/checkpoint/map_prop_checkpoint.tscn" id="4_nbfkw"]
 [ext_resource type="Script" uid="uid://d130jmnwxtp6t" path="res://modules/ShaperTech/classes/st_container.gd" id="5_pg2sd"]
 [ext_resource type="Script" uid="uid://dsf7qqo02tpu7" path="res://modules/ShaperTech/terrain/st_terrain.gd" id="7_es7bj"]
 [ext_resource type="Texture2D" uid="uid://ojrf1d72n456" path="res://modules/ShaperTech/resources/textures/st_txt_default.png" id="7_uao6u"]
@@ -428,12 +428,20 @@ geometry_corner_right = 1.0
 [node name="MapAlpha1" unique_id=253987151 instance=ExtResource("1_nu3oy")]
 script = ExtResource("2_nbfkw")
 
-[node name="PlayerSpawn0_1" type="Node2D" parent="PlayerSpawnMarkers" parent_id_path=PackedInt32Array(672068280) index="0" unique_id=1484496782]
-z_index = 1
-position = Vector2(140, -36)
-script = ExtResource("3_1w008")
-height = 1.0
-metadata/_custom_type_script = "uid://ca06xx1xge1i3"
+[node name="PlayerSpawn0_1" parent="Checkpoints" parent_id_path=PackedInt32Array(672068280) index="0" unique_id=789461514 instance=ExtResource("4_nbfkw")]
+position = Vector2(-512, 768)
+height = 4.0
+
+[node name="PlayerSpawn1_1" parent="Checkpoints" parent_id_path=PackedInt32Array(672068280) index="1" unique_id=120573946 instance=ExtResource("4_nbfkw")]
+position = Vector2(52, -452)
+height = 5.5
+id_index = 1
+
+[node name="PlayerSpawn2_1" parent="Checkpoints" parent_id_path=PackedInt32Array(672068280) index="2" unique_id=1225741616 instance=ExtResource("4_nbfkw")]
+position = Vector2(52, -196)
+game_mode = 1
+height = 0.5
+id_index = 2
 
 [node name="Exterior" type="Node2D" parent="." index="2" unique_id=185993077]
 script = ExtResource("5_pg2sd")
@@ -888,7 +896,6 @@ metadata/_custom_type_script = "uid://dpw5ny0i8ukc2"
 
 [node name="ForceField1" parent="Structure2" index="21" unique_id=777979200 instance=ExtResource("27_bys22")]
 points = PackedVector2Array(0, -100, 104, -100)
-state = false
 shader_texture = ExtResource("32_8kvw8")
 data = SubResource("Resource_djl2x")
 materials = SubResource("Resource_4rk31")

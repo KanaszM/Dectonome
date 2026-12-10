@@ -22,7 +22,7 @@ func _ready() -> void:
 	Session.data.player_data = player_data
 	
 	Session.data.map_preset_uid = MapPresets.ALPHA_1
-	Session.data.map_spawn_id = 0
+	Session.data.map_checkpoint_id = 0
 	
 	Session.reset_session()
 

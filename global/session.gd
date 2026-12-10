@@ -19,14 +19,19 @@ var _updater_session_reset: Updater = Updater.new(self, [
 	_update_step_session_reset_change_map_preset,
 	_update_step_session_reset_player_controller,
 	], true, true)
+
+var _is_reseting: bool
 #endregion
 
 #region Public Methods
 func reset_session() -> void:
+	_is_reseting = true
+	
 	var func_on_result: Callable = func(state: bool, error_message: String = "") -> void:
 		if not error_message.is_empty():
 			push_error(error_message)
 		
+		_is_reseting = false
 		session_reset_completed.emit(state)
 	
 	if _updater_session_reset.is_updating():
@@ -48,6 +53,10 @@ func set_game_mode(mode: GameMode) -> void:
 	if mode != game_mode:
 		game_mode = mode
 		game_mode_changed.emit(game_mode)
+
+
+func is_reseting() -> bool:
+	return _is_reseting
 #endregion
 
 #region Private Methods (Session Reset Update Steps)

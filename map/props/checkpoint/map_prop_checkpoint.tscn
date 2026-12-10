@@ -1,0 +1,112 @@
+[gd_scene format=3 uid="uid://b3uahnrck70i4"]
+
+[ext_resource type="Script" uid="uid://cmqi37vws8jha" path="res://map/props/checkpoint/map_prop_checkpoint.gd" id="1_ls77e"]
+[ext_resource type="Script" uid="uid://d130jmnwxtp6t" path="res://modules/ShaperTech/classes/st_container.gd" id="2_4bjtu"]
+[ext_resource type="Texture2D" uid="uid://ojrf1d72n456" path="res://modules/ShaperTech/resources/textures/st_txt_default.png" id="3_ieo8j"]
+[ext_resource type="Script" uid="uid://4axabfx3yfs7" path="res://modules/ShaperTech/polygon/st_polygon.gd" id="4_it1xe"]
+[ext_resource type="Script" uid="uid://dpw5ny0i8ukc2" path="res://modules/ShaperTech/floor/st_floor.gd" id="4_tvjby"]
+[ext_resource type="Script" uid="uid://65nx72dnfg35" path="res://modules/ShaperTech/polygon/st_polygon_data.gd" id="5_256mf"]
+[ext_resource type="Script" uid="uid://dr1ed3y8qk0km" path="res://modules/ShaperTech/floor/st_floor_data.gd" id="5_kbu8t"]
+[ext_resource type="Script" uid="uid://dndwpiiglyl15" path="res://modules/ShaperTech/polygon/st_polygon_materials.gd" id="6_it1xe"]
+[ext_resource type="Texture2D" uid="uid://d0eh1mryrnd0" path="res://resources/textures/pattern/txt_pattern_49.png" id="6_laaxd"]
+[ext_resource type="Texture2D" uid="uid://de0nwvfkk1dxv" path="res://resources/textures/pattern/txt_pattern_46.png" id="8_256mf"]
+[ext_resource type="Script" uid="uid://cjb8v4v5ck0as" path="res://modules/ShaperTech/classes/st_anchor_3d.gd" id="12_1xc3b"]
+[ext_resource type="Script" uid="uid://wgnk0qb0hkq5" path="res://modules/ShaperTech/trigger/st_trigger.gd" id="13_0eu1f"]
+[ext_resource type="Material" uid="uid://hnjq6ld060yu" path="res://resources/materials/mat_light_1.tres" id="13_laaxd"]
+[ext_resource type="Script" uid="uid://boobh3vpfjm53" path="res://modules/ShaperTech/floor/st_floor_materials.gd" id="14_cb1pj"]
+[ext_resource type="Script" uid="uid://cyrvi25seb87y" path="res://modules/ShaperTech/trigger/st_trigger_data.gd" id="14_mdhbo"]
+
+[sub_resource type="Resource" id="Resource_atnlb"]
+script = ExtResource("14_mdhbo")
+geometry_distance = 0.25
+geometry_height = 3.5
+
+[sub_resource type="Resource" id="Resource_6keds"]
+script = ExtResource("5_256mf")
+geometry_height = 0.1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cb1pj"]
+albedo_texture = ExtResource("6_laaxd")
+uv1_scale = Vector3(2, 2, 2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_256mf"]
+albedo_color = Color(0, 1, 1, 1)
+albedo_texture = ExtResource("8_256mf")
+uv1_scale = Vector3(2, 2, 2)
+
+[sub_resource type="Resource" id="Resource_1xc3b"]
+script = ExtResource("6_it1xe")
+top_material = SubResource("StandardMaterial3D_256mf")
+bottom_material = SubResource("StandardMaterial3D_cb1pj")
+sides_material = ExtResource("13_laaxd")
+
+[sub_resource type="Resource" id="Resource_0eu1f"]
+script = ExtResource("5_kbu8t")
+geometry_distance = 0.10999999999999943
+collision_enabled = false
+
+[sub_resource type="Resource" id="Resource_mdhbo"]
+script = ExtResource("14_cb1pj")
+top_material = ExtResource("13_laaxd")
+bottom_type = 2
+
+[node name="MapPropCheckpoint" type="Node2D" unique_id=789461514]
+z_index = 1
+script = ExtResource("1_ls77e")
+metadata/_custom_type_script = "uid://hlml8h02erde"
+
+[node name="Container" type="Node2D" parent="." unique_id=859282463]
+unique_name_in_owner = true
+script = ExtResource("2_4bjtu")
+metadata/_custom_type_script = "uid://d130jmnwxtp6t"
+
+[node name="Trigger" type="Polygon2D" parent="Container" unique_id=1280192795]
+unique_name_in_owner = true
+color = Color(0, 1, 0.03137255, 0.49803922)
+polygon = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+script = ExtResource("13_0eu1f")
+data = SubResource("Resource_atnlb")
+metadata/_custom_type_script = "uid://wgnk0qb0hkq5"
+
+[node name="Platform" type="Polygon2D" parent="Container" unique_id=1187728385]
+unique_name_in_owner = true
+texture_filter = 1
+texture_repeat = 2
+color = Color(0.047058824, 0.3647059, 0.47843137, 1)
+texture = ExtResource("3_ieo8j")
+polygon = PackedVector2Array(-12, 12, -16, 0, -12, -12, 0, -16, 12, -12, 16, 0, 12, 12, 0, 16)
+script = ExtResource("4_it1xe")
+data = SubResource("Resource_6keds")
+materials = SubResource("Resource_1xc3b")
+tool_offset_delta = 4.0
+tool_offset_target_bottom = true
+tool_offset_ring_points_bottom = PackedVector2Array(-14.828427, 14.828427, -14.828427, -14.828427, 14.828427, -14.828427, 14.828427, 14.828427)
+metadata/_custom_type_script = "uid://4axabfx3yfs7"
+
+[node name="Light2D" type="Polygon2D" parent="Container" unique_id=506013100]
+unique_name_in_owner = true
+texture_filter = 1
+texture_repeat = 2
+texture = ExtResource("3_ieo8j")
+polygon = PackedVector2Array(0, -16, 2, -12, 7.347316, -10.112713, 10.112713, -7.347316, 11.8882065, -3.8627126, 12.5, 0, 11.8882065, 3.8627126, 10.112713, 7.347316, 7.347316, 10.112713, 3.8627126, 11.8882065, 7.6537897e-16, 12.5, -3.8627126, 11.8882065, -7.347316, 10.112713, -10.112713, 7.347316, -11.8882065, 3.8627126, -12.5, 1.5307579e-15, -11.8882065, -3.8627126, -10.112713, -7.347316, -7.347316, -10.112713, -2, -12, 0, -16, 0, -8, -2.9356616, -9.035037, -5.5839596, -7.6856613, -7.6856613, -5.5839596, -9.035037, -2.9356616, -9.5, 1.163376e-15, -9.035037, 2.9356616, -7.6856613, 5.5839596, -5.5839596, 7.6856613, -2.9356616, 9.035037, 5.81688e-16, 9.5, 2.9356616, 9.035037, 5.5839596, 7.6856613, 7.6856613, 5.5839596, 9.035037, 2.9356616, 9.5, 0, 9.035037, -2.9356616, 7.6856613, -5.5839596, 5.5839596, -7.6856613, 2.9356616, -9.035037, 0, -8)
+script = ExtResource("4_tvjby")
+data = SubResource("Resource_0eu1f")
+materials = SubResource("Resource_mdhbo")
+preset_type = 3
+preset_torus_radius = 11.0
+preset_torus_thickness = 1.5
+preset_torus_detail = 20
+metadata/_custom_type_script = "uid://dpw5ny0i8ukc2"
+
+[node name="Anchor" type="Node3D" parent="Container" unique_id=748541220]
+unique_name_in_owner = true
+script = ExtResource("12_1xc3b")
+metadata/_custom_type_script = "uid://cjb8v4v5ck0as"
+
+[node name="Light3D" type="OmniLight3D" parent="Container/Anchor" unique_id=129828508]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+light_color = Color(0, 1, 1, 1)
+light_energy = 2.0
+omni_range = 2.0
+omni_attenuation = 2.5

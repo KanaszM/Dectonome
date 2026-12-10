@@ -56,13 +56,16 @@ func reset_player_controller() -> void:
 
 #region Private Methods
 func _update_dummy_models() -> void:
+	if Session.is_reseting():
+		return
+	
 	for child: Node in Hub.player_controller_container.get_children():
 		if child is PlayerControllerModel:
 			(child as PlayerControllerModel).queue_free()
 	
 	var player_controller: PlayerController = get_current_player_controller()
 	var next_dummy_model: PlayerControllerModel = PlayerControllerModel.instantiate_as_dummy(
-		player_controller.global_transform
+		player_controller
 		)
 	var func_on_dummy_model_ready: Callable = func() -> void:
 		next_dummy_model.set_materials(
@@ -159,17 +162,17 @@ func _update_step_player_controller_reset_add_new_player_controller() -> void:
 		_updater_player_controller_reset.abort()
 		return
 	
-	var spawn_marker: MapMarkerSpawnPlayer = current_map_preset.get_player_spawn_marker(
-		Session.data.map_spawn_id
+	var checkpoint: MapPropCheckpoint = current_map_preset.get_checkpoint(
+		Session.data.map_checkpoint_id
 		)
 	
-	if spawn_marker == null:
+	if checkpoint == null:
 		_updater_player_controller_reset.abort()
 		return
 	
 	var func_on_current_player_controller_updated: Callable = func(state: bool) -> void:
 		if state:
-			Session.set_game_mode(spawn_marker.game_mode)
+			Session.set_game_mode(checkpoint.game_mode)
 			Session.game_mode_changed.connect(_on_session_game_mode_changed)
 			
 			_current_player_controller.height_changed.connect(_on_player_height_changed)
@@ -180,6 +183,6 @@ func _update_step_player_controller_reset_add_new_player_controller() -> void:
 	_current_player_controller.updated.connect(
 		func_on_current_player_controller_updated, CONNECT_ONE_SHOT
 		)
-	_current_player_controller.position = spawn_marker.get_position_3d()
+	_current_player_controller.position = checkpoint.get_position_3d()
 	Hub.player_controller_container.add_child(_current_player_controller)
 #endregion

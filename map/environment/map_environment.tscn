@@ -239,7 +239,7 @@ shader_parameter/edge_fade = 0.13999999687072
 material = SubResource("ShaderMaterial_y0wgk")
 flip_faces = true
 radius = 15.0
-height = 15.0
+height = 30.0
 is_hemisphere = true
 
 [node name="MapEnvironment" type="Node3D" unique_id=1810887253]
@@ -278,5 +278,5 @@ mesh = SubResource("SphereMesh_ojipc")
 
 [node name="PFIDust" type="MeshInstance3D" parent="PlayerFollowNodes/PFInterior" unique_id=215419582]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+transform = Transform3D(0.99306595, 0.07925686, 0.08682408, -0.08682408, 0.9924039, 0.08715574, -0.07925686, -0.09408981, 0.9924039, 0, -10, 0)
 mesh = SubResource("SphereMesh_a74uv")
