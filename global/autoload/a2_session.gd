@@ -9,8 +9,7 @@ signal session_reset_completed(state: bool)
 signal game_mode_changed(mode: GameMode)
 #endregion
 
-#region Public Variables
-var data: SessionData
+#region Public References
 var game_mode: GameMode
 #endregion
 
@@ -38,9 +37,11 @@ func reset_session() -> void:
 		func_on_result.call(false, "Still processing the previous session reset request!")
 		return
 	
-	if data == null:
-		func_on_result.call(false, "No session data reference was provided!")
+	if Hub.profile == null:
+		func_on_result.call(false, "No profile was activated!")
 		return
+	
+	Hub.profile = ProfileManager.load_profile(Hub.profile.get_uuid())
 	
 	var func_on_updater_session_reset_updated: Callable = func(state: bool) -> void:
 		func_on_result.call(state)
@@ -61,19 +62,15 @@ func is_reseting() -> bool:
 
 #region Private Methods (Session Reset Update Steps)
 func _update_step_session_reset_change_map_preset() -> void:
-	if data.map_preset_uid.is_empty():
-		_updater_session_reset.abort("No map preset UID was provided!")
+	if Hub.profile.map_current_preset_path.is_empty():
+		_updater_session_reset.abort("No map preset path was provided!")
 		return
 	
 	Map.map_preset_changed.connect(_updater_session_reset.proceed_or_abort, CONNECT_ONE_SHOT)
-	Map.change_map_preset(data.map_preset_uid)
+	Map.change_map_preset(Hub.profile.map_current_preset_path)
 
 
 func _update_step_session_reset_player_controller() -> void:
-	if data.player_data == null:
-		_updater_session_reset.abort("No map PlayerControllerData was provided!")
-		return
-	
 	Player.player_controller_reset_completed.connect(
 		_updater_session_reset.proceed_or_abort, CONNECT_ONE_SHOT
 		)

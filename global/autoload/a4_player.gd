@@ -146,16 +146,8 @@ func _update_step_player_controller_reset_add_new_player_controller() -> void:
 		_updater_player_controller_reset.abort("No map preset was added yet!")
 		return
 	
-	var controller_data: FPSControllerData = FPSControllerData.new()
-	
-	controller_data.move_run_enabled = Session.data.player_data.skill_unlocked_running
-	controller_data.jump_enabled = Session.data.player_data.skill_unlocked_jumping
-	
 	_current_player_controller = PlayerController.instantiate(
-		controller_data,
-		FPSControllerCameraData.new(),
-		PlayerController.PACK_PATH,
-		Session.data.player_data,
+		FPSControllerData.new(), FPSControllerCameraData.new(), PlayerController.PACK_PATH
 		)
 	
 	if _current_player_controller == null:
@@ -163,7 +155,7 @@ func _update_step_player_controller_reset_add_new_player_controller() -> void:
 		return
 	
 	var checkpoint: MapPropCheckpoint = current_map_preset.get_checkpoint(
-		Session.data.map_checkpoint_id
+		Hub.profile.map_current_checkpoint_id
 		)
 	
 	if checkpoint == null:

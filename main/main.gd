@@ -13,16 +13,10 @@ func _ready() -> void:
 	Hub.player_controller_container = player_controller_container
 	
 	# Set proof-of-concept test:
-	var player_data: PlayerControllerData = PlayerControllerData.new()
+	#Hub.profile = ProfileManager.new_profile("Test")
+	#ProfileManager.save_profile(Hub.profile)
 	
-	player_data.skill_unlocked_running = true
-	player_data.skill_unlocked_jumping = true
-	
-	Session.data = SessionData.new()
-	Session.data.player_data = player_data
-	
-	Session.data.map_preset_uid = MapPresets.ALPHA_1
-	Session.data.map_checkpoint_id = 0
+	Hub.profile = ProfileManager.load_profile(ProfileManager.get_all_uuids()[0])
 	
 	Session.reset_session()
 
@@ -34,4 +28,5 @@ func _input(event: InputEvent) -> void:
 		if key_event.is_pressed():
 			match key_event.keycode:
 				KEY_P: Session.reset_session()
+				KEY_F5: ProfileManager.save_profile(Hub.profile)
 #endregion

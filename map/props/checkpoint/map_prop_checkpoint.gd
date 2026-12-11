@@ -56,7 +56,7 @@ func _ready() -> void:
 	add_to_group(GROUP)
 	
 	if not _is_editor:
-		set_active(Session.data.map_checkpoint_id == id_index)
+		set_active(Hub.profile.map_current_checkpoint_id == id_index)
 		trigger.get_area().body_entered.connect(_on_area_body_entered)
 
 
@@ -64,8 +64,11 @@ func _on_area_body_entered(body: Node3D) -> void:
 	if not body is PlayerController:
 		return
 	
-	if id_index != Session.data.map_checkpoint_id:
-		Session.data.map_checkpoint_id = id_index
+	if id_index != Hub.profile.map_current_checkpoint_id:
+		Hub.profile.map_current_checkpoint_id = id_index
+		
+		if Hub.profile.settings.auto_save_on_checkpoints:
+			ProfileManager.save_profile(Hub.profile)
 		
 		for checkpoint: MapPropCheckpoint in get_all_checkpoints():
 			checkpoint.set_active(checkpoint.id_index == id_index)

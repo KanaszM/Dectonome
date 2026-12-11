@@ -4,4 +4,6 @@ extends Node # Autoload #1: Hub
 var main: Main
 var map_preset_container: Node3D
 var player_controller_container: Node3D
+
+var profile: Profile
 #endregion

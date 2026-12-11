@@ -1,10 +1,6 @@
 class_name PlayerControllerData extends Resource
 
 #region Exports
-@export_group("Unlocked Skills", "skill_unlocked_")
-@export var skill_unlocked_running: bool
-@export var skill_unlocked_jumping: bool
-
 @export_group("Exterior Mode", "exterior_")
 @export_subgroup("Camera", "exterior_camera_")
 @export_range(0, 360, 1, "degrees") var exterior_camera_pitch_degrees: float = 55.0

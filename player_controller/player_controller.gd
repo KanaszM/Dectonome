@@ -20,15 +20,29 @@ static func instantiate(
 	data_reference: FPSControllerData = null,
 	camera_data_reference: FPSControllerCameraData = null,
 	pack_uid_override: String = PACK_PATH,
-	controller_data_reference: PlayerControllerData = null,
 	) -> PlayerController:
 		var instance := super.instantiate(
 			data_reference, camera_data_reference, pack_uid_override
 			) as PlayerController
 		
-		instance.controller_data = controller_data_reference
-		
 		return instance
+
+
+func update() -> void:
+	#region Data Check
+	if controller_data == null:
+		controller_data = PlayerControllerData.new()
+	
+	if data == null:
+		data = FPSControllerData.new()
+	#endregion
+	
+	#region Update Skill Flags
+	data.move_run_enabled = Hub.profile.player_data.skill_unlocked_running
+	data.jump_enabled = Hub.profile.player_data.skill_unlocked_jumping
+	#endregion
+	
+	super.update()
 
 
 func apply_game_mode(mode: Session.GameMode, instant: bool = false) -> void:

@@ -12,6 +12,8 @@ config_version=5
 
 config/name="Dectonome"
 run/main_scene="uid://dstguwmoabhfd"
+config/use_custom_user_dir=true
+config/custom_user_dir_name="Dectonome"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 boot_splash/show_image=false
 
