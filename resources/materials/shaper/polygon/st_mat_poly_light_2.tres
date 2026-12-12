@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="STPolygonMaterials" format=3 uid="uid://bwwps08rpep80"]
+
+[ext_resource type="Material" uid="uid://cowbf2844xovc" path="res://resources/materials/standard/mat_light_3.tres" id="1_vm8wx"]
+[ext_resource type="Script" uid="uid://dndwpiiglyl15" path="res://modules/ShaperTech/polygon/st_polygon_materials.gd" id="2_lbp78"]
+
+[resource]
+script = ExtResource("2_lbp78")
+override_apply_to_top = true
+override_apply_to_bottom = true
+override_apply_to_sides = true
+override_material = ExtResource("1_vm8wx")

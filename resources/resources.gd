@@ -2,19 +2,19 @@ class_name Resources extends RefCounted
 
 #region Materials
 const MAT_PLAYER_ACCENT_EXTERIOR: StandardMaterial3D = preload(
-	"res://resources/materials/mat_player_accent_exterior.tres"
+	"res://resources/materials/standard/mat_player_accent_exterior.tres"
 	)
 const MAT_PLAYER_ACCENT_INTERIOR: StandardMaterial3D = preload(
-	"res://resources/materials/mat_player_accent_interior.tres"
+	"res://resources/materials/standard/mat_player_accent_interior.tres"
 	)
 const MAT_PLAYER_BASE_EXTERIOR: StandardMaterial3D = preload(
-	"res://resources/materials/mat_player_base_exterior.tres"
+	"res://resources/materials/standard/mat_player_base_exterior.tres"
 	)
 const MAT_PLAYER_BASE_INTERIOR: StandardMaterial3D = preload(
-	"res://resources/materials/mat_player_base_interior.tres"
+	"res://resources/materials/standard/mat_player_base_interior.tres"
 	)
 const MAT_PLAYER_MISC_ALL: StandardMaterial3D = preload(
-	"res://resources/materials/mat_player_misc_all.tres"
+	"res://resources/materials/standard/mat_player_misc_all.tres"
 	)
 #endregion
 

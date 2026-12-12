@@ -20,14 +20,6 @@ class_name PlayerControllerData extends Resource
 @export var exterior_cursor_keyboard_enabled: bool = true
 @export_range(0.0, 10.0, 0.001, "or_greater") var exterior_cursor_keyboard_speed: float = 6.0
 
-@export_subgroup("Cursor/Keyboard/Input", "exterior_cursor_keyboard_input_")
-@export var exterior_cursor_keyboard_input_left: StringName = &"ui_left"
-@export var exterior_cursor_keyboard_input_right: StringName = &"ui_right"
-@export var exterior_cursor_keyboard_input_forward: StringName = &"ui_up"
-@export var exterior_cursor_keyboard_input_backward: StringName = &"ui_down"
-@export var exterior_cursor_keyboard_input_up: StringName = &"ui_page_up"
-@export var exterior_cursor_keyboard_input_down: StringName = &"ui_page_down"
-
 @export_subgroup("Model", "exterior_model_")
 @export_range(0.0, 50.0, 0.001, "or_greater") var exterior_model_turn_speed: float = 10.0
 #endregion

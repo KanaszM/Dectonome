@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="STFloorMaterials" format=3 uid="uid://quttan3at3fq"]
+
+[ext_resource type="Material" uid="uid://dkergwe5ecl2d" path="res://resources/materials/standard/mat_floor_6.tres" id="1_cx24q"]
+[ext_resource type="Script" uid="uid://boobh3vpfjm53" path="res://modules/ShaperTech/floor/st_floor_materials.gd" id="2_cx24q"]
+[ext_resource type="Material" uid="uid://bh8xlc4ml7p80" path="res://resources/materials/standard/mat_floor_1.tres" id="3_1xaad"]
+
+[resource]
+script = ExtResource("2_cx24q")
+top_material = ExtResource("3_1xaad")
+bottom_material = ExtResource("1_cx24q")

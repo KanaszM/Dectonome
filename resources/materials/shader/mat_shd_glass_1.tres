@@ -1,0 +1,17 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dewukuv01yky5"]
+
+[ext_resource type="Shader" uid="uid://quksjbllp1kj" path="res://resources/shaders/spatial/shd_spatial_glass_1.gdshader" id="1_ptf5b"]
+[ext_resource type="Texture2D" uid="uid://cmkby18blwnnl" path="res://resources/textures/pbr/glass_1/pbr_glass_1_albedo.png" id="2_ytc51"]
+[ext_resource type="Texture2D" uid="uid://cpfjwov1u5lbw" path="res://resources/textures/pbr/glass_1/pbr_glass_1_normal.png" id="3_rblf8"]
+[ext_resource type="Texture2D" uid="uid://dcqu3iq8neiuq" path="res://resources/textures/pbr/glass_1/pbr_glass_1_roughness.png" id="4_am2bm"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_ptf5b")
+shader_parameter/albedo = Color(1, 1, 1, 0.3647059)
+shader_parameter/albedo_texture = ExtResource("2_ytc51")
+shader_parameter/roughness = 1.0
+shader_parameter/roughness_texture = ExtResource("4_am2bm")
+shader_parameter/normal_strength = 1.0
+shader_parameter/normal_map = ExtResource("3_rblf8")
+shader_parameter/edge_color = Color(0, 0, 0, 1)

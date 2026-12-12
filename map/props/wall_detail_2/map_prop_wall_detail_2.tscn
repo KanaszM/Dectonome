@@ -1,27 +1,15 @@
 [gd_scene format=3 uid="uid://j8827ltpriov"]
 
 [ext_resource type="Script" uid="uid://hvpn2nuqrpno" path="res://map/props/wall_detail_2/map_prop_wall_detail_2.gd" id="1_a3huw"]
-[ext_resource type="Texture2D" uid="uid://ojrf1d72n456" path="res://modules/ShaperTech/resources/textures/st_txt_default.png" id="2_j8rd6"]
+[ext_resource type="Texture2D" uid="uid://g0an0ghvas5j" path="res://modules/ShaperTech/resources/textures/st_txt_default.png" id="2_j8rd6"]
 [ext_resource type="Script" uid="uid://4axabfx3yfs7" path="res://modules/ShaperTech/polygon/st_polygon.gd" id="3_vubve"]
 [ext_resource type="Script" uid="uid://65nx72dnfg35" path="res://modules/ShaperTech/polygon/st_polygon_data.gd" id="4_fki4u"]
-[ext_resource type="Texture2D" uid="uid://bbuug2reykrq" path="res://resources/textures/pattern/txt_pattern_11.png" id="5_3nw0f"]
-[ext_resource type="Script" uid="uid://dndwpiiglyl15" path="res://modules/ShaperTech/polygon/st_polygon_materials.gd" id="6_f7wml"]
+[ext_resource type="Resource" uid="uid://wbovsk6t1p2m" path="res://resources/materials/shaper/polygon/st_mat_poly_detail_2.tres" id="5_8fo6e"]
 
 [sub_resource type="Resource" id="Resource_pg2sd"]
 script = ExtResource("4_fki4u")
-geometry_distance = -3.0
-geometry_height = 6.0
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a3huw"]
-albedo_color = Color(0, 0.28627452, 0.23921569, 1)
-albedo_texture = ExtResource("5_3nw0f")
-
-[sub_resource type="Resource" id="Resource_rrev3"]
-script = ExtResource("6_f7wml")
-override_apply_to_top = true
-override_apply_to_bottom = true
-override_apply_to_sides = true
-override_material = SubResource("StandardMaterial3D_a3huw")
+geometry_distance = -2.0
+geometry_height = 4.0
 
 [node name="MapPropWallDetail2" type="Node2D" unique_id=1501829425]
 script = ExtResource("1_a3huw")
@@ -36,5 +24,5 @@ texture = ExtResource("2_j8rd6")
 polygon = PackedVector2Array(-12, 0, -4, 4, 4, 4, 12, 0)
 script = ExtResource("3_vubve")
 data = SubResource("Resource_pg2sd")
-materials = SubResource("Resource_rrev3")
+materials = ExtResource("5_8fo6e")
 metadata/_custom_type_script = "uid://4axabfx3yfs7"

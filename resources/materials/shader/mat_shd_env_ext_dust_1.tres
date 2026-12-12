@@ -1,0 +1,24 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://cj336t88o1mak"]
+
+[ext_resource type="Shader" uid="uid://dtljpkufw4qo7" path="res://resources/shaders/spatial/shd_spatial_clouds_1.gdshader" id="1_ag14y"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_flio5"]
+noise_type = 3
+frequency = 0.0044
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_xctnq"]
+noise = SubResource("FastNoiseLite_flio5")
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_ag14y")
+shader_parameter/noise_texture = SubResource("NoiseTexture2D_xctnq")
+shader_parameter/use_custom_texture = 0.0
+shader_parameter/clouds_speed = 24.9999994412
+shader_parameter/clouds_direction = -0.17000000737616
+shader_parameter/clouds_scale = 3.999999910592
+shader_parameter/clouds_cutoff = 0.23999999463552
+shader_parameter/clouds_fuzziness = 0.749999983236
+shader_parameter/clouds_color = Color(0.3372549, 0.2910386, 0.2, 1)
+shader_parameter/transparency = 0.499999988824
+shader_parameter/edge_fade = 0.03999999910592

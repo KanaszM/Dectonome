@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="STFloorMaterials" format=3 uid="uid://cep3n11raqmyw"]
+
+[ext_resource type="Material" uid="uid://dewukuv01yky5" path="res://resources/materials/shader/mat_shd_glass_1.tres" id="1_qmm4y"]
+[ext_resource type="Script" uid="uid://boobh3vpfjm53" path="res://modules/ShaperTech/floor/st_floor_materials.gd" id="2_garl5"]
+
+[resource]
+script = ExtResource("2_garl5")
+override_apply_to_top = true
+override_apply_to_bottom = true
+override_material = ExtResource("1_qmm4y")

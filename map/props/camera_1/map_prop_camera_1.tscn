@@ -4,17 +4,16 @@
 [ext_resource type="Script" uid="uid://wswckg7ojw2w" path="res://map/props/camera_1/map_prop_camera_1.gd" id="2_dpmq2"]
 [ext_resource type="Script" uid="uid://cu82hhgh2qcw6" path="res://modules/ShaperTech/slope/st_slope.gd" id="2_i5kdc"]
 [ext_resource type="Script" uid="uid://dj6dvcco373mk" path="res://modules/ShaperTech/slope/st_slope_data.gd" id="3_dpmq2"]
-[ext_resource type="Resource" uid="uid://c2qlfp7odn1fr" path="res://resources/st_materials/slope/st_mat_slope_1.tres" id="4_ly4og"]
+[ext_resource type="Resource" uid="uid://c2qlfp7odn1fr" path="res://resources/materials/shaper/slope/st_mat_slope_1.tres" id="4_ly4og"]
 [ext_resource type="Script" uid="uid://65nx72dnfg35" path="res://modules/ShaperTech/polygon/st_polygon_data.gd" id="5_i5kdc"]
-[ext_resource type="Script" uid="uid://dndwpiiglyl15" path="res://modules/ShaperTech/polygon/st_polygon_materials.gd" id="5_jphdy"]
-[ext_resource type="Texture2D" uid="uid://co1lhqyadsqc0" path="res://resources/textures/pattern/txt_pattern_18.png" id="6_4k8t8"]
-[ext_resource type="Texture2D" uid="uid://ojrf1d72n456" path="res://modules/ShaperTech/resources/textures/st_txt_default.png" id="6_dsk6k"]
+[ext_resource type="Texture2D" uid="uid://g0an0ghvas5j" path="res://modules/ShaperTech/resources/textures/st_txt_default.png" id="6_dsk6k"]
+[ext_resource type="Resource" uid="uid://c4sv47gc2de1m" path="res://resources/materials/shaper/slope/st_mat_slope_mix_1.tres" id="6_nq3xn"]
 [ext_resource type="Script" uid="uid://4axabfx3yfs7" path="res://modules/ShaperTech/polygon/st_polygon.gd" id="7_nq3xn"]
-[ext_resource type="Script" uid="uid://bqajsprseo2fn" path="res://modules/ShaperTech/slope/st_slope_materials.gd" id="7_siejg"]
-[ext_resource type="Material" uid="uid://hnjq6ld060yu" path="res://resources/materials/mat_light_1.tres" id="8_axgoh"]
+[ext_resource type="Resource" uid="uid://bwwps08rpep80" path="res://resources/materials/shaper/polygon/st_mat_poly_light_2.tres" id="10_aqhnu"]
 
 [sub_resource type="Resource" id="Resource_aqhnu"]
 script = ExtResource("3_dpmq2")
+geometry_height = 4.0
 geometry_width = 0.5
 geometry_sync_visibility = false
 geometry_curve_value = 1.0
@@ -22,62 +21,19 @@ geometry_curve_strength = 2.0
 
 [sub_resource type="Resource" id="Resource_dsk6k"]
 script = ExtResource("3_dpmq2")
-geometry_distance = 1.0
-geometry_height = 1.0
+geometry_distance = 2.0
 geometry_width = 0.05
 geometry_flipped = true
 geometry_sync_visibility = false
 geometry_curve_value = 0.8999999999999999
 geometry_curve_strength = 5.0
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0jfv5"]
-albedo_color = Color(0.0004310608, 0.22070313, 0.18508098, 1)
-albedo_texture = ExtResource("6_4k8t8")
-
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_du41l"]
-load_path = "res://.godot/imported/txt_pattern_74.png-c1f5f0a62c1262a2f0668ca0206dc63d.s3tc.ctex"
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1cadh"]
-albedo_color = Color(0, 0.1675781, 0.14064594, 1)
-albedo_texture = SubResource("CompressedTexture2D_du41l")
-
-[sub_resource type="Resource" id="Resource_pevbf"]
-script = ExtResource("7_siejg")
-slope_material = ExtResource("8_axgoh")
-sides_material = SubResource("StandardMaterial3D_0jfv5")
-back_enabled = true
-back_material = SubResource("StandardMaterial3D_0jfv5")
-bottom_enabled = true
-bottom_material = SubResource("StandardMaterial3D_1cadh")
-
-[sub_resource type="Resource" id="Resource_p5bxw"]
-script = ExtResource("7_siejg")
-slope_material = ExtResource("8_axgoh")
-sides_material = SubResource("StandardMaterial3D_0jfv5")
-back_enabled = true
-back_material = SubResource("StandardMaterial3D_0jfv5")
-bottom_enabled = true
-bottom_material = SubResource("StandardMaterial3D_1cadh")
-
 [sub_resource type="Resource" id="Resource_4k8t8"]
 script = ExtResource("5_i5kdc")
-geometry_distance = 1.0
-geometry_height = 1.0
+geometry_distance = 2.0
+geometry_height = 2.0
 geometry_position_offset = Vector3(0, 0, 0.1)
 geometry_sync_visibility = false
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_siejg"]
-albedo_color = Color(0.80784315, 0, 1, 1)
-emission_enabled = true
-emission = Color(0.80784315, 0, 1, 1)
-emission_energy_multiplier = 3.5
-
-[sub_resource type="Resource" id="Resource_axgoh"]
-script = ExtResource("5_jphdy")
-override_apply_to_top = true
-override_apply_to_bottom = true
-override_apply_to_sides = true
-override_material = SubResource("StandardMaterial3D_siejg")
 
 [node name="MapPropCamera1" type="Node2D" unique_id=701758564]
 script = ExtResource("2_dpmq2")
@@ -120,7 +76,7 @@ points = PackedVector2Array(-32, 0, -8, 0)
 default_color = Color(0.047058824, 0.3647059, 0.47843137, 1)
 script = ExtResource("2_i5kdc")
 data = SubResource("Resource_dsk6k")
-materials = SubResource("Resource_pevbf")
+materials = ExtResource("6_nq3xn")
 parent_custom_node = NodePath("..")
 metadata/_custom_type_script = "uid://cu82hhgh2qcw6"
 
@@ -131,7 +87,7 @@ points = PackedVector2Array(32, 0, 8, 0)
 default_color = Color(0.047058824, 0.3647059, 0.47843137, 1)
 script = ExtResource("2_i5kdc")
 data = SubResource("Resource_dsk6k")
-materials = SubResource("Resource_p5bxw")
+materials = ExtResource("6_nq3xn")
 parent_custom_node = NodePath("..")
 metadata/_custom_type_script = "uid://cu82hhgh2qcw6"
 
@@ -145,6 +101,6 @@ texture = ExtResource("6_dsk6k")
 polygon = PackedVector2Array(-4, 0, 0, 4, 4, 0)
 script = ExtResource("7_nq3xn")
 data = SubResource("Resource_4k8t8")
-materials = SubResource("Resource_axgoh")
+materials = ExtResource("10_aqhnu")
 parent_custom_node = NodePath("..")
 metadata/_custom_type_script = "uid://4axabfx3yfs7"

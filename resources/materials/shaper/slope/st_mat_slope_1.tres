@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="STSlopeMaterials" format=3 uid="uid://c2qlfp7odn1fr"]
+
+[ext_resource type="Material" uid="uid://c8joj87qxfhc2" path="res://resources/materials/standard/mat_wall_1.tres" id="1_flio5"]
+[ext_resource type="Script" uid="uid://bqajsprseo2fn" path="res://modules/ShaperTech/slope/st_slope_materials.gd" id="2_1cadh"]
+[ext_resource type="Material" uid="uid://dkergwe5ecl2d" path="res://resources/materials/standard/mat_floor_6.tres" id="2_05gly"]
+[ext_resource type="Material" uid="uid://bumwxgkpinfqv" path="res://resources/materials/standard/mat_floor_5.tres" id="4_u620f"]
+
+[resource]
+script = ExtResource("2_1cadh")
+slope_material = ExtResource("4_u620f")
+sides_material = ExtResource("1_flio5")
+back_enabled = true
+back_material = ExtResource("1_flio5")
+bottom_enabled = true
+bottom_material = ExtResource("2_05gly")

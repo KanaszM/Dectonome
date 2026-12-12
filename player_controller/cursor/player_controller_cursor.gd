@@ -164,10 +164,10 @@ func _get_keyboard_direction() -> Vector2:
 		return Vector2.ZERO
 	
 	return Vector2(
-		_get_action_strength(player.controller_data.exterior_cursor_keyboard_input_right)
-		- _get_action_strength(player.controller_data.exterior_cursor_keyboard_input_left),
-		_get_action_strength(player.controller_data.exterior_cursor_keyboard_input_backward)
-		- _get_action_strength(player.controller_data.exterior_cursor_keyboard_input_forward)
+		_get_action_strength(Hub.INPUT_CURSOR_MOVE_RIGHT)
+		- _get_action_strength(Hub.INPUT_CURSOR_MOVE_LEFT),
+		_get_action_strength(Hub.INPUT_CURSOR_MOVE_DOWN)
+		- _get_action_strength(Hub.INPUT_CURSOR_MOVE_UP)
 		).limit_length()
 
 

@@ -2,8 +2,7 @@
 class_name MapPreset extends STContainer
 
 #region Signals
-signal build_completed
-signal _local_init_completed
+signal build_completed(state: bool)
 #endregion
 
 #region Public References
@@ -11,16 +10,38 @@ signal _local_init_completed
 @onready var checkpoints := %Checkpoints as STContainer
 #endregion
 
+#region Private Variables
+var _type: MapPresets.Type
+#endregion
+
 #region Public Methods
 func build() -> void:
-	var func_on_local_init_completed: Callable = func() -> void:
+	if _is_editor:
 		super.build()
-		build_completed.emit()
+		return
 	
-	environment.update()
+	var func_on_result: Callable = func(state: bool, error_message: String = "") -> void:
+		if not error_message.is_empty():
+			push_error("Map %s :: %s" % [
+				UtilsSystem.enum_to_str_capizalized(MapPresets.Type, _type), error_message
+				])
+		
+		build_completed.emit(state)
 	
-	_local_init_completed.connect(func_on_local_init_completed, CONNECT_ONE_SHOT)
-	_local_init()
+	if not _set_data():
+		func_on_result.call(false, "The ProfileMapData was not set!")
+		return
+	
+	if not _local_init():
+		func_on_result.call(false, "Local initialization failed!")
+		return
+	
+	if not environment.update():
+		func_on_result.call(false, "Environment update failed!")
+		return
+	
+	super.build()
+	func_on_result.call(true)
 
 
 func get_checkpoint(id: int) -> MapPropCheckpoint:
@@ -40,12 +61,11 @@ func get_checkpoint(id: int) -> MapPropCheckpoint:
 	return valid_checkpoints[randi() % valid_checkpoints.size()]
 #endregion
 
-#region Private Methods
-func _ready() -> void:
-	build()
-#endregion
-
 #region Abstract Methods
-func _local_init() -> void:
-	_local_init_completed.emit()
+func _set_data() -> bool:
+	return false
+
+
+func _local_init() -> bool:
+	return false
 #endregion
