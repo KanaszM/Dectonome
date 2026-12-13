@@ -2,6 +2,10 @@
 
 Follow these conventions for all Godot GDScript code unless explicitly instructed otherwise.
 
+## Git Operations
+
+- Never commit or push anything. All Git operations will be handled manually by the user.
+
 ## File Structure
 
 Use `#region` / `#endregion` sections in the following order:
