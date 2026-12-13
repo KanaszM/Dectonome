@@ -1,4 +1,4 @@
-class_name PlayerControllerData extends Resource
+class_name PlayerControllerData extends FPSControllerData
 
 #region Exports
 @export_group("Exterior Mode", "exterior_")

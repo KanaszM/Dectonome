@@ -30,7 +30,7 @@
 [ext_resource type="PackedScene" uid="uid://cqbbsecngp7j6" path="res://map/props/force_field_1/map_prop_force_field_1.tscn" id="27_bys22"]
 [ext_resource type="Resource" uid="uid://cep3n11raqmyw" path="res://resources/materials/shaper/floor/st_mat_floor_glass_1.tres" id="28_8kvw8"]
 [ext_resource type="Script" uid="uid://cvkedpsyp3ryc" path="res://modules/ShaperTech/wall/st_wall_data.gd" id="28_i3bow"]
-[ext_resource type="Texture2D" uid="uid://2bt56as0kte1" path="res://resources/textures/pattern/txt_pattern_14.png" id="32_8kvw8"]
+[ext_resource type="Texture2D" uid="uid://2bt56as0kte1" path="res://resources/textures/patterns/txt_pattern_14.png" id="32_8kvw8"]
 [ext_resource type="Script" uid="uid://c0irn1576ymdb" path="res://modules/ShaperTech/wall/st_wall_materials.gd" id="36_1w008"]
 [ext_resource type="Script" uid="uid://cjb8v4v5ck0as" path="res://modules/ShaperTech/classes/st_anchor_3d.gd" id="36_m7h5x"]
 

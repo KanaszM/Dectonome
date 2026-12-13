@@ -1,7 +1,7 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://c3s4qo0edwdgp"]
 
 [ext_resource type="Shader" uid="uid://ghdal4baencb" path="res://resources/shaders/spatial/shd_spatial_sky_1.gdshader" id="1_gaolu"]
-[ext_resource type="Texture2D" uid="uid://brxogdbmsuodd" path="res://resources/textures/sky/txt_sky_1.png" id="2_xmb5x"]
+[ext_resource type="Texture2D" uid="uid://brxogdbmsuodd" path="res://resources/textures/skies/txt_sky_1.png" id="2_gaolu"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ojipc"]
 transparency = 1
@@ -15,7 +15,7 @@ render_priority = 0
 next_pass = SubResource("StandardMaterial3D_ojipc")
 shader = ExtResource("1_gaolu")
 shader_parameter/texture_filtering = true
-shader_parameter/albedo_texture = ExtResource("2_xmb5x")
+shader_parameter/albedo_texture = ExtResource("2_gaolu")
 shader_parameter/uv_offset = Vector2(0, 0)
 shader_parameter/uv_scale = Vector2(1, 1)
 shader_parameter/uv_scroll_speed = Vector2(0.05, 0)

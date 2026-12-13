@@ -26,9 +26,9 @@ const SHD_SPATIAL_FORCE_FIELD_1: Shader = preload(
 
 #region Textures (Pattern)
 const TXT_PATTERN_11: CompressedTexture2D = preload(
-	"res://resources/textures/pattern/txt_pattern_11.png"
+	"res://resources/textures/patterns/txt_pattern_11.png"
 	)
 const TXT_PATTERN_12: CompressedTexture2D = preload(
-	"res://resources/textures/pattern/txt_pattern_12.png"
+	"res://resources/textures/patterns/txt_pattern_12.png"
 	)
 #endregion

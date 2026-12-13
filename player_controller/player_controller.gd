@@ -6,13 +6,11 @@ const PACK_PATH: String = "res://player_controller/player_controller.tscn"
 const DEFAULT_CAMERA_RIG_POSITION: Vector3 = Vector3(0.0, 1.7, 0.0)
 #endregion
 
-#region Exports
-@export var controller_data: PlayerControllerData
-#endregion
-
 #region Public References
 @onready var model := %Model as PlayerControllerModel
 @onready var cursor := %Cursor as PlayerControllerCursor
+
+var controller_data: PlayerControllerData
 #endregion
 
 #region Public Methods
@@ -21,25 +19,25 @@ static func instantiate(
 	camera_data_reference: FPSControllerCameraData = null,
 	pack_uid_override: String = PACK_PATH,
 	) -> PlayerController:
+		if data_reference == null:
+			data_reference = PlayerControllerData.new()
+		
+		if camera_data_reference == null:
+			camera_data_reference = FPSControllerCameraData.new()
+		
 		var instance := super.instantiate(
 			data_reference, camera_data_reference, pack_uid_override
 			) as PlayerController
+		
+		instance.controller_data = data_reference as PlayerControllerData
 		
 		return instance
 
 
 func update() -> void:
-	#region Data Check
-	if controller_data == null:
-		controller_data = PlayerControllerData.new()
-	
-	if data == null:
-		data = FPSControllerData.new()
-	#endregion
-	
 	#region Update Skill Flags
-	data.move_run_enabled = Hub.profile.player_data.skill_unlocked_running
-	data.jump_enabled = Hub.profile.player_data.skill_unlocked_jumping
+	controller_data.move_run_enabled = Hub.profile.player_data.skill_unlocked_running
+	controller_data.jump_enabled = Hub.profile.player_data.skill_unlocked_jumping
 	#endregion
 	
 	super.update()
@@ -106,17 +104,24 @@ func apply_game_mode(mode: Session.GameMode, instant: bool = false) -> void:
 func _physics_process(delta: float) -> void:
 	super._physics_process(delta)
 	
+	match Session.game_mode:
+		Session.GameMode.INTERIOR: _process_interior()
+		Session.GameMode.EXTERIOR: _process_exterior(delta)
+	
 	#region First Person Model Turning
 	if Session.game_mode == Session.GameMode.INTERIOR:
 		model.basis = camera_rig.get_yaw_basis()
 		return
 	#endregion
-	
-	#region Cursor Position Update
+
+
+func _process_interior() -> void:
+	model.basis = camera_rig.get_yaw_basis()
+
+
+func _process_exterior(delta: float) -> void:
 	cursor.apply_physics_process(delta)
-	#endregion
 	
-	#region Top Down Model Turning
 	var turn_direction: Vector3 = Vector3(velocity.x, 0.0, velocity.z)
 	
 	if turn_direction.is_zero_approx():
@@ -128,7 +133,6 @@ func _physics_process(delta: float) -> void:
 		)
 	
 	model.basis = model.basis.slerp(target_basis, turn_weight)
-	#endregion
 
 
 func _set_camera_projection(target_perspective: bool) -> void:

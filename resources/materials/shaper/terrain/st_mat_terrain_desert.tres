@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" uid="uid://c5xktmeuh1dfx" path="res://modules/ShaperTech/terrain/st_terrain_materials.gd" id="1_yiyqt"]
 [ext_resource type="Script" uid="uid://c0wthmvioomfj" path="res://modules/ShaperTech/terrain/st_terrain_blend_layer.gd" id="2_y7o2k"]
-[ext_resource type="Texture2D" uid="uid://brhxe0kent82t" path="res://resources/textures/pattern/txt_pattern_24.png" id="3_0fga4"]
-[ext_resource type="Texture2D" uid="uid://c05o5cx7dodxr" path="res://resources/textures/pattern/txt_pattern_27.png" id="4_3o4h1"]
+[ext_resource type="Texture2D" uid="uid://brhxe0kent82t" path="res://resources/textures/patterns/txt_pattern_24.png" id="3_0fga4"]
+[ext_resource type="Texture2D" uid="uid://c05o5cx7dodxr" path="res://resources/textures/patterns/txt_pattern_27.png" id="4_3o4h1"]
 
 [sub_resource type="Resource" id="Resource_s3sd6"]
 script = ExtResource("2_y7o2k")

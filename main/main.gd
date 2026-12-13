@@ -13,9 +13,14 @@ func _ready() -> void:
 	Hub.player_controller_container = player_controller_container
 	
 	# Set proof-of-concept test:
+	var map_preset_data: MapAlpha1Data = MapAlpha1Data.new()
+	map_preset_data.structure_2_gate_opened = true
+	
 	Hub.profile = ProfileManager.new_profile("Test")
 	Hub.profile.player_data.skill_unlocked_jumping = true
 	Hub.profile.player_data.skill_unlocked_running = true
+	Hub.profile.map_current_checkpoint_id = 1
+	Hub.profile.map_data = {MapPresets.Type.ALPHA_1: map_preset_data}
 	
 	#ProfileManager.save_profile(Hub.profile)
 	#Hub.profile = ProfilmeManager.load_profile(ProfileManager.get_all_uuids()[0])
