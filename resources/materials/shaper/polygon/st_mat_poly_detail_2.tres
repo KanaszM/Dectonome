@@ -2,9 +2,11 @@
 
 [ext_resource type="Material" uid="uid://b76rs7fqx0fcj" path="res://resources/materials/standard/mat_decoration_1.tres" id="1_1r80a"]
 [ext_resource type="Script" uid="uid://dndwpiiglyl15" path="res://modules/ShaperTech/polygon/st_polygon_materials.gd" id="2_g7xem"]
+[ext_resource type="Resource" uid="uid://c20ffc3fq3fo3" path="res://resources/materials/shaper/surface/st_surf_stone_1.tres" id="3_g7xem"]
 
 [resource]
 script = ExtResource("2_g7xem")
+surface_profile = ExtResource("3_g7xem")
 override_apply_to_top = true
 override_apply_to_bottom = true
 override_apply_to_sides = true

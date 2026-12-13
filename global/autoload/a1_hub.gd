@@ -23,4 +23,7 @@ var profile: Profile
 
 var map_preset_container: Node3D
 var player_controller_container: Node3D
+
+var world_3d: World3D
+var direct_space_state: PhysicsDirectSpaceState3D
 #endregion

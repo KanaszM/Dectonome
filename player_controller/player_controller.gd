@@ -152,21 +152,22 @@ func _update_exterior_surface_profile() -> void:
 		MIN_SURFACE_RAY_DISTANCE, floor_snap_length + SURFACE_RAY_START_OFFSET
 		)
 	var ray_target: Vector3 = global_position - up_direction * ray_distance
-	var ray_query: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(
-		ray_origin, ray_target, collision_mask, [get_rid()]
+	var intersected_ray: IntersectedRay = IntersectedRay.cast(
+		Hub.direct_space_state, ray_origin, ray_target, [get_rid()], collision_mask
 		)
-	var surface_hit: Dictionary = get_world_3d().direct_space_state.intersect_ray(ray_query)
 	
-	if surface_hit.is_empty():
+	if not intersected_ray.is_valid():
 		_set_current_surface_profile(null)
 		return
 	
-	if surface_hit.normal.angle_to(up_direction) > floor_max_angle:
+	if intersected_ray.get_normal().angle_to(up_direction) > floor_max_angle:
 		_set_current_surface_profile(null)
 		return
 	
-	if surface_hit.collider is STStaticBody:
-		_set_current_surface_profile((surface_hit.collider as STStaticBody).surface_profile)
+	if intersected_ray.get_collider() is STStaticBody:
+		_set_current_surface_profile(
+			(intersected_ray.get_collider() as STStaticBody).surface_profile
+			)
 
 
 func _update_exterior_camera_size(delta: float) -> void:
@@ -211,6 +212,7 @@ func _set_current_surface_profile(surface_profile: STSurfaceProfile) -> void:
 		return
 	
 	_current_surface_profile = surface_profile
+	print(surface_profile)
 	surface_profile_changed.emit(_current_surface_profile)
 
 

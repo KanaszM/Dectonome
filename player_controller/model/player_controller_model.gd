@@ -112,14 +112,15 @@ func _ready() -> void:
 		push_error("No PlayerController reference was provided!")
 		return
 	
-	_is_valid = true
-	
 	for animation_name: StringName in [
 		ANIMATION_IDLE, ANIMATION_WALK, ANIMATION_RUN
 		] as Array[StringName]:
 			mannequin_animations.get_animation(animation_name).loop_mode = Animation.LOOP_LINEAR
 	
-	_update_dummy()
+	if _is_dummy and not Engine.is_editor_hint():
+		_update_dummy()
+	
+	_is_valid = true
 
 
 func _physics_process(delta: float) -> void:
@@ -175,17 +176,19 @@ func _process_animations() -> void:
 
 
 func _update_dummy() -> void:
-	if not _is_dummy or Engine.is_editor_hint():
-		return
-	
-	transform = player.global_transform
 	_update_dummy_head_look()
-	_update_dummy_rotation()
-	_update_dummy_position()
+	_update_dummy_transform()
 	_play_animation(ANIMATION_IDLE, ANIMATION_SPEED_IDLE)
 
 
-func _update_dummy_rotation(delta: float = 0.0) -> void:
+func _update_dummy_transform() -> void:
+	transform = player.global_transform
+	
+	_update_dummy_rotation(0.0, true)
+	_update_dummy_position()
+
+
+func _update_dummy_rotation(delta: float, instant: bool = false) -> void:
 	var target_position: Vector3 = player.global_position
 	
 	target_position.y = global_position.y
@@ -195,7 +198,7 @@ func _update_dummy_rotation(delta: float = 0.0) -> void:
 		var angle: float = atan2(-direction.x, -direction.z)
 		
 		rotation.y = (
-			angle if delta == 0.0 else lerp_angle(rotation.y, angle, DUMMY_TURN_SPEED * delta)
+			angle if instant else lerp_angle(rotation.y, angle, DUMMY_TURN_SPEED * delta)
 			)
 
 
@@ -208,21 +211,18 @@ func _update_dummy_position() -> void:
 		player_direction = player_direction.normalized()
 		global_position += player_direction * DUMMY_POSITION_OFFSET
 	
-	var space_state: PhysicsDirectSpaceState3D = get_world_3d().direct_space_state
 	var ray_start: Vector3 = Vector3(
 		global_position.x,
 		player.global_position.y + DUMMY_POSITION_SNAP_OFFSET_Y,
 		global_position.z
 		)
 	var ray_end: Vector3 = ray_start + Vector3.DOWN * DUMMY_POSITION_SNAP_DEPTH
-	var query: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(ray_start, ray_end)
+	var intersected_ray: IntersectedRay = IntersectedRay.cast(
+		Hub.direct_space_state, ray_start, ray_end, [player.get_rid()]
+		)
 	
-	query.exclude = [player.get_rid()]
-	
-	var result: Dictionary = space_state.intersect_ray(query)
-	
-	if not result.is_empty():
-		global_position.y = result.position.y
+	if intersected_ray.is_valid():
+		global_position.y = intersected_ray.get_position().y
 
 
 func _update_dummy_head_look() -> void:

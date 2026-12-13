@@ -4,9 +4,11 @@
 [ext_resource type="Script" uid="uid://bqajsprseo2fn" path="res://modules/ShaperTech/slope/st_slope_materials.gd" id="2_1cadh"]
 [ext_resource type="Material" uid="uid://dkergwe5ecl2d" path="res://resources/materials/standard/mat_floor_6.tres" id="2_05gly"]
 [ext_resource type="Material" uid="uid://bumwxgkpinfqv" path="res://resources/materials/standard/mat_floor_5.tres" id="4_u620f"]
+[ext_resource type="Resource" uid="uid://c20ffc3fq3fo3" path="res://resources/materials/shaper/surface/st_surf_stone_1.tres" id="5_kwh77"]
 
 [resource]
 script = ExtResource("2_1cadh")
+surface_profile = ExtResource("5_kwh77")
 slope_material = ExtResource("4_u620f")
 sides_material = ExtResource("1_flio5")
 back_enabled = true

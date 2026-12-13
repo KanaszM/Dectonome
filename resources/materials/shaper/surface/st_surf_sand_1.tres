@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="STSurfaceProfile" format=3 uid="uid://gvu6wxdmto35"]
+
+[ext_resource type="Script" uid="uid://c04v727dole2w" path="res://modules/ShaperTech/surface/st_surface_profile.gd" id="1_1an7u"]
+
+[resource]
+script = ExtResource("1_1an7u")
+metadata/_custom_type_script = "uid://c04v727dole2w"

@@ -1,3 +1,5 @@
+Start every reply with [AGENTS-OK]
+
 # Godot GDScript Coding Conventions
 
 Follow these conventions for all Godot GDScript code unless explicitly instructed otherwise.
@@ -54,6 +56,7 @@ Use `#region` / `#endregion` sections in the following order:
 
 - Do not leave completely empty blank lines.
 - Separator lines must preserve the indentation level of the following line.
+- Leave one empty line before each `if` and `while` statement.
 - Leave one empty line after local variable declarations inside functions.
 - Leave one empty line between `if`, `elif`, and `else` blocks.
 - Leave two empty lines between functions.
@@ -92,6 +95,7 @@ if some_condition(
 ## DRY Principle
 
 - Do not repeat logic.
+- Extend an existing condition block instead of adding a duplicate `if` statement for the same condition.
 - Extract reusable functionality into helper methods.
 - Favor small focused functions over duplicated code.
 
@@ -137,8 +141,9 @@ when the value is intentionally accumulated or incremented.
 
 When modifying code:
 
-- After each round of file edits, provide a summary listing every changed filename.
-- Do not include explanations, descriptions, or change details in the summary.
+- After each round of file edits, list every changed filename and all methods or functions
+  added or changed.
+- Do not include explanations or descriptions in the summary.
 
 Example:
 
@@ -158,7 +163,8 @@ WeaponConfig.gd
 ## ShaperTech Classes
 
 - ShaperTech-specific classes must follow the module's `ST` naming convention, include a
-  `NAME` constant, and define an icon consistent with the existing ShaperTech classes.
+  `NAME` constant, define an icon, and implement `_to_string() -> String`, consistent with the
+  existing ShaperTech classes.
 
 ## Clarification and Reusable Guidance
 

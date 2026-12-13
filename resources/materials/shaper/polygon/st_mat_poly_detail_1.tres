@@ -3,9 +3,11 @@
 [ext_resource type="Material" uid="uid://dpuiihoyw5mfv" path="res://resources/materials/standard/mat_color_black.tres" id="1_fxy0g"]
 [ext_resource type="Script" uid="uid://dndwpiiglyl15" path="res://modules/ShaperTech/polygon/st_polygon_materials.gd" id="1_om2hq"]
 [ext_resource type="Material" uid="uid://ctv5hpiuhcbak" path="res://resources/materials/standard/mat_decoration_2.tres" id="3_cfhv8"]
+[ext_resource type="Resource" uid="uid://c20ffc3fq3fo3" path="res://resources/materials/shaper/surface/st_surf_stone_1.tres" id="4_cfhv8"]
 
 [resource]
 script = ExtResource("1_om2hq")
+surface_profile = ExtResource("4_cfhv8")
 sides_material = ExtResource("3_cfhv8")
 override_apply_to_top = true
 override_apply_to_bottom = true
