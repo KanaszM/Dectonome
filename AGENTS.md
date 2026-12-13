@@ -137,7 +137,7 @@ when the value is intentionally accumulated or incremented.
 
 When modifying code:
 
-- Provide a summary containing **only the filenames that were changed**.
+- After each round of file edits, provide a summary listing every changed filename.
 - Do not include explanations, descriptions, or change details in the summary.
 
 Example:
@@ -154,3 +154,19 @@ WeaponConfig.gd
 - Prioritize readability and maintainability.
 - Favor composition and helper functions over duplicated logic.
 - Preserve existing architecture and naming conventions unless explicitly instructed to refactor them.
+
+## ShaperTech Classes
+
+- ShaperTech-specific classes must follow the module's `ST` naming convention, include a
+  `NAME` constant, and define an icon consistent with the existing ShaperTech classes.
+
+## Clarification and Reusable Guidance
+
+- Ask the user when a requirement is unclear and the answer could affect the implementation.
+- Keep this file's instructions standardized and reusable; do not add task-specific TODOs or
+  future-feature notes.
+
+## Verification
+
+- Do not run tests or launch Godot for verification; the user performs all checks and
+  verifications.

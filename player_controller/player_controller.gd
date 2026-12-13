@@ -4,6 +4,12 @@ class_name PlayerController extends FPSController
 const PACK_PATH: String = "res://player_controller/player_controller.tscn"
 
 const DEFAULT_CAMERA_RIG_POSITION: Vector3 = Vector3(0.0, 1.7, 0.0)
+const SURFACE_RAY_START_OFFSET: float = 0.05
+const MIN_SURFACE_RAY_DISTANCE: float = 0.2
+#endregion
+
+#region Signals
+signal surface_profile_changed(surface_profile: STSurfaceProfile)
 #endregion
 
 #region Public References
@@ -11,6 +17,10 @@ const DEFAULT_CAMERA_RIG_POSITION: Vector3 = Vector3(0.0, 1.7, 0.0)
 @onready var cursor := %Cursor as PlayerControllerCursor
 
 var controller_data: PlayerControllerData
+#endregion
+
+#region Private Variables
+var _current_surface_profile: STSurfaceProfile
 #endregion
 
 #region Public Methods
@@ -48,6 +58,8 @@ func apply_game_mode(mode: Session.GameMode, instant: bool = false) -> void:
 	var target_yaw: float = deg_to_rad(controller_data.exterior_camera_yaw_degrees)
 	
 	if target_perspective:
+		_set_current_surface_profile(null)
+		
 		var movement_direction: Vector3 = Vector3(velocity.x, 0.0, velocity.z)
 		
 		target_yaw = (
@@ -98,6 +110,10 @@ func apply_game_mode(mode: Session.GameMode, instant: bool = false) -> void:
 	camera_rig.pose_transition_finished.connect(
 		_on_pose_transition_finished.bind(target_perspective), CONNECT_ONE_SHOT
 		)
+
+
+func get_current_surface_profile() -> STSurfaceProfile:
+	return _current_surface_profile
 #endregion
 
 #region Private Methods
@@ -120,9 +136,37 @@ func _process_interior() -> void:
 
 
 func _process_exterior(delta: float) -> void:
+	_update_exterior_surface_profile()
 	_update_exterior_camera_size(delta)
 	cursor.apply_physics_process(delta)
 	_update_exterior_model_rotation(delta)
+
+
+func _update_exterior_surface_profile() -> void:
+	if not is_on_floor():
+		_set_current_surface_profile(null)
+		return
+	
+	var ray_origin: Vector3 = global_position + up_direction * SURFACE_RAY_START_OFFSET
+	var ray_distance: float = maxf(
+		MIN_SURFACE_RAY_DISTANCE, floor_snap_length + SURFACE_RAY_START_OFFSET
+		)
+	var ray_target: Vector3 = global_position - up_direction * ray_distance
+	var ray_query: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(
+		ray_origin, ray_target, collision_mask, [get_rid()]
+		)
+	var surface_hit: Dictionary = get_world_3d().direct_space_state.intersect_ray(ray_query)
+	
+	if surface_hit.is_empty():
+		_set_current_surface_profile(null)
+		return
+	
+	if surface_hit.normal.angle_to(up_direction) > floor_max_angle:
+		_set_current_surface_profile(null)
+		return
+	
+	if surface_hit.collider is STStaticBody:
+		_set_current_surface_profile((surface_hit.collider as STStaticBody).surface_profile)
 
 
 func _update_exterior_camera_size(delta: float) -> void:
@@ -160,6 +204,14 @@ func _update_exterior_model_rotation(delta: float) -> void:
 		)
 	
 	model.basis = model.basis.slerp(target_basis, turn_weight)
+
+
+func _set_current_surface_profile(surface_profile: STSurfaceProfile) -> void:
+	if _current_surface_profile == surface_profile:
+		return
+	
+	_current_surface_profile = surface_profile
+	surface_profile_changed.emit(_current_surface_profile)
 
 
 func _set_camera_projection(target_perspective: bool) -> void:
