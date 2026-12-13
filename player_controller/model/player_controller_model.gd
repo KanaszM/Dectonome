@@ -50,6 +50,7 @@ var _is_valid: bool
 var _is_dummy: bool
 var _is_shadows_only: bool
 
+var _dummy_initial_transform: Transform3D
 var _dummy_head_look_at_modifier: LookAtModifier3D
 
 var _animation_air_jump_played: bool
@@ -75,7 +76,16 @@ static func instantiate_as_dummy(player_reference: PlayerController) -> PlayerCo
 		push_error("PlayerControllerModel could not be instantiated from path: %s!" % PACK_PATH)
 		return null
 	
+	var initial_transform: Transform3D = player_reference.model.global_transform
+	var movement_direction: Vector3 = Vector3(
+		player_reference.velocity.x, 0.0, player_reference.velocity.z
+		)
+	
+	if not movement_direction.is_zero_approx():
+		initial_transform.basis = Basis.looking_at(movement_direction, Vector3.UP)
+	
 	instance.player = player_reference
+	instance._dummy_initial_transform = initial_transform
 	instance._is_dummy = true
 	
 	return instance
@@ -182,10 +192,9 @@ func _update_dummy() -> void:
 
 
 func _update_dummy_transform() -> void:
-	transform = player.global_transform
-	
-	_update_dummy_rotation(0.0, true)
+	global_transform = _dummy_initial_transform
 	_update_dummy_position()
+	_update_dummy_rotation(0.0, true)
 
 
 func _update_dummy_rotation(delta: float, instant: bool = false) -> void:
@@ -203,13 +212,12 @@ func _update_dummy_rotation(delta: float, instant: bool = false) -> void:
 
 
 func _update_dummy_position() -> void:
-	var player_direction: Vector3 = player.global_position.direction_to(global_position)
+	var player_backward_direction: Vector3 = global_basis.z
+	player_backward_direction.y = 0.0
 	
-	player_direction.y = 0.0
-	
-	if player_direction.length_squared() > DUMMY_POSITION_MIN_DIRECTION:
-		player_direction = player_direction.normalized()
-		global_position += player_direction * DUMMY_POSITION_OFFSET
+	if player_backward_direction.length_squared() > DUMMY_POSITION_MIN_DIRECTION:
+		player_backward_direction = player_backward_direction.normalized()
+		global_position += player_backward_direction * DUMMY_POSITION_OFFSET
 	
 	var ray_start: Vector3 = Vector3(
 		global_position.x,

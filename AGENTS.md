@@ -92,6 +92,16 @@ if some_condition(
 - Avoid unnecessary nesting.
 - Exit functions immediately when a failure condition is detected.
 
+## Debugging
+
+- Trace behavior from its trigger through synchronous calls, deferred callbacks, and per-frame
+  updates before changing it.
+- Compare a failing scenario with a working one to identify which state or transition differs.
+- Distinguish current state from intended target state. Before copying values such as position or
+  orientation, confirm they represent the behavior expected after the transition.
+- Treat an initial diagnosis as a hypothesis. If feedback says the issue persists, revisit the
+  reported scenario and update the diagnosis before layering on another change.
+
 ## DRY Principle
 
 - Do not repeat logic.
