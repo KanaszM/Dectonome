@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://wlf1t4vgdnkc"]
+
+[ext_resource type="PackedScene" uid="uid://38bfofcvve3q" path="res://player_controller/surface_particles/surface_particle_emitter.tscn" id="1_base"]
+[ext_resource type="Texture2D" uid="uid://cdxpp1e2v1pgp" path="res://resources/textures/particles/txt_particle_39.png" id="2_texture"]
+
+[sub_resource type="Curve" id="Curve_1hfw3"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.542056, 0), 0.0, 0.0, 0, 0, Vector2(0.9859813, 1), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_jpgyo"]
+curve = SubResource("Curve_1hfw3")
+
+[sub_resource type="Gradient" id="Gradient_1hfw3"]
+colors = PackedColorArray(1, 1, 0, 0.49803922, 0, 1, 1, 0.49803922)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_2jo4o"]
+gradient = SubResource("Gradient_1hfw3")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_sand"]
+emission_shape = 2
+emission_sphere_radius = 0.01
+angle_min = -651.4
+angle_max = -34.29999
+angle_curve = SubResource("CurveTexture_jpgyo")
+direction = Vector3(1, 2, 0)
+spread = 35.0
+initial_velocity_min = 0.1
+initial_velocity_max = 0.3
+gravity = Vector3(0.22, 0.1, 0)
+scale_min = 0.8
+scale_max = 1.8
+color_ramp = SubResource("GradientTexture1D_2jo4o")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sand"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("2_texture")
+billboard_mode = 1
+
+[sub_resource type="QuadMesh" id="QuadMesh_sand"]
+material = SubResource("StandardMaterial3D_sand")
+size = Vector2(0.5, 0.5)
+
+[node name="SandSurfaceParticleEmitter" unique_id=1731695229 instance=ExtResource("1_base")]
+wind_force = 0.22
+gravity_strength = 0.15
+
+[node name="Particles" parent="." index="0" unique_id=629342308]
+amount = 10
+lifetime = 2.6
+explosiveness = 0.15
+randomness = 1.0
+process_material = SubResource("ParticleProcessMaterial_sand")
+draw_pass_1 = SubResource("QuadMesh_sand")

@@ -4,4 +4,5 @@
 
 [resource]
 script = ExtResource("1_1an7u")
+surface_id = &"sand_1"
 metadata/_custom_type_script = "uid://c04v727dole2w"

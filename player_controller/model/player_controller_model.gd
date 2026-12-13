@@ -16,7 +16,7 @@ const ANIMATION_AIR_LAND: StringName = &"air_jump_anticipation"
 const BLEND_TIME: float = 0.2
 
 const DUMMY_TURN_SPEED: float = 0.1
-const DUMMY_POSITION_OFFSET: float = 1.0
+const DUMMY_POSITION_OFFSET: float = 0.5
 const DUMMY_POSITION_MIN_DIRECTION: float = 0.001
 const DUMMY_POSITION_SNAP_OFFSET_Y: float = 0.5
 const DUMMY_POSITION_SNAP_DEPTH: float = 20.0
