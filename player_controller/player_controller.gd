@@ -82,7 +82,7 @@ func apply_game_mode(mode: Session.GameMode, instant: bool = false) -> void:
 	
 	if instant:
 		_set_camera_projection(target_perspective)
-		camera.size = controller_data.exterior_camera_orthogonal_size
+		camera.size = controller_data.exterior_camera_size
 		camera_rig.set_pose(target_yaw, target_pitch, target_offset)
 		_apply_input_state(target_perspective)
 		return
@@ -120,8 +120,35 @@ func _process_interior() -> void:
 
 
 func _process_exterior(delta: float) -> void:
+	_update_exterior_camera_size(delta)
 	cursor.apply_physics_process(delta)
+	_update_exterior_model_rotation(delta)
+
+
+func _update_exterior_camera_size(delta: float) -> void:
+	var maximum_movement_speed: float = maxf(
+		maxf(controller_data.move_speed_normal, controller_data.move_speed_walk),
+		controller_data.move_speed_run
+		)
+	var horizontal_speed: float = Vector2(velocity.x, velocity.z).length()
+	var speed_ratio: float = (
+		clampf(horizontal_speed / maximum_movement_speed, 0.0, 1.0)
+		if maximum_movement_speed > 0.0
+		else 0.0
+		)
+	var target_size: float = (
+		controller_data.exterior_camera_size
+		+ controller_data.exterior_camera_size_velocity_offset * speed_ratio
+		)
+	var smoothing_weight: float = (
+		1.0
+		- exp(-maxf(0.0, controller_data.exterior_camera_size_smoothing) * delta)
+		)
 	
+	camera.size = lerpf(camera.size, target_size, smoothing_weight)
+
+
+func _update_exterior_model_rotation(delta: float) -> void:
 	var turn_direction: Vector3 = Vector3(velocity.x, 0.0, velocity.z)
 	
 	if turn_direction.is_zero_approx():
@@ -141,9 +168,7 @@ func _set_camera_projection(target_perspective: bool) -> void:
 		)
 	
 	camera_rig.position = DEFAULT_CAMERA_RIG_POSITION if target_perspective else Vector3(
-		0.0,
-		controller_data.exterior_camera_orthogonal_height,
-		controller_data.exterior_camera_orthogonal_height_half,
+		0.0, controller_data.exterior_camera_height, controller_data.exterior_camera_height_half,
 		)
 
 
@@ -160,7 +185,7 @@ func _apply_input_state(target_perspective: bool) -> void:
 func _on_pose_transition_finished(target_perspective: bool) -> void:
 	if not target_perspective:
 		_set_camera_projection(false)
-		camera.size = controller_data.exterior_camera_orthogonal_size
+		camera.size = controller_data.exterior_camera_size
 	
 	_apply_input_state(target_perspective)
 #endregion

@@ -5,8 +5,10 @@ class_name PlayerControllerData extends FPSControllerData
 @export_subgroup("Camera", "exterior_camera_")
 @export_range(0, 360, 1, "degrees") var exterior_camera_pitch_degrees: float = 55.0
 @export_range(0, 360, 1, "degrees") var exterior_camera_yaw_degrees: float = 0.0
-@export_range(0.001, 100.0, 0.001, "or_greater") var exterior_camera_orthogonal_size: float = 10.0
-@export_range(0.001, 100.0, 0.001, "or_greater") var exterior_camera_orthogonal_height: float = 10.0
+@export_range(0.001, 100.0, 0.001, "or_greater") var exterior_camera_size: float = 10.0
+@export_range(0.0, 10.0, 0.01, "or_greater") var exterior_camera_size_velocity_offset: float = 0.75
+@export_range(0.0, 20.0, 0.01, "or_greater") var exterior_camera_size_smoothing: float = 4.0
+@export_range(0.001, 100.0, 0.001, "or_greater") var exterior_camera_height: float = 10.0
 @export var exterior_camera_distance_offset: float = 8.0
 @export_range(0.0, 10.0, 0.001, "or_greater") var exterior_camera_animation_duration: float = 0.2
 
@@ -25,15 +27,15 @@ class_name PlayerControllerData extends FPSControllerData
 #endregion
 
 #region Public Variables
-var exterior_camera_orthogonal_height_half: float
+var exterior_camera_height_half: float
 #endregion
 
 #region Private Methods
 func _init() -> void:
-	_set_exterior_camera_orthogonal_height(exterior_camera_orthogonal_height)
+	_set_exterior_camera_orthogonal_height(exterior_camera_height)
 
 
 func _set_exterior_camera_orthogonal_height(value: float) -> void:
-	exterior_camera_orthogonal_height = value
-	exterior_camera_orthogonal_height_half = exterior_camera_orthogonal_height / 2.0
+	exterior_camera_height = value
+	exterior_camera_height_half = exterior_camera_height / 2.0
 #endregion
