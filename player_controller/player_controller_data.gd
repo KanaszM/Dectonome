@@ -1,6 +1,21 @@
 class_name PlayerControllerData extends FPSControllerData
 
 #region Exports
+@export_group("Surface", "surface_")
+@export_subgroup("Ray Detection", "surface_ray_")
+@export_range(0.0, 1.0, 0.001, "or_greater") var surface_ray_start_offset: float = 0.05
+@export_range(0.0, 1.0, 0.001, "or_greater") var surface_ray_min_distance: float = 0.2
+
+@export_subgroup("Sinking", "surface_sink_")
+@export var surface_sink_enabled: bool = true
+@export_range(0.0, 2.0, 0.001, "or_greater") var surface_sink_depth: float = 0.35
+@export_range(0.0, 10.0, 0.001, "or_greater") var surface_sink_speed_on: float = 0.5
+@export_range(0.0, 10.0, 0.001, "or_greater") var surface_sink_speed_off: float = 8.0
+
+@export_group("Interior Mode", "interior_")
+@export_subgroup("Camera", "interior_camera_")
+@export_range(0.0, 10.0, 0.001, "or_greater") var interior_camera_default_height: float = 1.7
+
 @export_group("Exterior Mode", "exterior_")
 @export_subgroup("Camera", "exterior_camera_")
 @export_range(0, 360, 1, "degrees") var exterior_camera_pitch_degrees: float = 55.0

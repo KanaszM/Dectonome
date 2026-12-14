@@ -1,28 +1,97 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cmjs4ippqcuoh"]
 
-[ext_resource type="Script" path="res://guide/guide.gd" id="1_script"]
-[ext_resource type="Shader" path="res://resources/shaders/canvas_item/shd_canvas_guide.gdshader" id="2_shader"]
-[ext_resource type="Texture2D" path="res://resources/images/img_guide_1.png" id="3_texture"]
+[ext_resource type="Script" uid="uid://chf230st8p0vm" path="res://guide/guide.gd" id="1_script"]
+[ext_resource type="Shader" uid="uid://dmtbpcgam7cdk" path="res://resources/shaders/canvas_item/shd_canvas_wave.gdshader" id="2_xjtdh"]
+[ext_resource type="Shader" uid="uid://dpsqt2hyo7upf" path="res://resources/shaders/canvas_item/shd_canvas_vfx.gdshader" id="3_qhi0x"]
+[ext_resource type="Texture2D" uid="uid://dl4f6sdidrwkh" path="res://resources/images/img_guide_1_blink_spritesheet.png" id="3_wwv1e"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_guide"]
-resource_local_to_scene = true
-shader = ExtResource("2_shader")
+[sub_resource type="Gradient" id="Gradient_qhi0x"]
+offsets = PackedFloat32Array(0.6862745, 0.86928105, 1)
+colors = PackedColorArray(0.61, 1, 0.96099997, 0, 0.9333333, 1, 0, 0.42352942, 0, 1, 0.89999986, 0.5372549)
 
-[node name="Guide" type="Control"]
-custom_minimum_size = Vector2(1536, 1024)
-offset_right = 1536.0
-offset_bottom = 1024.0
-script = ExtResource("1_script")
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_wwv1e"]
+gradient = SubResource("Gradient_qhi0x")
 
-[node name="Portrait" type="TextureRect" parent="."]
-unique_name_in_owner = true
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_05r3q"]
+shader = ExtResource("3_qhi0x")
+shader_parameter/frames = 7
+shader_parameter/animation_progress = 0.0
+shader_parameter/sprite_sheet = ExtResource("3_wwv1e")
+shader_parameter/gradient = SubResource("GradientTexture1D_wwv1e")
+shader_parameter/y_offset = 0.0
+shader_parameter/y_size = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_np2pm"]
+shader = ExtResource("2_xjtdh")
+shader_parameter/radius = 0.750000035625
+shader_parameter/blur = 4.0
+shader_parameter/wave_speed = 0.5
+shader_parameter/wave_frequency = 25.00000114
+shader_parameter/wave_amplitude = 0.010000000475
+shader_parameter/alpha = 1.0
+shader_parameter/tint_color = Color(0, 0, 0, 1)
+shader_parameter/tint_strength = 0.0
+shader_parameter/custom_time = -1.0
+
+[node name="Guide" type="Control" unique_id=1527443961]
+layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 2
-texture_filter = 1
-texture = ExtResource("3_texture")
-stretch_mode = 5
-material = SubResource("ShaderMaterial_guide")
+script = ExtResource("1_script")
+
+[node name="ColorVFX" type="ColorRect" parent="." unique_id=409270464]
+material = SubResource("ShaderMaterial_05r3q")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1223506214]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+
+[node name="ColorWave" type="ColorRect" parent="VBoxContainer" unique_id=1400275986]
+material = SubResource("ShaderMaterial_np2pm")
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control" type="Control" parent="VBoxContainer" unique_id=1155174412]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=828740548]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_bottom = 64
+
+[node name="LabelsVBox" type="VBoxContainer" parent="MarginContainer" unique_id=1742070332]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.25
+theme_override_constants/separation = 0
+alignment = 2
+
+[node name="LabelTop" type="Label" parent="MarginContainer/LabelsVBox" unique_id=294280057]
+layout_mode = 2
+text = "dfgdfgdfgfd"
+horizontal_alignment = 1
+
+[node name="LabelBottom" type="Label" parent="MarginContainer/LabelsVBox" unique_id=1354865143]
+layout_mode = 2
+text = "gjghjghjghj"
+horizontal_alignment = 1

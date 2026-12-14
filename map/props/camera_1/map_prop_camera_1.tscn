@@ -6,7 +6,7 @@
 [ext_resource type="Script" uid="uid://dj6dvcco373mk" path="res://modules/ShaperTech/slope/st_slope_data.gd" id="3_dpmq2"]
 [ext_resource type="Resource" uid="uid://c2qlfp7odn1fr" path="res://resources/materials/shaper/slope/st_mat_slope_1.tres" id="4_ly4og"]
 [ext_resource type="Script" uid="uid://65nx72dnfg35" path="res://modules/ShaperTech/polygon/st_polygon_data.gd" id="5_i5kdc"]
-[ext_resource type="Texture2D" uid="uid://g0an0ghvas5j" path="res://modules/ShaperTech/resources/textures/st_txt_default.png" id="6_dsk6k"]
+[ext_resource type="Texture2D" uid="uid://ojrf1d72n456" path="res://modules/ShaperTech/resources/textures/st_txt_default.png" id="6_dsk6k"]
 [ext_resource type="Resource" uid="uid://c4sv47gc2de1m" path="res://resources/materials/shaper/slope/st_mat_slope_mix_1.tres" id="6_nq3xn"]
 [ext_resource type="Script" uid="uid://4axabfx3yfs7" path="res://modules/ShaperTech/polygon/st_polygon.gd" id="7_nq3xn"]
 [ext_resource type="Resource" uid="uid://bwwps08rpep80" path="res://resources/materials/shaper/polygon/st_mat_poly_light_2.tres" id="10_aqhnu"]

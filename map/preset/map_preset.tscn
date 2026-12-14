@@ -6,7 +6,6 @@
 
 [node name="MapPreset" type="Node2D" unique_id=253987151]
 script = ExtResource("1_pua41")
-build_on_ready = false
 metadata/_custom_type_script = "uid://d130jmnwxtp6t"
 
 [node name="Environment" parent="." unique_id=1810887253 instance=ExtResource("2_qmtxa")]

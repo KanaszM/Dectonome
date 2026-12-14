@@ -8,7 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://b3uahnrck70i4" path="res://map/props/checkpoint/map_prop_checkpoint.tscn" id="4_nbfkw"]
 [ext_resource type="Script" uid="uid://d130jmnwxtp6t" path="res://modules/ShaperTech/classes/st_container.gd" id="5_pg2sd"]
 [ext_resource type="Script" uid="uid://dsf7qqo02tpu7" path="res://modules/ShaperTech/terrain/st_terrain.gd" id="7_es7bj"]
-[ext_resource type="Texture2D" uid="uid://g0an0ghvas5j" path="res://modules/ShaperTech/resources/textures/st_txt_default.png" id="7_uao6u"]
+[ext_resource type="Texture2D" uid="uid://ojrf1d72n456" path="res://modules/ShaperTech/resources/textures/st_txt_default.png" id="7_uao6u"]
 [ext_resource type="Script" uid="uid://lwiu3q5nhndu" path="res://modules/ShaperTech/terrain/st_terrain_data.gd" id="8_uao6u"]
 [ext_resource type="PackedScene" uid="uid://3hfvviqwu4cj" path="res://map/props/ground_light_1/map_prop_ground_light_1.tscn" id="10_qmm6u"]
 [ext_resource type="Resource" uid="uid://c3e5c4ry53hfu" path="res://resources/materials/shaper/polygon/st_mat_poly_base_1.tres" id="11_5nafi"]

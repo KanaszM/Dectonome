@@ -17,6 +17,15 @@ const INPUT_CURSOR_MOVE_DOWN: String = &"cursor_move_down"
 const INPUT_RELEASE_MOUSE: String = &"release_mouse"
 #endregion
 
+#region Constants (Surfaces)
+const SURFACE_GLASS_1: StringName = &"glass_1"
+const SURFACE_METAL_1: StringName = &"metal_1"
+const SURFACE_SAND_1: StringName = &"sand_1"
+const SURFACE_STONE_1: StringName = &"stone_1"
+
+const SINKABLE_SURFACES: Array[StringName] = [SURFACE_SAND_1]
+#endregion
+
 #region Public References
 var main: Main
 var profile: Profile

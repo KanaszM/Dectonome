@@ -47,20 +47,29 @@ Use `#region` / `#endregion` sections in the following order:
 #endregion
 ```
 
+- Do not create empty `#region` / `#endregion` sections; omit a region entirely if it has no
+  content.
+
 ## Typing
 
 - Use static typing everywhere.
 - Explicitly type objects, classes, variables, parameters, return values, arrays, nested arrays, dictionaries, nested dictionaries, signals, and references whenever possible.
+- Declare unique node references with `:=` and `as`, e.g. `@onready var portrait := %Portrait as
+  TextureRect`, instead of `@onready var portrait: TextureRect = %Portrait`.
+- When a value's type is already established through `as`, do not also redeclare it explicitly;
+  e.g. use `@onready var eye_material := portrait.material as ShaderMaterial` instead of
+  `@onready var eye_material: ShaderMaterial = portrait.material as ShaderMaterial`.
 
 ## Spacing
 
 - Do not leave completely empty blank lines.
 - Separator lines must preserve the indentation level of the following line.
-- Leave one empty line before each `if` and `while` statement.
-- Leave one empty line after local variable declarations inside functions.
+- Leave one empty line before each `if` and `while` statement, unless it is the first line inside
+  its enclosing block.
+- Leave one empty line after variable declarations.
 - Leave one empty line between `if`, `elif`, and `else` blocks.
-- Leave two empty lines between functions.
-- Leave two empty lines between subclasses.
+- Leave two empty lines between functions and between subclasses, except leave only one empty
+  line when a `#endregion` immediately follows the function or subclass.
 - Leave one empty line between regions.
 
 ## Line Length
@@ -86,6 +95,24 @@ if some_condition(
 		_do_something()
 ```
 
+## Multiline Collections
+
+When splitting an array or dictionary literal across multiple lines:
+
+- Place each entry on its own line.
+- Add a trailing comma after the last entry.
+- Align the closing bracket with the entries' indentation level, not with the opening statement.
+
+Example:
+
+```gdscript
+const TEST: Array[int] = [
+	1,
+	2,
+	3,
+	]
+```
+
 ## Control Flow
 
 - Prefer early returns whenever possible.
@@ -108,6 +135,11 @@ if some_condition(
 - Extend an existing condition block instead of adding a duplicate `if` statement for the same condition.
 - Extract reusable functionality into helper methods.
 - Favor small focused functions over duplicated code.
+
+## Magic Values
+
+- Do not use magic numbers, strings, or `StringName`s directly in logic; extract them into named
+  constants.
 
 ## Variables
 
@@ -141,6 +173,26 @@ var accumulated_time: float = 0.0
 ```
 
 when the value is intentionally accumulated or incremented.
+
+## Properties
+
+- Define dedicated setter and getter methods instead of inline `set(value):` / `get:` blocks, and
+  place them in the `#region Private Methods` region.
+
+Example:
+
+```gdscript
+@export_range(0.0, 1.0, 0.01) var opacity: float = 1.0: set = _set_opacity
+
+func _set_opacity(value: float) -> void:
+	opacity = clampf(value, 0.0, 1.0)
+	modulate.a = opacity
+```
+
+## Tweening
+
+- Reference tweened properties with `NodePath` literals instead of plain strings, e.g.
+  `^"modulate:a"` instead of `"modulate:a"`.
 
 ## Documentation
 

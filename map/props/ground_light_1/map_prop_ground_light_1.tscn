@@ -3,10 +3,10 @@
 [ext_resource type="Script" uid="uid://b5ww8n7bktw8m" path="res://map/props/ground_light_1/map_prop_ground_light_1.gd" id="1_qhwhd"]
 [ext_resource type="Script" uid="uid://cjb8v4v5ck0as" path="res://modules/ShaperTech/classes/st_anchor_3d.gd" id="2_22jj2"]
 [ext_resource type="Script" uid="uid://ckpw7478egxhe" path="res://map/animator/map_animator_wind.gd" id="2_y45q5"]
-[ext_resource type="Texture2D" uid="uid://g0an0ghvas5j" path="res://modules/ShaperTech/resources/textures/st_txt_default.png" id="3_n77kt"]
+[ext_resource type="Texture2D" uid="uid://ojrf1d72n456" path="res://modules/ShaperTech/resources/textures/st_txt_default.png" id="3_n77kt"]
 [ext_resource type="Script" uid="uid://4axabfx3yfs7" path="res://modules/ShaperTech/polygon/st_polygon.gd" id="4_02d25"]
 [ext_resource type="Script" uid="uid://65nx72dnfg35" path="res://modules/ShaperTech/polygon/st_polygon_data.gd" id="5_y45q5"]
-[ext_resource type="Resource" uid="uid://bs6r8pa8dm0mc" path="res://resources/materials/shaper/polygon/st_mat_poly_light_3.tres" id="7_2kubw"]
+[ext_resource type="Script" uid="uid://dndwpiiglyl15" path="res://modules/ShaperTech/polygon/st_polygon_materials.gd" id="7_2kubw"]
 [ext_resource type="Script" uid="uid://cu82hhgh2qcw6" path="res://modules/ShaperTech/slope/st_slope.gd" id="10_dpwfo"]
 [ext_resource type="Resource" uid="uid://dd56s8ecyg7mo" path="res://resources/materials/shaper/slope/st_mat_slope_base_2.tres" id="10_idlf1"]
 [ext_resource type="Script" uid="uid://dj6dvcco373mk" path="res://modules/ShaperTech/slope/st_slope_data.gd" id="11_uo684"]
@@ -16,6 +16,19 @@ script = ExtResource("5_y45q5")
 geometry_distance = 2.0
 geometry_height = 0.15
 geometry_sync_visibility = false
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_idlf1"]
+albedo_color = Color(0, 0.9372549, 1, 1)
+emission_enabled = true
+emission = Color(0, 0.9372549, 1, 1)
+emission_energy_multiplier = 3.5
+
+[sub_resource type="Resource" id="Resource_dpwfo"]
+script = ExtResource("7_2kubw")
+override_apply_to_top = true
+override_apply_to_bottom = true
+override_apply_to_sides = true
+override_material = SubResource("StandardMaterial3D_idlf1")
 
 [sub_resource type="Resource" id="Resource_idlf1"]
 script = ExtResource("5_y45q5")
@@ -64,7 +77,7 @@ texture = ExtResource("3_n77kt")
 polygon = PackedVector2Array(-4, -4, 0, -6, 4, -4, 6, 0, 4, 4, 0, 6, -4, 4, -6, 0)
 script = ExtResource("4_02d25")
 data = SubResource("Resource_02d25")
-materials = ExtResource("7_2kubw")
+materials = SubResource("Resource_dpwfo")
 parent_custom_node = NodePath("..")
 metadata/_custom_type_script = "uid://4axabfx3yfs7"
 
@@ -78,7 +91,7 @@ texture = ExtResource("3_n77kt")
 polygon = PackedVector2Array(-3, -3, 0, -5, 3, -3, 5, 0, 3, 3, 0, 5, -3, 3, -5, 0)
 script = ExtResource("4_02d25")
 data = SubResource("Resource_idlf1")
-materials = ExtResource("7_2kubw")
+materials = SubResource("Resource_dpwfo")
 parent_custom_node = NodePath("..")
 metadata/_custom_type_script = "uid://4axabfx3yfs7"
 
