@@ -1,37 +1,133 @@
 [gd_scene format=3 uid="uid://cmjs4ippqcuoh"]
 
 [ext_resource type="Script" uid="uid://chf230st8p0vm" path="res://guide/guide.gd" id="1_script"]
+[ext_resource type="Shader" uid="uid://obd8r4iswaeb" path="res://resources/shaders/canvas_item/shd_canvas_pan.gdshader" id="2_cnac0"]
+[ext_resource type="Texture2D" uid="uid://ksyq660fywr1" path="res://resources/textures/masks/txt_mask_75.png" id="2_qhi0x"]
 [ext_resource type="Shader" uid="uid://dmtbpcgam7cdk" path="res://resources/shaders/canvas_item/shd_canvas_wave.gdshader" id="2_xjtdh"]
 [ext_resource type="Shader" uid="uid://dpsqt2hyo7upf" path="res://resources/shaders/canvas_item/shd_canvas_vfx.gdshader" id="3_qhi0x"]
-[ext_resource type="Texture2D" uid="uid://dl4f6sdidrwkh" path="res://resources/images/img_guide_1_blink_spritesheet.png" id="3_wwv1e"]
 
-[sub_resource type="Gradient" id="Gradient_qhi0x"]
-offsets = PackedFloat32Array(0.6862745, 0.86928105, 1)
-colors = PackedColorArray(0.61, 1, 0.96099997, 0, 0.9333333, 1, 0, 0.42352942, 0, 1, 0.89999986, 0.5372549)
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2mpc2"]
+shader = ExtResource("2_cnac0")
+shader_parameter/pan_texture = ExtResource("2_qhi0x")
+shader_parameter/direction = Vector2(1, 0.5)
+shader_parameter/speed = 0.025
 
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_wwv1e"]
-gradient = SubResource("Gradient_qhi0x")
+[sub_resource type="Gradient" id="Gradient_cih27"]
+offsets = PackedFloat32Array(0, 0.755, 0.8, 1)
+colors = PackedColorArray(1, 1, 1, 0, 0, 0.9843137, 1, 0.49803922, 0, 0.9882353, 1, 0.827451, 1, 1, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_b36w2"]
+gradient = SubResource("Gradient_cih27")
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_qhi0x"]
+load_path = "res://.godot/imported/img_guide_1_blink_spritesheet.png-a4b2ca3e0a8f016957ac8f6f9508bde1.ctex"
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_05r3q"]
 shader = ExtResource("3_qhi0x")
 shader_parameter/frames = 7
-shader_parameter/animation_progress = 0.0
-shader_parameter/sprite_sheet = ExtResource("3_wwv1e")
-shader_parameter/gradient = SubResource("GradientTexture1D_wwv1e")
+shader_parameter/animation_progress = 0.50000002375
+shader_parameter/sprite_sheet = SubResource("CompressedTexture2D_qhi0x")
+shader_parameter/gradient = SubResource("GradientTexture1D_b36w2")
 shader_parameter/y_offset = 0.0
-shader_parameter/y_size = 1.0
+shader_parameter/y_size = 1.5
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_np2pm"]
 shader = ExtResource("2_xjtdh")
-shader_parameter/radius = 0.750000035625
-shader_parameter/blur = 4.0
+shader_parameter/radius = 0.51600002451
+shader_parameter/blur = 2.0
 shader_parameter/wave_speed = 0.5
-shader_parameter/wave_frequency = 25.00000114
-shader_parameter/wave_amplitude = 0.010000000475
-shader_parameter/alpha = 1.0
+shader_parameter/wave_frequency = 15.000000665
+shader_parameter/wave_amplitude = 0.007
+shader_parameter/alpha = 0.750000035625
 shader_parameter/tint_color = Color(0, 0, 0, 1)
 shader_parameter/tint_strength = 0.0
 shader_parameter/custom_time = -1.0
+
+[sub_resource type="Animation" id="Animation_qhi0x"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("VFXMargin/VFXColor:material:shader_parameter/animation_progress")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.50000002375]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("LabelsMargin/LabelsVBox/LabelTop:visible_ratio")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("LabelsMargin/LabelsVBox/LabelBottom:visible_ratio")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_cnac0"]
+resource_name = "enter"
+length = 4.5
+step = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("VFXMargin/VFXColor:material:shader_parameter/animation_progress")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.50000002375, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("LabelsMargin/LabelsVBox/LabelTop:visible_ratio")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(1.5, 4.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("LabelsMargin/LabelsVBox/LabelBottom:visible_ratio")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(1.5, 4.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_cih27"]
+_data = {
+&"RESET": SubResource("Animation_qhi0x"),
+&"enter": SubResource("Animation_cnac0")
+}
 
 [node name="Guide" type="Control" unique_id=1527443961]
 layout_mode = 3
@@ -40,58 +136,87 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 1
+mouse_behavior_recursive = 1
 script = ExtResource("1_script")
 
-[node name="ColorVFX" type="ColorRect" parent="." unique_id=409270464]
+[node name="PetalsColor" type="ColorRect" parent="." unique_id=520483448]
+modulate = Color(0.41960785, 1, 1, 0.3137255)
+material = SubResource("ShaderMaterial_2mpc2")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VFXMargin" type="MarginContainer" parent="." unique_id=1840524670]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 300
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 300
+
+[node name="VFXColor" type="ColorRect" parent="VFXMargin" unique_id=409270464]
 material = SubResource("ShaderMaterial_05r3q")
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+layout_mode = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1223506214]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/separation = 0
-
-[node name="ColorWave" type="ColorRect" parent="VBoxContainer" unique_id=1400275986]
+[node name="WaveColor" type="ColorRect" parent="." unique_id=1400275986]
 material = SubResource("ShaderMaterial_np2pm")
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Control" type="Control" parent="VBoxContainer" unique_id=1155174412]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="MarginContainer" type="MarginContainer" parent="." unique_id=828740548]
-visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/margin_bottom = 64
+size_flags_vertical = 3
+size_flags_stretch_ratio = 1.5
 
-[node name="LabelsVBox" type="VBoxContainer" parent="MarginContainer" unique_id=1742070332]
+[node name="LabelsMargin" type="MarginContainer" parent="." unique_id=828740548]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 150
+theme_override_constants/margin_right = 150
+theme_override_constants/margin_bottom = 50
+
+[node name="LabelsVBox" type="VBoxContainer" parent="LabelsMargin" unique_id=1742070332]
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.25
-theme_override_constants/separation = 0
+theme_override_constants/separation = 10
 alignment = 2
 
-[node name="LabelTop" type="Label" parent="MarginContainer/LabelsVBox" unique_id=294280057]
+[node name="LabelTop" type="Label" parent="LabelsMargin/LabelsVBox" unique_id=294280057]
+custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
-text = "dfgdfgdfgfd"
+text = "Please give this guidance careful consideration and apply it where appropriate"
 horizontal_alignment = 1
+vertical_alignment = 1
+resize_font_to_fit = true
+visible_characters = 0
+visible_characters_behavior = 3
+visible_ratio = 0.0
 
-[node name="LabelBottom" type="Label" parent="MarginContainer/LabelsVBox" unique_id=1354865143]
+[node name="LabelBottom" type="Label" parent="LabelsMargin/LabelsVBox" unique_id=1354865143]
+custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
-text = "gjghjghjghj"
+text = "There is no need to question this guidance. Simply accept it and act accordingly"
 horizontal_alignment = 1
+vertical_alignment = 1
+resize_font_to_fit = true
+visible_characters = 0
+visible_characters_behavior = 3
+visible_ratio = 0.0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2033955864]
+libraries/ = SubResource("AnimationLibrary_cih27")
+autoplay = &"enter"
+speed_scale = 0.5

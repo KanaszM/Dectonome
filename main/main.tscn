@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dstguwmoabhfd"]
 
 [ext_resource type="Script" uid="uid://ct6u77qedceyv" path="res://main/main.gd" id="1_53q0u"]
+[ext_resource type="PackedScene" uid="uid://cmjs4ippqcuoh" path="res://guide/guide.tscn" id="2_pjrb6"]
 
 [node name="Main" type="Node3D" unique_id=2093049149]
 script = ExtResource("1_53q0u")
@@ -10,3 +11,8 @@ unique_name_in_owner = true
 
 [node name="PlayerControllerContainer" type="Node3D" parent="." unique_id=1457700026]
 unique_name_in_owner = true
+
+[node name="UIContainer" type="CanvasLayer" parent="." unique_id=1932639421]
+unique_name_in_owner = true
+
+[node name="Guide" parent="UIContainer" unique_id=1527443961 instance=ExtResource("2_pjrb6")]

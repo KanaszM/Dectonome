@@ -60,5 +60,5 @@ void fragment() {
 	float sample_channel = interpolated_color.r;
 	vec4 final_color = texture(gradient, vec2(sample_channel, 0.0));
 
-	COLOR = final_color;
+	COLOR = vec4(final_color.rgb, final_color.a * interpolated_color.a);
 }

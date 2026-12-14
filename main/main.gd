@@ -21,7 +21,7 @@ func _ready() -> void:
 	Hub.profile = ProfileManager.new_profile("Test")
 	Hub.profile.player_data.skill_unlocked_jumping = true
 	Hub.profile.player_data.skill_unlocked_running = true
-	Hub.profile.map_current_checkpoint_id = 2
+	Hub.profile.map_current_checkpoint_id = 0
 	Hub.profile.map_data = {MapPresets.Type.ALPHA_1: map_preset_data}
 	
 	#ProfileManager.save_profile(Hub.profile)
