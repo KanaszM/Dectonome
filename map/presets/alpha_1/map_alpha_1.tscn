@@ -708,9 +708,9 @@ length_offset = 15.0
 height_offset = 4.5
 
 [node name="Camera1" parent="Structure1" index="13" unique_id=701758564 instance=ExtResource("22_1w008")]
-position = Vector2(-568, 704)
+position = Vector2(-568, 712)
 length = 1.0
-height_offset = 4.5
+height_offset = 9.0
 
 [node name="Structure2" type="Node2D" parent="." index="4" unique_id=638153122]
 script = ExtResource("5_pg2sd")
@@ -778,7 +778,7 @@ height_offset = 6.0
 [node name="WallLight4" parent="Structure2" index="7" unique_id=1059307014 instance=ExtResource("23_mqkx8")]
 position = Vector2(64, -128)
 rotation = 1.5707964
-length = 1.0
+length = 0.5
 height_offset = 7.5
 
 [node name="Platform1" type="Polygon2D" parent="Structure2" index="8" unique_id=1037688929]
@@ -912,11 +912,11 @@ materials = SubResource("Resource_eilkk")
 [node name="Camera1" parent="Structure2" index="22" unique_id=2126272799 instance=ExtResource("22_1w008")]
 position = Vector2(96, -128)
 length = 1.0
-height_offset = 3.75
+height_offset = 8.0
 
 [node name="Terminal1" parent="Structure2" index="23" unique_id=2021698097 instance=ExtResource("36_nbfkw")]
 position = Vector2(52, -528)
-height_offset = 2.25
+height_offset = 5.0
 
 [node name="Structure3" type="Node2D" parent="." index="5" unique_id=1375961054]
 script = ExtResource("5_pg2sd")
@@ -1195,10 +1195,10 @@ metadata/_custom_type_script = "uid://cjb8v4v5ck0as"
 [node name="Camera1" parent="Structure3" index="27" unique_id=1029139000 instance=ExtResource("22_1w008")]
 position = Vector2(48, 592)
 length = 1.0
-height_offset = 5.25
+height_offset = 10.5
 
 [node name="Camera2" parent="Structure3" index="28" unique_id=1763769463 instance=ExtResource("22_1w008")]
 position = Vector2(300, 592)
 length = 1.0
 rotation_z = -20.0
-height_offset = 7.4
+height_offset = 14.75

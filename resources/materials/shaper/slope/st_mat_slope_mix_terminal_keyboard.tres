@@ -3,9 +3,11 @@
 [ext_resource type="Material" uid="uid://cnbrxeejjmfhn" path="res://resources/materials/standard/mat_wall_3.tres" id="1_usag7"]
 [ext_resource type="Script" uid="uid://bqajsprseo2fn" path="res://modules/ShaperTech/slope/st_slope_materials.gd" id="2_qryta"]
 [ext_resource type="Material" uid="uid://cfqock1t5cby" path="res://resources/materials/standard/mat_terminal_keyboard_1.tres" id="3_uwhbk"]
+[ext_resource type="Resource" uid="uid://bcik38t7bqcab" path="res://resources/materials/shaper/surface/st_surf_metal_1.tres" id="4_f2t1o"]
 
 [resource]
 script = ExtResource("2_qryta")
+surface_profile = ExtResource("4_f2t1o")
 slope_material = ExtResource("3_uwhbk")
 slope_tile_horizontal = false
 slope_tile_vertical = false

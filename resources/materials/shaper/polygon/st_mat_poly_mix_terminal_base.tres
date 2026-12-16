@@ -1,13 +1,13 @@
 [gd_resource type="Resource" script_class="STPolygonMaterials" format=3 uid="uid://bs8wc7algo2tg"]
 
-[ext_resource type="Material" uid="uid://byhmb3krex5tn" path="res://resources/materials/standard/mat_floor_3.tres" id="1_5dhdi"]
 [ext_resource type="Script" uid="uid://dndwpiiglyl15" path="res://modules/ShaperTech/polygon/st_polygon_materials.gd" id="2_m8vnd"]
 [ext_resource type="Material" uid="uid://dhqgmoghbl1ny" path="res://resources/materials/standard/mat_terminal_base_1.tres" id="3_5dhdi"]
-[ext_resource type="Resource" uid="uid://c20ffc3fq3fo3" path="res://resources/materials/shaper/surface/st_surf_stone_1.tres" id="4_hmhw8"]
+[ext_resource type="Resource" uid="uid://bcik38t7bqcab" path="res://resources/materials/shaper/surface/st_surf_metal_1.tres" id="3_32w62"]
 
 [resource]
 script = ExtResource("2_m8vnd")
-surface_profile = ExtResource("4_hmhw8")
-top_material = ExtResource("1_5dhdi")
-bottom_material = ExtResource("1_5dhdi")
-sides_material = ExtResource("3_5dhdi")
+surface_profile = ExtResource("3_32w62")
+override_apply_to_top = true
+override_apply_to_bottom = true
+override_apply_to_sides = true
+override_material = ExtResource("3_5dhdi")
