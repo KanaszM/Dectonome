@@ -13,6 +13,8 @@
 [ext_resource type="Script" uid="uid://d130jmnwxtp6t" path="res://modules/ShaperTech/classes/st_container.gd" id="11_0i83a"]
 [ext_resource type="Resource" uid="uid://fd3cwylxkrf5" path="res://resources/materials/shaper/slope/st_mat_slope_mix_terminal_monitor.tres" id="11_4lft6"]
 [ext_resource type="Resource" uid="uid://g48anuur6h18" path="res://resources/materials/shaper/slope/st_mat_slope_mix_terminal_sides_1.tres" id="12_0i83a"]
+[ext_resource type="Script" uid="uid://crsurq1oa5rhd" path="res://map/trigger/map_trigger_interactable.gd" id="14_0i83a"]
+[ext_resource type="Script" uid="uid://cyrvi25seb87y" path="res://modules/ShaperTech/trigger/st_trigger_data.gd" id="15_g7lxq"]
 
 [sub_resource type="Resource" id="Resource_qcx2v"]
 script = ExtResource("4_cc7bb")
@@ -78,6 +80,11 @@ geometry_flipped = true
 script = ExtResource("4_cc7bb")
 geometry_distance = 2.25
 geometry_height = 0.015
+
+[sub_resource type="Resource" id="Resource_1k54k"]
+script = ExtResource("15_g7lxq")
+geometry_height = 2.5
+collision_layer = 2
 
 [node name="MapPropTerminal1" type="Node2D" unique_id=589747883]
 modulate = Color(1, 1, 1, 0)
@@ -257,3 +264,10 @@ data = SubResource("Resource_63lej")
 materials = ExtResource("7_rm4ct")
 parent_custom_node = NodePath("..")
 metadata/_custom_type_script = "uid://4axabfx3yfs7"
+
+[node name="TriggerInteractable" type="Polygon2D" parent="." unique_id=1719900256]
+color = Color(0.2, 1, 0, 0.49803922)
+polygon = PackedVector2Array(-16, -20, 16, -20, 16, 16, -16, 16)
+script = ExtResource("14_0i83a")
+data = SubResource("Resource_1k54k")
+metadata/_custom_type_script = "uid://crsurq1oa5rhd"

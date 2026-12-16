@@ -350,6 +350,11 @@ release_mouse={
 )]
 }
 
+[layer_names]
+
+3d_physics/layer_1="Default"
+3d_physics/layer_2="Interactable"
+
 [rendering]
 
 rendering_device/driver.windows="d3d12"

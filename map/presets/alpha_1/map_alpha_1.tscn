@@ -20,7 +20,7 @@
 [ext_resource type="Resource" uid="uid://bbhu83mqe5l02" path="res://resources/materials/shaper/polygon/st_mat_poly_wall_1.tres" id="15_tmvi6"]
 [ext_resource type="Script" uid="uid://cu82hhgh2qcw6" path="res://modules/ShaperTech/slope/st_slope.gd" id="16_wsp8l"]
 [ext_resource type="Script" uid="uid://dj6dvcco373mk" path="res://modules/ShaperTech/slope/st_slope_data.gd" id="17_tmvi6"]
-[ext_resource type="Script" uid="uid://dvyvmqky6ng83" path="res://map/trigger/game_mode_transition/map_trigger_game_mode_transition.gd" id="18_4ljle"]
+[ext_resource type="Script" uid="uid://dvyvmqky6ng83" path="res://map/trigger/map_trigger_game_mode_transition.gd" id="18_4ljle"]
 [ext_resource type="PackedScene" uid="uid://c7uuqkoihi6ui" path="res://map/props/wall_detail_1/map_prop_wall_detail_1.tscn" id="18_5nafi"]
 [ext_resource type="Script" uid="uid://cyrvi25seb87y" path="res://modules/ShaperTech/trigger/st_trigger_data.gd" id="19_ghrrg"]
 [ext_resource type="Resource" uid="uid://c2qlfp7odn1fr" path="res://resources/materials/shaper/slope/st_mat_slope_1.tres" id="19_mqkx8"]
