@@ -171,6 +171,8 @@ func _update_step_reset_add_new_player_controller() -> void:
 	
 	var func_on_updated: Callable = func(state: bool) -> void:
 		if state:
+			Hub.main.update_hub_references()
+			
 			Session.set_game_mode(checkpoint.game_mode)
 			Session.game_mode_changed.connect(_on_session_game_mode_changed)
 			

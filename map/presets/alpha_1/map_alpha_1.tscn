@@ -915,11 +915,8 @@ length = 1.0
 height_offset = 3.75
 
 [node name="Terminal1" parent="Structure2" index="23" unique_id=2021698097 instance=ExtResource("36_nbfkw")]
-position = Vector2(52, -536)
-height_offset = 5.0
-
-[node name="Terminal2" parent="Structure2" index="24" unique_id=246122090 instance=ExtResource("36_nbfkw")]
-position = Vector2(51, -309)
+position = Vector2(52, -528)
+height_offset = 2.25
 
 [node name="Structure3" type="Node2D" parent="." index="5" unique_id=1375961054]
 script = ExtResource("5_pg2sd")

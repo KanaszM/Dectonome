@@ -38,6 +38,12 @@ static func cast(
 		return ray
 
 
+static func cast_plane(plane: Plane, from: Vector3, direction: Vector3) -> Vector3:
+	var result: Variant = plane.intersects_ray(from, direction)
+	
+	return Vector3.INF if result == null else result as Vector3
+
+
 func is_valid() -> bool:
 	return _is_valid
 

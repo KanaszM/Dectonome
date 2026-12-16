@@ -15,9 +15,6 @@ class_name PlayerControllerCursor extends Node3D
 #endregion
 
 #region Private Variables
-var _viewport: Viewport
-var _camera: Camera3D
-
 var _is_valid: bool
 var _is_enabled: bool
 var _is_mouse_moved: bool
@@ -50,17 +47,19 @@ func apply_physics_process(delta: float) -> void:
 	if not _is_valid or not _is_enabled:
 		return
 	
+	#region Data
 	var next_position: Vector3 = _previous_position
 	var keyboard_direction: Vector2 = _get_keyboard_direction()
 	
-	var smoothing: float = player.controller_data.exterior_cursor_smoothing
+	var current_smoothing: float = player.controller_data.exterior_cursor_smoothing
 	
-	var mouse_position: Vector2 = _viewport.get_mouse_position()
+	var mouse_position: Vector2 = Hub.viewport.get_mouse_position()
 	var mouse_moved: bool = _is_mouse_moved
 	
 	_is_mouse_moved = false
+	#endregion
 	
-	#region Keyboard Movement
+	#region Keyboard Input
 	if not keyboard_direction.is_zero_approx():
 		var yaw: float = deg_to_rad(player.controller_data.exterior_camera_yaw_degrees)
 		var movement_basis: Basis = Basis(Vector3.UP, yaw)
@@ -68,7 +67,7 @@ func apply_physics_process(delta: float) -> void:
 			Vector3(keyboard_direction.x, 0.0, keyboard_direction.y) * movement_basis
 			)
 		
-		smoothing = 1.0
+		current_smoothing = 1.0
 		next_position += (
 			movement_direction
 			* maxf(0.0, player.controller_data.exterior_cursor_keyboard_speed)
@@ -76,25 +75,29 @@ func apply_physics_process(delta: float) -> void:
 			)
 	#endregion
 	
-	#region Mouse Movement
+	#region Mouse Input
 	elif mouse_moved:
-		var ray_origin: Vector3 = _camera.project_ray_origin(mouse_position)
-		var mouse_hit: Variant = Plane(Vector3.UP, next_position.y).intersects_ray(
-			ray_origin, _camera.project_ray_normal(mouse_position)
+		var ray_origin: Vector3 = Hub.camera.project_ray_origin(mouse_position)
+		var cast_position: Vector3 = IntersectedRay.cast_plane(
+			Plane(Vector3.UP, next_position.y),
+			ray_origin,
+			Hub.camera.project_ray_normal(mouse_position)
 			)
 		
-		if mouse_hit != null:
-			next_position.x = mouse_hit.x
-			next_position.z = mouse_hit.z
+		if cast_position != Vector3.INF:
+			next_position.x = cast_position.x
+			next_position.z = cast_position.z
 	#endregion
 	
+	#region Movement
 	next_position.y = (
 		player.global_position.y + player.controller_data.exterior_cursor_height_offset
 		)
 	next_position = _clamp_to_screen(next_position)
 	
-	global_position = global_position.lerp(next_position, smoothing)
+	global_position = global_position.lerp(next_position, current_smoothing)
 	_previous_position = global_position
+	#endregion
 
 
 func turn_node_towards(node: Node3D) -> void:
@@ -118,8 +121,6 @@ func _ready() -> void:
 		return
 	
 	_is_valid = true
-	_viewport = get_viewport()
-	_camera = _viewport.get_camera_3d()
 	_previous_position = global_position
 	
 	set_enabled(_is_enabled)
@@ -150,7 +151,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	else:
 		return
 	
-	_viewport.set_input_as_handled()
+	Hub.viewport.set_input_as_handled()
 
 
 func _get_keyboard_direction() -> Vector2:
@@ -169,22 +170,24 @@ func _get_action_strength(action_name: StringName) -> float:
 	return Input.get_action_strength(action_name) if InputMap.has_action(action_name) else 0.0
 
 
-func _clamp_to_screen(position: Vector3) -> Vector3:
+func _clamp_to_screen(current_position: Vector3) -> Vector3:
 	var margin: float = maxf(0.0, player.controller_data.exterior_cursor_screen_margin)
-	var viewport_size: Vector2 = _viewport.get_visible_rect().size
-	var screen_point: Vector2 = _camera.unproject_position(position)
+	var viewport_size: Vector2 = Hub.viewport.get_visible_rect().size
+	var screen_point: Vector2 = Hub.camera.unproject_position(current_position)
 	var clamped_point: Vector2 = Vector2(
 		clampf(screen_point.x, margin, maxf(margin, viewport_size.x - margin)),
 		clampf(screen_point.y, margin, maxf(margin, viewport_size.y - margin))
 		)
 	
 	if clamped_point.is_equal_approx(screen_point):
-		return position
+		return current_position
 	
-	var ray_origin: Vector3 = _camera.project_ray_origin(clamped_point)
-	var clamped_hit: Variant = Plane(Vector3.UP, position.y).intersects_ray(
-		ray_origin, _camera.project_ray_normal(clamped_point)
+	var ray_origin: Vector3 = Hub.camera.project_ray_origin(clamped_point)
+	var cast_position: Vector3 = IntersectedRay.cast_plane(
+		Plane(Vector3.UP, current_position.y),
+		ray_origin,
+		Hub.camera.project_ray_normal(clamped_point)
 		)
 	
-	return clamped_hit if clamped_hit != null else position
+	return cast_position if cast_position != Vector3.INF else current_position
 #endregion

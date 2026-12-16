@@ -3,9 +3,10 @@
 [ext_resource type="Material" uid="uid://dhqgmoghbl1ny" path="res://resources/materials/standard/mat_terminal_base_1.tres" id="1_8n5sl"]
 [ext_resource type="Material" uid="uid://cnbrxeejjmfhn" path="res://resources/materials/standard/mat_wall_3.tres" id="1_ap5re"]
 [ext_resource type="Script" uid="uid://bqajsprseo2fn" path="res://modules/ShaperTech/slope/st_slope_materials.gd" id="2_8n5sl"]
-[ext_resource type="Shader" uid="uid://b4ikcpg0oa5v8" path="res://resources/shaders/canvas_item/shd_canvas_static.gdshader" id="4_8n5sl"]
+[ext_resource type="Shader" uid="uid://ci6lcsrgpp8xd" path="res://resources/shaders/spatial/shd_spatial_static_1.gdshader" id="4_8n5sl"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_p5v5p"]
+render_priority = 0
 shader = ExtResource("4_8n5sl")
 shader_parameter/static_speed = 10.0
 shader_parameter/wave_speed = 4.0

@@ -34,6 +34,8 @@ var map_preset_container: Node3D
 var player_controller_container: Node3D
 var ui_container: CanvasLayer
 
+var viewport: Viewport
+var camera: Camera3D
 var world_3d: World3D
 var direct_space_state: PhysicsDirectSpaceState3D
 #endregion

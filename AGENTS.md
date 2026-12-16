@@ -60,6 +60,12 @@ Use `#region` / `#endregion` sections in the following order:
   e.g. use `@onready var eye_material := portrait.material as ShaderMaterial` instead of
   `@onready var eye_material: ShaderMaterial = portrait.material as ShaderMaterial`.
 
+## Naming
+
+- Do not name a variable, parameter, or constant the same as a property already declared on the
+  node's base class (e.g. a parameter named `position` on a class extending `Node3D`), since this
+  shadows the inherited property. Choose a more specific name instead, e.g. `current_position`.
+
 ## Spacing
 
 - Do not leave completely empty blank lines.

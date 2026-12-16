@@ -6,17 +6,23 @@ class_name Main extends Node3D
 @onready var ui_container := %UIContainer as CanvasLayer
 #endregion
 
+#region Public Methods
+func update_hub_references() -> void:
+	Hub.viewport = get_viewport()
+	Hub.camera = Hub.viewport.get_camera_3d()
+	Hub.world_3d = get_world_3d()
+	Hub.direct_space_state = Hub.world_3d.direct_space_state
+#endregion
+
 #region Private Methods
 func _ready() -> void:
 	# Set global Hub references:
 	Hub.main = self
-	
 	Hub.map_preset_container = map_preset_container
 	Hub.player_controller_container = player_controller_container
 	Hub.ui_container = ui_container
 	
-	Hub.world_3d = get_world_3d()
-	Hub.direct_space_state = Hub.world_3d.direct_space_state
+	update_hub_references()
 	
 	# Set proof-of-concept test:
 	var map_preset_data: MapAlpha1Data = MapAlpha1Data.new()

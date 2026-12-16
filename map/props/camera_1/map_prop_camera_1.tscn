@@ -13,7 +13,7 @@
 
 [sub_resource type="Resource" id="Resource_aqhnu"]
 script = ExtResource("3_dpmq2")
-geometry_height = 4.0
+geometry_height = 1.0
 geometry_width = 0.5
 geometry_sync_visibility = false
 geometry_curve_value = 1.0
@@ -21,7 +21,8 @@ geometry_curve_strength = 2.0
 
 [sub_resource type="Resource" id="Resource_dsk6k"]
 script = ExtResource("3_dpmq2")
-geometry_distance = 2.0
+geometry_distance = 0.5
+geometry_height = 0.5
 geometry_width = 0.05
 geometry_flipped = true
 geometry_sync_visibility = false
@@ -30,8 +31,8 @@ geometry_curve_strength = 5.0
 
 [sub_resource type="Resource" id="Resource_4k8t8"]
 script = ExtResource("5_i5kdc")
-geometry_distance = 2.0
-geometry_height = 2.0
+geometry_distance = 0.5
+geometry_height = 0.5
 geometry_position_offset = Vector3(0, 0, 0.1)
 geometry_sync_visibility = false
 

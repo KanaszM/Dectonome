@@ -30,15 +30,6 @@ func build() -> void:
 	if _is_editor:
 		container.build()
 	
-	#else:
-	#	await trigger.ready
-	#	var area: Area3D = trigger.get_area()
-	#	
-	#	if not area.body_entered.is_connected(_on_area_body_entered):
-	#		area.body_entered.connect(_on_area_body_entered)
-	#	
-	#	set_active(Hub.profile.map_current_checkpoint_id == id_index)
-	
 	super.build()
 
 
