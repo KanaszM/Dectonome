@@ -12,8 +12,11 @@
 [ext_resource type="Script" uid="uid://lwiu3q5nhndu" path="res://modules/ShaperTech/terrain/st_terrain_data.gd" id="8_uao6u"]
 [ext_resource type="PackedScene" uid="uid://3hfvviqwu4cj" path="res://map/props/ground_light_1/map_prop_ground_light_1.tscn" id="10_qmm6u"]
 [ext_resource type="Resource" uid="uid://c3e5c4ry53hfu" path="res://resources/materials/shaper/polygon/st_mat_poly_base_1.tres" id="11_5nafi"]
+[ext_resource type="Script" uid="uid://brqtuuhims4oj" path="res://modules/ShaperTech/clutter/st_clutter.gd" id="13_m7h5x"]
 [ext_resource type="Resource" uid="uid://djjmbjle3reev" path="res://resources/materials/shaper/polygon/st_mat_poly_platform_1.tres" id="14_0jfv5"]
+[ext_resource type="PackedScene" uid="uid://caol4jf7ck22d" path="res://map/props/foliage_1/map_prop_foliage_1.tscn" id="14_1w008"]
 [ext_resource type="Resource" uid="uid://sjifm2bqrlts" path="res://resources/materials/shaper/polygon/st_mat_poly_light_1.tres" id="14_5nafi"]
+[ext_resource type="Script" uid="uid://ckwb8jw76x6xe" path="res://modules/ShaperTech/clutter/st_clutter_data.gd" id="15_nbfkw"]
 [ext_resource type="Resource" uid="uid://bbhu83mqe5l02" path="res://resources/materials/shaper/polygon/st_mat_poly_wall_1.tres" id="15_tmvi6"]
 [ext_resource type="Script" uid="uid://cu82hhgh2qcw6" path="res://modules/ShaperTech/slope/st_slope.gd" id="16_wsp8l"]
 [ext_resource type="Script" uid="uid://dj6dvcco373mk" path="res://modules/ShaperTech/slope/st_slope_data.gd" id="17_tmvi6"]
@@ -33,6 +36,7 @@
 [ext_resource type="Texture2D" uid="uid://2bt56as0kte1" path="res://resources/textures/patterns/txt_pattern_14.png" id="32_8kvw8"]
 [ext_resource type="Script" uid="uid://c0irn1576ymdb" path="res://modules/ShaperTech/wall/st_wall_materials.gd" id="36_1w008"]
 [ext_resource type="Script" uid="uid://cjb8v4v5ck0as" path="res://modules/ShaperTech/classes/st_anchor_3d.gd" id="36_m7h5x"]
+[ext_resource type="PackedScene" uid="uid://d4nikp0ah0na3" path="res://map/props/terminal_1/map_prop_terminal_1.tscn" id="36_nbfkw"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_fdm8t"]
 noise_type = 2
@@ -70,6 +74,14 @@ geometry_height = 1.25
 script = ExtResource("4_23mtd")
 geometry_distance = -1.0
 geometry_height = 1.25
+
+[sub_resource type="Resource" id="Resource_4rk31"]
+script = ExtResource("15_nbfkw")
+geometry_distance = 2.0
+fill_packs = Array[PackedScene]([ExtResource("14_1w008")])
+fill_min_count = 100
+fill_max_count = 200
+snap_mode = 1
 
 [sub_resource type="Resource" id="Resource_ae2m7"]
 script = ExtResource("4_23mtd")
@@ -198,7 +210,7 @@ geometry_distance = 4.0
 script = ExtResource("28_i3bow")
 geometry_height = 3.5
 
-[sub_resource type="Shader" id="Shader_8kvw8"]
+[sub_resource type="Shader" id="Shader_1w008"]
 code = "shader_type spatial;
 
 uniform sampler2D tex : filter_linear;
@@ -262,9 +274,9 @@ void fragment() {
 }
 "
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_38nbf"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_nbfkw"]
 render_priority = 0
-shader = SubResource("Shader_8kvw8")
+shader = SubResource("Shader_1w008")
 shader_parameter/tex = ExtResource("32_8kvw8")
 shader_parameter/tilling = Vector2i(2, 1)
 shader_parameter/modulate_color = Color(0.07450981, 0.76862746, 0.95686275, 0.6392157)
@@ -277,11 +289,11 @@ shader_parameter/translation = Vector2(0, 0)
 shader_parameter/scale = Vector2(1, 0.5)
 shader_parameter/rotation = 0.0
 
-[sub_resource type="Resource" id="Resource_4rk31"]
+[sub_resource type="Resource" id="Resource_eilkk"]
 script = ExtResource("36_1w008")
 override_apply_to_front = true
 override_apply_to_back = true
-override_material = SubResource("ShaderMaterial_38nbf")
+override_material = SubResource("ShaderMaterial_nbfkw")
 override_tile_horizontal = false
 override_tile_vertical = false
 
@@ -559,6 +571,20 @@ wind_speed = 2.0
 wind_turbulence = 0.5
 height_offset = 0.12
 
+[node name="Clutter1" type="Polygon2D" parent="Exterior" index="13" unique_id=1941681880]
+color = Color(0.15016665, 0.53, 0, 0.53333336)
+polygon = PackedVector2Array(-251, 102, -254, 157, -264, 239, -278, 313, -319, 402, -379, 485, -420, 515, -485, 567, -556, 610, -612, 651, -636, 694, -703, 774, -744, 756, -806, 707, -815, 646, -835, 575, -849, 483, -825, 399, -815, 318, -779, 217, -724, 143, -667, 85, -607, 35, -559, 13, -477, -16, -408, -37, -347, -37, -264, -20, -233, 32)
+script = ExtResource("13_m7h5x")
+data = SubResource("Resource_4rk31")
+metadata/_custom_type_script = "uid://brqtuuhims4oj"
+
+[node name="Clutter2" type="Polygon2D" parent="Exterior" index="14" unique_id=1095068827]
+color = Color(0.15016665, 0.53, 0, 0.53333336)
+polygon = PackedVector2Array(269, -52, 293, -30, 339, 64, 333, 133, 309, 198, 283, 250, 285, 342, 321, 402, 363, 459, 410, 507, 417, 558, 417, 577, 429, 625, 483, 671, 578, 613, 629, 539, 646, 461, 648, 385, 648, 315, 626, 241, 600, 154, 555, 34, 499, -40, 451, -86, 377, -135, 327, -159, 286, -159, 264, -135, 247, -117, 245, -78)
+script = ExtResource("13_m7h5x")
+data = SubResource("Resource_4rk31")
+metadata/_custom_type_script = "uid://brqtuuhims4oj"
+
 [node name="Structure1" type="Node2D" parent="." index="3" unique_id=1724706983]
 script = ExtResource("5_pg2sd")
 metadata/_custom_type_script = "uid://d130jmnwxtp6t"
@@ -806,10 +832,10 @@ metadata/_custom_type_script = "uid://4axabfx3yfs7"
 [node name="Platform5" type="Polygon2D" parent="Structure2" index="12" unique_id=1408424610]
 texture_filter = 1
 texture_repeat = 2
-position = Vector2(-80, -64)
+position = Vector2(-76, -64)
 color = Color(0.02448257, 0.2011881, 0.2644531, 1)
 texture = ExtResource("7_uao6u")
-polygon = PackedVector2Array(88, -360, 176, -360, 176, -416, 88, -416)
+polygon = PackedVector2Array(88, -360, 168, -360, 168, -488, 88, -488)
 script = ExtResource("3_exlav")
 data = SubResource("Resource_ak8x5")
 materials = ExtResource("14_0jfv5")
@@ -881,12 +907,19 @@ metadata/_custom_type_script = "uid://dpw5ny0i8ukc2"
 points = PackedVector2Array(0, -100, 104, -100)
 shader_texture = ExtResource("32_8kvw8")
 data = SubResource("Resource_djl2x")
-materials = SubResource("Resource_4rk31")
+materials = SubResource("Resource_eilkk")
 
-[node name="MapPropCamera1" parent="Structure2" index="22" unique_id=2126272799 instance=ExtResource("22_1w008")]
+[node name="Camera1" parent="Structure2" index="22" unique_id=2126272799 instance=ExtResource("22_1w008")]
 position = Vector2(96, -128)
 length = 1.0
 height_offset = 3.75
+
+[node name="Terminal1" parent="Structure2" index="23" unique_id=2021698097 instance=ExtResource("36_nbfkw")]
+position = Vector2(52, -536)
+height_offset = 5.0
+
+[node name="Terminal2" parent="Structure2" index="24" unique_id=246122090 instance=ExtResource("36_nbfkw")]
+position = Vector2(51, -309)
 
 [node name="Structure3" type="Node2D" parent="." index="5" unique_id=1375961054]
 script = ExtResource("5_pg2sd")

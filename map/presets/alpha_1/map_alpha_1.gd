@@ -10,7 +10,7 @@ var _data: MapAlpha1Data
 #endregion
 
 #region Private Methods
-func _local_init() -> bool:
+func _update() -> bool:
 	force_field_1.state = not _data.structure_2_gate_opened
 	return true
 

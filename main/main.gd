@@ -3,14 +3,18 @@ class_name Main extends Node3D
 #region Public References
 @onready var map_preset_container := %MapPresetContainer as Node3D
 @onready var player_controller_container := %PlayerControllerContainer as Node3D
+@onready var ui_container := %UIContainer as CanvasLayer
 #endregion
 
 #region Private Methods
 func _ready() -> void:
 	# Set global Hub references:
 	Hub.main = self
+	
 	Hub.map_preset_container = map_preset_container
 	Hub.player_controller_container = player_controller_container
+	Hub.ui_container = ui_container
+	
 	Hub.world_3d = get_world_3d()
 	Hub.direct_space_state = Hub.world_3d.direct_space_state
 	
@@ -21,7 +25,7 @@ func _ready() -> void:
 	Hub.profile = ProfileManager.new_profile("Test")
 	Hub.profile.player_data.skill_unlocked_jumping = true
 	Hub.profile.player_data.skill_unlocked_running = true
-	Hub.profile.map_current_checkpoint_id = 0
+	Hub.profile.map_current_checkpoint_id = 1
 	Hub.profile.map_data = {MapPresets.Type.ALPHA_1: map_preset_data}
 	
 	#ProfileManager.save_profile(Hub.profile)

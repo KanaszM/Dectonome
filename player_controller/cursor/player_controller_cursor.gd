@@ -53,7 +53,6 @@ func apply_physics_process(delta: float) -> void:
 	var next_position: Vector3 = _previous_position
 	var keyboard_direction: Vector2 = _get_keyboard_direction()
 	
-	var max_radius: float = maxf(0.0, player.controller_data.exterior_cursor_radius)
 	var smoothing: float = player.controller_data.exterior_cursor_smoothing
 	
 	var mouse_position: Vector2 = _viewport.get_mouse_position()
@@ -89,15 +88,10 @@ func apply_physics_process(delta: float) -> void:
 			next_position.z = mouse_hit.z
 	#endregion
 	
-	var player_xz: Vector2 = Vector2(player.global_position.x, player.global_position.z)
-	var cursor_xz: Vector2 = Vector2(next_position.x, next_position.z)
-	
-	cursor_xz = player_xz + (cursor_xz - player_xz).limit_length(max_radius)
-	next_position = Vector3(
-		cursor_xz.x,
-		player.global_position.y + player.controller_data.exterior_cursor_height_offset,
-		cursor_xz.y
+	next_position.y = (
+		player.global_position.y + player.controller_data.exterior_cursor_height_offset
 		)
+	next_position = _clamp_to_screen(next_position)
 	
 	global_position = global_position.lerp(next_position, smoothing)
 	_previous_position = global_position
@@ -173,4 +167,24 @@ func _get_keyboard_direction() -> Vector2:
 
 func _get_action_strength(action_name: StringName) -> float:
 	return Input.get_action_strength(action_name) if InputMap.has_action(action_name) else 0.0
+
+
+func _clamp_to_screen(position: Vector3) -> Vector3:
+	var margin: float = maxf(0.0, player.controller_data.exterior_cursor_screen_margin)
+	var viewport_size: Vector2 = _viewport.get_visible_rect().size
+	var screen_point: Vector2 = _camera.unproject_position(position)
+	var clamped_point: Vector2 = Vector2(
+		clampf(screen_point.x, margin, maxf(margin, viewport_size.x - margin)),
+		clampf(screen_point.y, margin, maxf(margin, viewport_size.y - margin))
+		)
+	
+	if clamped_point.is_equal_approx(screen_point):
+		return position
+	
+	var ray_origin: Vector3 = _camera.project_ray_origin(clamped_point)
+	var clamped_hit: Variant = Plane(Vector3.UP, position.y).intersects_ray(
+		ray_origin, _camera.project_ray_normal(clamped_point)
+		)
+	
+	return clamped_hit if clamped_hit != null else position
 #endregion

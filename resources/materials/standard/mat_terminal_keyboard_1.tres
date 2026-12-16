@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cfqock1t5cby"]
+
+[ext_resource type="Texture2D" uid="uid://dj317f5kcuixd" path="res://resources/images/img_keyboard_1.png" id="1_mx77e"]
+
+[resource]
+albedo_color = Color(0.70625, 0.70625, 0.70625, 1)
+albedo_texture = ExtResource("1_mx77e")

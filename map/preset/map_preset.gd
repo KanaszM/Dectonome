@@ -2,7 +2,7 @@
 class_name MapPreset extends STContainer
 
 #region Signals
-signal build_completed(state: bool)
+signal update_completed(state: bool)
 #endregion
 
 #region Public References
@@ -11,11 +11,20 @@ signal build_completed(state: bool)
 #endregion
 
 #region Private Variables
+var _is_valid: bool
 var _type: MapPresets.Type
 #endregion
 
 #region Public Methods
-func build() -> void:
+func is_valid() -> bool:
+	return _is_valid
+
+
+func get_type() -> MapPresets.Type:
+	return _type
+
+
+func update() -> void:
 	if _is_editor:
 		super.build()
 		return
@@ -26,14 +35,15 @@ func build() -> void:
 				UtilsSystem.enum_to_str_capizalized(MapPresets.Type, _type), error_message
 				])
 		
-		build_completed.emit(state)
+		_is_valid = state
+		update_completed.emit(state)
 	
 	if not _set_data():
 		func_on_result.call(false, "The ProfileMapData was not set!")
 		return
 	
-	if not _local_init():
-		func_on_result.call(false, "Local initialization failed!")
+	if not _update():
+		func_on_result.call(false, "Local update failed!")
 		return
 	
 	if not environment.update():
@@ -66,6 +76,6 @@ func _set_data() -> bool:
 	return false
 
 
-func _local_init() -> bool:
+func _update() -> bool:
 	return false
 #endregion

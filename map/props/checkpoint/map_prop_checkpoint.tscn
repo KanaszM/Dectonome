@@ -7,7 +7,7 @@
 [ext_resource type="Script" uid="uid://dpw5ny0i8ukc2" path="res://modules/ShaperTech/floor/st_floor.gd" id="4_tvjby"]
 [ext_resource type="Script" uid="uid://65nx72dnfg35" path="res://modules/ShaperTech/polygon/st_polygon_data.gd" id="5_256mf"]
 [ext_resource type="Script" uid="uid://dr1ed3y8qk0km" path="res://modules/ShaperTech/floor/st_floor_data.gd" id="5_kbu8t"]
-[ext_resource type="Resource" uid="uid://dxl3pm6potvw" path="res://resources/materials/shaper/polygon/st_mat_poly_mix_1.tres" id="8_l0au0"]
+[ext_resource type="Resource" uid="uid://dxl3pm6potvw" path="res://resources/materials/shaper/polygon/st_mat_poly_mix_checkpoint_base.tres" id="8_l0au0"]
 [ext_resource type="Resource" uid="uid://bw524ix61whob" path="res://resources/materials/shaper/floor/st_mat_floor_light_1.tres" id="11_cp62s"]
 [ext_resource type="Script" uid="uid://cjb8v4v5ck0as" path="res://modules/ShaperTech/classes/st_anchor_3d.gd" id="12_1xc3b"]
 [ext_resource type="Script" uid="uid://wgnk0qb0hkq5" path="res://modules/ShaperTech/trigger/st_trigger.gd" id="13_0eu1f"]

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="STSlopeMaterials" format=3 uid="uid://oqxwbmnl8447"]
+
+[ext_resource type="Material" uid="uid://c8joj87qxfhc2" path="res://resources/materials/standard/mat_wall_1.tres" id="1_vy61f"]
+[ext_resource type="Material" uid="uid://dkergwe5ecl2d" path="res://resources/materials/standard/mat_floor_6.tres" id="2_pki1l"]
+[ext_resource type="Script" uid="uid://bqajsprseo2fn" path="res://modules/ShaperTech/slope/st_slope_materials.gd" id="3_tte3l"]
+[ext_resource type="Material" uid="uid://cnbrxeejjmfhn" path="res://resources/materials/standard/mat_wall_3.tres" id="4_mjcsc"]
+[ext_resource type="Material" uid="uid://hnjq6ld060yu" path="res://resources/materials/standard/mat_light_1.tres" id="5_f2yis"]
+
+[resource]
+script = ExtResource("3_tte3l")
+slope_material = ExtResource("5_f2yis")
+sides_material = ExtResource("4_mjcsc")
+back_enabled = true
+back_material = ExtResource("1_vy61f")
+bottom_enabled = true
+bottom_material = ExtResource("2_pki1l")

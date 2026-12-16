@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="STSlopeMaterials" format=3 uid="uid://dm3w65l3wfs0l"]
+
+[ext_resource type="Material" uid="uid://cnbrxeejjmfhn" path="res://resources/materials/standard/mat_wall_3.tres" id="1_usag7"]
+[ext_resource type="Script" uid="uid://bqajsprseo2fn" path="res://modules/ShaperTech/slope/st_slope_materials.gd" id="2_qryta"]
+[ext_resource type="Material" uid="uid://cfqock1t5cby" path="res://resources/materials/standard/mat_terminal_keyboard_1.tres" id="3_uwhbk"]
+
+[resource]
+script = ExtResource("2_qryta")
+slope_material = ExtResource("3_uwhbk")
+slope_tile_horizontal = false
+slope_tile_vertical = false
+slope_texture_direction = Vector2(-1, 0)
+bottom_enabled = true
+override_apply_to_sides = true
+override_apply_to_bottom = true
+override_material = ExtResource("1_usag7")

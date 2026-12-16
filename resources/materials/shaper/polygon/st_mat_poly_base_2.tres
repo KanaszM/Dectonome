@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="STPolygonMaterials" format=3 uid="uid://codom18ijgqqy"]
+
+[ext_resource type="Material" uid="uid://byhmb3krex5tn" path="res://resources/materials/standard/mat_floor_3.tres" id="1_63lej"]
+[ext_resource type="Script" uid="uid://dndwpiiglyl15" path="res://modules/ShaperTech/polygon/st_polygon_materials.gd" id="2_ak7m8"]
+[ext_resource type="Material" uid="uid://cnbrxeejjmfhn" path="res://resources/materials/standard/mat_wall_3.tres" id="3_63lej"]
+[ext_resource type="Resource" uid="uid://c20ffc3fq3fo3" path="res://resources/materials/shaper/surface/st_surf_stone_1.tres" id="4_n5g08"]
+
+[resource]
+script = ExtResource("2_ak7m8")
+surface_profile = ExtResource("4_n5g08")
+top_material = ExtResource("1_63lej")
+bottom_material = ExtResource("1_63lej")
+sides_material = ExtResource("3_63lej")

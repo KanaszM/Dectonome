@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://biewxqbnd8tw0"
-path="res://.godot/imported/img_guide_1_blink_04.png-a095e3376c0c34c6714196e5a1e555bc.ctex"
+uid="uid://d4nccdjxqw5og"
+path="res://.godot/imported/atrium-euphrasian-basilica-porec-istria-croatia-wide-angle-view-historic-centre-70136183.webp-74452eebfd57cea8c5b40498c0dbfa62.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://resources/images/img_guide_1_blink_04.png"
-dest_files=["res://.godot/imported/img_guide_1_blink_04.png-a095e3376c0c34c6714196e5a1e555bc.ctex"]
+source_file="res://docs/inspiration/atrium-euphrasian-basilica-porec-istria-croatia-wide-angle-view-historic-centre-70136183.webp"
+dest_files=["res://.godot/imported/atrium-euphrasian-basilica-porec-istria-croatia-wide-angle-view-historic-centre-70136183.webp-74452eebfd57cea8c5b40498c0dbfa62.ctex"]
 
 [params]
 

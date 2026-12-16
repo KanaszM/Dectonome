@@ -29,9 +29,9 @@ class_name PlayerControllerData extends FPSControllerData
 
 @export_subgroup("Cursor", "exterior_cursor_")
 @export var exterior_cursor_enabled: bool = true
-@export_range(0.001, 1000.0, 0.001, "or_greater") var exterior_cursor_radius: float = 3.0
 @export_range(0.001, 10.0, 0.001, "or_greater") var exterior_cursor_height_offset: float = 1.0
 @export_range(0.0, 1.0, 0.001) var exterior_cursor_smoothing: float = 0.25
+@export_range(0.0, 500.0, 0.1, "or_greater") var exterior_cursor_screen_margin: float = 32.0
 
 @export_subgroup("Cursor/Keyboard", "exterior_cursor_keyboard_")
 @export var exterior_cursor_keyboard_enabled: bool = true

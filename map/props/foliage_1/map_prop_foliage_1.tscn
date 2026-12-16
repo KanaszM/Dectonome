@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://caol4jf7ck22d"]
+
+[ext_resource type="Script" uid="uid://db7sb0ng5psl2" path="res://map/props/foliage_1/map_prop_foliage_1.gd" id="1_nlok5"]
+[ext_resource type="Texture2D" uid="uid://bhky81yu846id" path="res://resources/textures/foliage/txt_foliage_3.png" id="2_hrltd"]
+[ext_resource type="Script" uid="uid://ckpw7478egxhe" path="res://map/animator/map_animator_wind.gd" id="3_hrltd"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4ukgh"]
+transparency = 1
+cull_mode = 2
+albedo_color = Color(0.53793114, 0.52085394, 0.30454302, 0.60662323)
+albedo_texture = ExtResource("2_hrltd")
+billboard_mode = 2
+
+[sub_resource type="QuadMesh" id="QuadMesh_a65e1"]
+material = SubResource("StandardMaterial3D_4ukgh")
+size = Vector2(0.8477779, 0.8477779)
+
+[node name="MapPropFoliage1" type="Node3D" unique_id=134791860]
+transform = Transform3D(0.9999999, 0, 0, 0, 0.9999999, 0, 0, 0, 0.9999999, 0, 0, 0)
+script = ExtResource("1_nlok5")
+
+[node name="Object" type="MeshInstance3D" parent="." unique_id=1092257107]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.32388896, 0)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_a65e1")
+
+[node name="AnimatorWind" type="Node" parent="." unique_id=780974076 node_paths=PackedStringArray("node")]
+unique_name_in_owner = true
+script = ExtResource("3_hrltd")
+node = NodePath("..")
+strength = 10.0
+speed = 2.0
+turbulence = 0.714
+randomness = 1.0
+metadata/_custom_type_script = "uid://ckpw7478egxhe"
