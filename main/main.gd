@@ -46,7 +46,7 @@ func _input(event: InputEvent) -> void:
 		
 		if key_event.is_pressed():
 			match key_event.keycode:
-				KEY_P:
+				KEY_F11:
 					Session.reset()
 				
 				KEY_F5:

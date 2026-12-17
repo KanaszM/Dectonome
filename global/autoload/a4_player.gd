@@ -53,6 +53,10 @@ func reset() -> void:
 #endregion
 
 #region Private Methods
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+
+
 func _update_dummy_models() -> void:
 	if Session.is_reseting():
 		return
@@ -169,19 +173,23 @@ func _update_step_reset_add_new_player_controller() -> void:
 		_updater_reset.abort()
 		return
 	
-	var func_on_updated: Callable = func(state: bool) -> void:
-		if state:
-			Hub.main.update_hub_references()
+	var func_on_ready: Callable = func() -> void:
+		var func_on_updated: Callable = func(state: bool) -> void:
+			if state:
+				Hub.main.update_hub_references()
+				
+				Session.set_game_mode(checkpoint.game_mode)
+				Session.game_mode_changed.connect(_on_session_game_mode_changed)
+				
+				_current_player_controller.height_changed.connect(_on_player_height_changed)
+				_current_player_controller.apply_game_mode(Session.game_mode, true)
 			
-			Session.set_game_mode(checkpoint.game_mode)
-			Session.game_mode_changed.connect(_on_session_game_mode_changed)
-			
-			_current_player_controller.height_changed.connect(_on_player_height_changed)
-			_current_player_controller.apply_game_mode(Session.game_mode, true)
+			_updater_reset.proceed_or_abort(state)
 		
-		_updater_reset.proceed_or_abort(state)
+		_current_player_controller.updated.connect(func_on_updated, CONNECT_ONE_SHOT)
+		_current_player_controller.update()
 	
-	_current_player_controller.updated.connect(func_on_updated, CONNECT_ONE_SHOT)
 	_current_player_controller.position = checkpoint.get_position_3d()
+	_current_player_controller.ready.connect(func_on_ready, CONNECT_ONE_SHOT)
 	Hub.player_controller_container.add_child(_current_player_controller)
 #endregion

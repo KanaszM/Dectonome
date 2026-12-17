@@ -45,6 +45,11 @@ func change(map_preset_type: MapPresets.Type) -> void:
 	_updater_change.start()
 #endregion
 
+#region Private Methods
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+#endregion
+
 #region Private Methods (Map Preset Change Update Steps)
 func _update_step_change_remove_current_map_preset() -> void:
 	var current_map_preset: MapPreset = get_current_map_preset()

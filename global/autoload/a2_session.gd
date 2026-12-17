@@ -58,6 +58,11 @@ func is_reseting() -> bool:
 	return _is_reseting
 #endregion
 
+#region Private Methods
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+#endregion
+
 #region Private Methods (Session Reset Update Steps)
 func _update_step_reset_change_map_preset() -> void:
 	Map.changed.connect(_updater_reset.proceed_or_abort, CONNECT_ONE_SHOT)

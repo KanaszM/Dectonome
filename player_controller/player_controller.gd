@@ -123,6 +123,12 @@ func get_current_surface_profile() -> STSurfaceProfile:
 #endregion
 
 #region Private Methods
+func _ready() -> void:
+	super._ready()
+	
+	Hub.paused.connect(_on_hub_paused)
+
+
 func _physics_process(delta: float) -> void:
 	super._physics_process(delta)
 	
@@ -262,6 +268,10 @@ func _apply_input_state(target_perspective: bool) -> void:
 	
 	if not target_perspective and controller_data.exterior_cursor_enabled:
 		Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
+
+
+func _on_hub_paused(state: bool) -> void:
+	pass
 
 
 func _on_pose_transition_finished(target_perspective: bool) -> void:
