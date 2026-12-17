@@ -263,7 +263,6 @@ func _set_camera_projection(target_perspective: bool) -> void:
 func _apply_input_state(target_perspective: bool) -> void:
 	camera_rig.data.look_enabled = target_perspective
 	movement_requires_mouse_capture = target_perspective
-	camera_rig.capture_mouse_on_click = target_perspective
 	camera_rig.set_mouse_captured(target_perspective)
 	
 	if not target_perspective and controller_data.exterior_cursor_enabled:
@@ -271,7 +270,11 @@ func _apply_input_state(target_perspective: bool) -> void:
 
 
 func _on_hub_paused(state: bool) -> void:
-	pass
+	if state:
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		return
+	
+	_apply_input_state(Session.game_mode == Session.GameMode.INTERIOR)
 
 
 func _on_pose_transition_finished(target_perspective: bool) -> void:
