@@ -1,66 +1,66 @@
 [gd_scene format=3 uid="uid://d4nikp0ah0na3"]
 
-[ext_resource type="Script" uid="uid://b8narkndy4j3m" path="res://map/props/terminal_1/map_prop_terminal_1.gd" id="1_0i83a"]
-[ext_resource type="Texture2D" uid="uid://ojrf1d72n456" path="res://modules/ShaperTech/resources/textures/st_txt_default.png" id="2_0tb41"]
-[ext_resource type="Script" uid="uid://4axabfx3yfs7" path="res://modules/ShaperTech/polygon/st_polygon.gd" id="3_qth6k"]
-[ext_resource type="Script" uid="uid://65nx72dnfg35" path="res://modules/ShaperTech/polygon/st_polygon_data.gd" id="4_cc7bb"]
-[ext_resource type="Resource" uid="uid://bs8wc7algo2tg" path="res://resources/materials/shaper/polygon/st_mat_poly_mix_terminal_base.tres" id="5_rm4ct"]
-[ext_resource type="Resource" uid="uid://cylp1hk4ajiyl" path="res://resources/materials/shaper/polygon/st_mat_poly_light_4.tres" id="6_fpcx7"]
-[ext_resource type="Resource" uid="uid://bs6r8pa8dm0mc" path="res://resources/materials/shaper/polygon/st_mat_poly_light_3.tres" id="7_rm4ct"]
-[ext_resource type="Script" uid="uid://cu82hhgh2qcw6" path="res://modules/ShaperTech/slope/st_slope.gd" id="8_2wd3y"]
-[ext_resource type="Script" uid="uid://dj6dvcco373mk" path="res://modules/ShaperTech/slope/st_slope_data.gd" id="9_qcx2v"]
-[ext_resource type="Resource" uid="uid://dm3w65l3wfs0l" path="res://resources/materials/shaper/slope/st_mat_slope_mix_terminal_keyboard.tres" id="10_2wd3y"]
-[ext_resource type="Script" uid="uid://cjb8v4v5ck0as" path="res://modules/ShaperTech/classes/st_anchor_3d.gd" id="10_4lft6"]
-[ext_resource type="Resource" uid="uid://fd3cwylxkrf5" path="res://resources/materials/shaper/slope/st_mat_slope_mix_terminal_monitor.tres" id="11_4lft6"]
-[ext_resource type="Resource" uid="uid://bfslmi8pknr7f" path="res://resources/materials/shaper/slope/st_mat_slope_black.tres" id="11_g7lxq"]
-[ext_resource type="Resource" uid="uid://g48anuur6h18" path="res://resources/materials/shaper/slope/st_mat_slope_mix_terminal_sides_1.tres" id="12_0i83a"]
-[ext_resource type="Script" uid="uid://crsurq1oa5rhd" path="res://map/trigger/map_trigger_interactable.gd" id="14_0i83a"]
-[ext_resource type="Script" uid="uid://cyrvi25seb87y" path="res://modules/ShaperTech/trigger/st_trigger_data.gd" id="15_g7lxq"]
+[ext_resource type="Script" uid="uid://b8narkndy4j3m" path="res://map/props/terminal/map_prop_terminal.gd" id="1_tx7ol"]
+[ext_resource type="Script" uid="uid://cjb8v4v5ck0as" path="res://modules/ShaperTech/classes/st_anchor_3d.gd" id="2_pxa0g"]
+[ext_resource type="Texture2D" uid="uid://g0an0ghvas5j" path="res://modules/ShaperTech/resources/textures/st_txt_default.png" id="3_6v7o2"]
+[ext_resource type="Script" uid="uid://4axabfx3yfs7" path="res://modules/ShaperTech/polygon/st_polygon.gd" id="4_0dxky"]
+[ext_resource type="Script" uid="uid://65nx72dnfg35" path="res://modules/ShaperTech/polygon/st_polygon_data.gd" id="5_07hid"]
+[ext_resource type="Resource" uid="uid://bs8wc7algo2tg" path="res://resources/materials/shaper/polygon/st_mat_poly_mix_terminal_base.tres" id="6_wdcl0"]
+[ext_resource type="Resource" uid="uid://cylp1hk4ajiyl" path="res://resources/materials/shaper/polygon/st_mat_poly_light_4.tres" id="7_wrvce"]
+[ext_resource type="Script" uid="uid://cu82hhgh2qcw6" path="res://modules/ShaperTech/slope/st_slope.gd" id="8_4b4lw"]
+[ext_resource type="Script" uid="uid://dj6dvcco373mk" path="res://modules/ShaperTech/slope/st_slope_data.gd" id="9_suo6q"]
+[ext_resource type="Resource" uid="uid://fd3cwylxkrf5" path="res://resources/materials/shaper/slope/st_mat_slope_mix_terminal_monitor.tres" id="10_21rv2"]
+[ext_resource type="Resource" uid="uid://bfslmi8pknr7f" path="res://resources/materials/shaper/slope/st_mat_slope_black.tres" id="11_d1u50"]
+[ext_resource type="Resource" uid="uid://g48anuur6h18" path="res://resources/materials/shaper/slope/st_mat_slope_mix_terminal_sides_1.tres" id="12_4cx75"]
+[ext_resource type="Resource" uid="uid://bs6r8pa8dm0mc" path="res://resources/materials/shaper/polygon/st_mat_poly_light_3.tres" id="13_en6w0"]
+[ext_resource type="Resource" uid="uid://dm3w65l3wfs0l" path="res://resources/materials/shaper/slope/st_mat_slope_mix_terminal_keyboard.tres" id="14_i5oc2"]
+[ext_resource type="Script" uid="uid://vw87opjwe2dh" path="res://map/trigger/interactable/map_trigger_interactable_terminal.gd" id="15_jxjwo"]
+[ext_resource type="Script" uid="uid://cyrvi25seb87y" path="res://modules/ShaperTech/trigger/st_trigger_data.gd" id="16_gmkb4"]
 
 [sub_resource type="Resource" id="Resource_qcx2v"]
-script = ExtResource("4_cc7bb")
+script = ExtResource("5_07hid")
 geometry_height = 1.5
 geometry_sync_visibility = false
 geometry_skew_top_y = -0.25
 
 [sub_resource type="Resource" id="Resource_cc7bb"]
-script = ExtResource("4_cc7bb")
+script = ExtResource("5_07hid")
 geometry_height = 1.5
 geometry_sync_visibility = false
 geometry_skew_bottom_x = 0.22000000000000064
 
 [sub_resource type="Resource" id="Resource_halcd"]
-script = ExtResource("4_cc7bb")
+script = ExtResource("5_07hid")
 geometry_height = 1.5
 geometry_sync_visibility = false
 geometry_skew_bottom_x = -0.22000000000000064
 
 [sub_resource type="Resource" id="Resource_2wd3y"]
-script = ExtResource("4_cc7bb")
+script = ExtResource("5_07hid")
 geometry_height = 0.025
 geometry_sync_visibility = false
 
 [sub_resource type="Resource" id="Resource_cvid2"]
-script = ExtResource("4_cc7bb")
+script = ExtResource("5_07hid")
 geometry_distance = 1.5
 geometry_height = 0.015
 geometry_sync_visibility = false
 
 [sub_resource type="Resource" id="Resource_fpcx7"]
-script = ExtResource("4_cc7bb")
+script = ExtResource("5_07hid")
 geometry_distance = 1.5
 geometry_height = 0.5
 geometry_sync_visibility = false
 geometry_skew_top_y = 0.25
 
 [sub_resource type="Resource" id="Resource_dpij7"]
-script = ExtResource("4_cc7bb")
+script = ExtResource("5_07hid")
 geometry_distance = 2.0
 geometry_height = 0.25
 geometry_sync_visibility = false
 
 [sub_resource type="Resource" id="Resource_8syfr"]
-script = ExtResource("9_qcx2v")
+script = ExtResource("9_suo6q")
 geometry_distance = 1.75
 geometry_height = 0.5
 geometry_width = 0.75
@@ -68,14 +68,14 @@ geometry_flipped = true
 geometry_sync_visibility = false
 
 [sub_resource type="Resource" id="Resource_1m0x5"]
-script = ExtResource("9_qcx2v")
+script = ExtResource("9_suo6q")
 geometry_distance = 1.7489999999999952
 geometry_height = 0.5
 geometry_width = 0.75
 geometry_flipped = true
 
 [sub_resource type="Resource" id="Resource_g7lxq"]
-script = ExtResource("9_qcx2v")
+script = ExtResource("9_suo6q")
 geometry_distance = 1.7000000000000028
 geometry_height = 0.55
 geometry_width = 0.065
@@ -83,37 +83,39 @@ geometry_flipped = true
 geometry_sync_visibility = false
 
 [sub_resource type="Resource" id="Resource_63lej"]
-script = ExtResource("4_cc7bb")
+script = ExtResource("5_07hid")
 geometry_distance = 2.25
 geometry_height = 0.015
 geometry_sync_visibility = false
 
 [sub_resource type="Resource" id="Resource_0i83a"]
-script = ExtResource("4_cc7bb")
+script = ExtResource("5_07hid")
 geometry_distance = 0.9899999999999948
 geometry_height = 0.01
 geometry_sync_visibility = false
 
 [sub_resource type="Resource" id="Resource_rm4ct"]
-script = ExtResource("9_qcx2v")
+script = ExtResource("9_suo6q")
 geometry_distance = 1.0
 geometry_height = 0.1
 geometry_width = 0.5
 geometry_sync_visibility = false
 
 [sub_resource type="Resource" id="Resource_1k54k"]
-script = ExtResource("15_g7lxq")
+script = ExtResource("16_gmkb4")
 geometry_height = 2.5
 collision_layer = 2
 
-[node name="MapPropTerminal1" type="Node2D" unique_id=589747883]
+[node name="MapPropTerminal" type="Node2D" unique_id=589747883]
 modulate = Color(1, 1, 1, 0)
 z_index = 1
-script = ExtResource("1_0i83a")
+script = ExtResource("1_tx7ol")
+height_offset = 10.0
 metadata/_custom_type_script = "uid://d130jmnwxtp6t"
 
 [node name="Base" type="Node3D" parent="." unique_id=1347162350]
-script = ExtResource("10_4lft6")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 0)
+script = ExtResource("2_pxa0g")
 metadata/_custom_type_script = "uid://cjb8v4v5ck0as"
 
 [node name="PolyBase" type="Polygon2D" parent="Base" unique_id=349014702 node_paths=PackedStringArray("parent_custom_node")]
@@ -121,11 +123,11 @@ visible = false
 texture_filter = 1
 texture_repeat = 2
 color = Color(0.18124998, 0.18124998, 0.18124998, 1)
-texture = ExtResource("2_0tb41")
+texture = ExtResource("3_6v7o2")
 polygon = PackedVector2Array(-8, 8, -8, -8, 8, -8, 8, 8)
-script = ExtResource("3_qth6k")
+script = ExtResource("4_0dxky")
 data = SubResource("Resource_qcx2v")
-materials = ExtResource("5_rm4ct")
+materials = ExtResource("6_wdcl0")
 parent_custom_node = NodePath("..")
 tool_offset_delta = 10.0
 tool_offset_target_bottom = true
@@ -137,11 +139,11 @@ visible = false
 texture_filter = 1
 texture_repeat = 2
 color = Color(0.95000005, 1, 0, 1)
-texture = ExtResource("2_0tb41")
+texture = ExtResource("3_6v7o2")
 polygon = PackedVector2Array(8.999998, -16.000002, 8.999998, -15.000002, 7.999998, -15.000002, 7.999998, -16.000002)
-script = ExtResource("3_qth6k")
+script = ExtResource("4_0dxky")
 data = SubResource("Resource_cc7bb")
-materials = ExtResource("6_fpcx7")
+materials = ExtResource("7_wrvce")
 parent_custom_node = NodePath("..")
 metadata/_custom_type_script = "uid://4axabfx3yfs7"
 
@@ -150,11 +152,11 @@ visible = false
 texture_filter = 1
 texture_repeat = 2
 color = Color(0.95000005, 1, 0, 1)
-texture = ExtResource("2_0tb41")
+texture = ExtResource("3_6v7o2")
 polygon = PackedVector2Array(-8, -16.000002, -8, -15.000002, -9, -15.000002, -9, -16.000002)
-script = ExtResource("3_qth6k")
+script = ExtResource("4_0dxky")
 data = SubResource("Resource_halcd")
-materials = ExtResource("6_fpcx7")
+materials = ExtResource("7_wrvce")
 parent_custom_node = NodePath("..")
 metadata/_custom_type_script = "uid://4axabfx3yfs7"
 
@@ -163,11 +165,11 @@ visible = false
 texture_filter = 1
 texture_repeat = 2
 color = Color(0.95000005, 1, 0, 1)
-texture = ExtResource("2_0tb41")
+texture = ExtResource("3_6v7o2")
 polygon = PackedVector2Array(-15, 15, -15, -15, -16, -15, -16, 15, -15, 16, 15, 16, 16, 15, 16, -15, 15, -15, 15, 15)
-script = ExtResource("3_qth6k")
+script = ExtResource("4_0dxky")
 data = SubResource("Resource_2wd3y")
-materials = ExtResource("6_fpcx7")
+materials = ExtResource("7_wrvce")
 parent_custom_node = NodePath("..")
 metadata/_custom_type_script = "uid://4axabfx3yfs7"
 
@@ -176,20 +178,21 @@ visible = false
 texture_filter = 1
 texture_repeat = 2
 color = Color(0.95000005, 1, 0, 1)
-texture = ExtResource("2_0tb41")
+texture = ExtResource("3_6v7o2")
 polygon = PackedVector2Array(-8, -2, -7.9999876, -15.000004, -4.9999876, -15.000004, -4.9999876, -16.000004, -8.999988, -16.000004, -9, -2, -8, -1, 8, -1, 9, -2, 9.000012, -16.000004, 5.0000124, -16.000004, 5.0000124, -15.000004, 8.000012, -15.000004, 8, -2)
-script = ExtResource("3_qth6k")
+script = ExtResource("4_0dxky")
 data = SubResource("Resource_cvid2")
-materials = ExtResource("6_fpcx7")
+materials = ExtResource("7_wrvce")
 parent_custom_node = NodePath("..")
 metadata/_custom_type_script = "uid://4axabfx3yfs7"
 
 [node name="MonitorTweenPivot" type="Node3D" parent="." unique_id=452599662]
 unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 0.99999744, 0, 0, 0, 0.99999744, 0, 0, 0)
 
 [node name="Monitor" type="Node3D" parent="MonitorTweenPivot" unique_id=641499374]
-transform = Transform3D(0.99999976, 0, 0, 0, 0.8737721, 0.48633525, 0, -0.48633537, 0.8737719, 0, 0.4, 0.7)
-script = ExtResource("10_4lft6")
+transform = Transform3D(0.99999976, 0, 0, 0, 0.8737721, 0.48633525, 0, -0.48633537, 0.8737719, 0, 10.4, 0.7)
+script = ExtResource("2_pxa0g")
 position_offset = Vector3(0, 0.4, 0.7)
 metadata/_custom_type_script = "uid://cjb8v4v5ck0as"
 
@@ -198,11 +201,11 @@ visible = false
 texture_filter = 1
 texture_repeat = 2
 color = Color(0.18124998, 0.18124998, 0.18124998, 1)
-texture = ExtResource("2_0tb41")
+texture = ExtResource("3_6v7o2")
 polygon = PackedVector2Array(-5, -12, -5, -16, 5, -16, 5, -12)
-script = ExtResource("3_qth6k")
+script = ExtResource("4_0dxky")
 data = SubResource("Resource_fpcx7")
-materials = ExtResource("5_rm4ct")
+materials = ExtResource("6_wdcl0")
 parent_custom_node = NodePath("..")
 metadata/_custom_type_script = "uid://4axabfx3yfs7"
 
@@ -211,11 +214,11 @@ visible = false
 texture_filter = 1
 texture_repeat = 2
 color = Color(0.18124998, 0.18124998, 0.18124998, 1)
-texture = ExtResource("2_0tb41")
+texture = ExtResource("3_6v7o2")
 polygon = PackedVector2Array(-5, -7.000001, -5, -4.000001, 5, -4.000001, 5, -7.000001, 4, -8.000001, -4, -8.000001)
-script = ExtResource("3_qth6k")
+script = ExtResource("4_0dxky")
 data = SubResource("Resource_dpij7")
-materials = ExtResource("5_rm4ct")
+materials = ExtResource("6_wdcl0")
 parent_custom_node = NodePath("..")
 metadata/_custom_type_script = "uid://4axabfx3yfs7"
 
@@ -223,9 +226,9 @@ metadata/_custom_type_script = "uid://4axabfx3yfs7"
 visible = false
 points = PackedVector2Array(0, 7, 0, -4)
 default_color = Color(0.17871095, 0.63872665, 0.9375, 1)
-script = ExtResource("8_2wd3y")
+script = ExtResource("8_4b4lw")
 data = SubResource("Resource_8syfr")
-materials = ExtResource("11_4lft6")
+materials = ExtResource("10_21rv2")
 parent_custom_node = NodePath("..")
 metadata/_custom_type_script = "uid://cu82hhgh2qcw6"
 
@@ -234,9 +237,9 @@ unique_name_in_owner = true
 visible = false
 points = PackedVector2Array(0, 8, 0, -4)
 default_color = Color(0.17871095, 0.63872665, 0.9375, 1)
-script = ExtResource("8_2wd3y")
+script = ExtResource("8_4b4lw")
 data = SubResource("Resource_1m0x5")
-materials = ExtResource("11_g7lxq")
+materials = ExtResource("11_d1u50")
 parent_custom_node = NodePath("..")
 metadata/_custom_type_script = "uid://cu82hhgh2qcw6"
 
@@ -244,9 +247,9 @@ metadata/_custom_type_script = "uid://cu82hhgh2qcw6"
 visible = false
 points = PackedVector2Array(-13, 8, -13, -4)
 default_color = Color(0.18039216, 0.63529414, 0.9411765, 0.49411765)
-script = ExtResource("8_2wd3y")
+script = ExtResource("8_4b4lw")
 data = SubResource("Resource_g7lxq")
-materials = ExtResource("12_0i83a")
+materials = ExtResource("12_4cx75")
 parent_custom_node = NodePath("..")
 metadata/_custom_type_script = "uid://cu82hhgh2qcw6"
 
@@ -254,9 +257,9 @@ metadata/_custom_type_script = "uid://cu82hhgh2qcw6"
 visible = false
 points = PackedVector2Array(13, 8, 13, -4)
 default_color = Color(0.18039216, 0.63529414, 0.9411765, 0.49411765)
-script = ExtResource("8_2wd3y")
+script = ExtResource("8_4b4lw")
 data = SubResource("Resource_g7lxq")
-materials = ExtResource("12_0i83a")
+materials = ExtResource("12_4cx75")
 parent_custom_node = NodePath("..")
 metadata/_custom_type_script = "uid://cu82hhgh2qcw6"
 
@@ -265,11 +268,11 @@ visible = false
 texture_filter = 1
 texture_repeat = 2
 color = Color(0, 1, 0.9254902, 1)
-texture = ExtResource("2_0tb41")
+texture = ExtResource("3_6v7o2")
 polygon = PackedVector2Array(9.999998, -4, 10, -1.0000002, 11, -2.3841858e-07, 11.999998, -2.3841858e-07, 11.999998, 8, 14, 8, 14, -1.0000002, 10.999998, -1.0000002, 10.999998, -4)
-script = ExtResource("3_qth6k")
+script = ExtResource("4_0dxky")
 data = SubResource("Resource_63lej")
-materials = ExtResource("7_rm4ct")
+materials = ExtResource("13_en6w0")
 parent_custom_node = NodePath("..")
 metadata/_custom_type_script = "uid://4axabfx3yfs7"
 
@@ -278,19 +281,21 @@ visible = false
 texture_filter = 1
 texture_repeat = 2
 color = Color(0, 1, 0.9254902, 1)
-texture = ExtResource("2_0tb41")
+texture = ExtResource("3_6v7o2")
 polygon = PackedVector2Array(-10, -4, -10, -1, -11, 0, -12, 0, -12, 8, -14, 8, -14, -1, -11, -1, -11, -4)
-script = ExtResource("3_qth6k")
+script = ExtResource("4_0dxky")
 data = SubResource("Resource_63lej")
-materials = ExtResource("7_rm4ct")
+materials = ExtResource("13_en6w0")
 parent_custom_node = NodePath("..")
 metadata/_custom_type_script = "uid://4axabfx3yfs7"
 
 [node name="KeyboardTweenPivot" type="Node3D" parent="." unique_id=2102483859]
 unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 0.9999945, 0, 0, 0, 0.9999945, 0, 0, 0)
 
 [node name="Keyboard" type="Node3D" parent="KeyboardTweenPivot" unique_id=2143469853]
-script = ExtResource("10_4lft6")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 0)
+script = ExtResource("2_pxa0g")
 metadata/_custom_type_script = "uid://cjb8v4v5ck0as"
 
 [node name="PolyLightKeyboard" type="Polygon2D" parent="KeyboardTweenPivot/Keyboard" unique_id=2133481942 node_paths=PackedStringArray("parent_custom_node")]
@@ -298,11 +303,11 @@ visible = false
 texture_filter = 1
 texture_repeat = 2
 color = Color(0.95000005, 1, 0, 1)
-texture = ExtResource("2_0tb41")
+texture = ExtResource("3_6v7o2")
 polygon = PackedVector2Array(-7.999979, 11.999998, -7.999979, 5.999998, -8.999979, 6.999998, -8.999979, 11.999998, -7.999979, 12.999998, 8.000021, 12.999998, 9.000021, 11.999998, 9.000021, 6.999998, 8.000021, 5.999998, 8.000021, 11.999998)
-script = ExtResource("3_qth6k")
+script = ExtResource("4_0dxky")
 data = SubResource("Resource_0i83a")
-materials = ExtResource("6_fpcx7")
+materials = ExtResource("7_wrvce")
 parent_custom_node = NodePath("..")
 metadata/_custom_type_script = "uid://4axabfx3yfs7"
 
@@ -310,16 +315,17 @@ metadata/_custom_type_script = "uid://4axabfx3yfs7"
 visible = false
 points = PackedVector2Array(0, 12, 0, 4)
 default_color = Color(1, 0.41562498, 0.41562498, 1)
-script = ExtResource("8_2wd3y")
+script = ExtResource("8_4b4lw")
 data = SubResource("Resource_rm4ct")
-materials = ExtResource("10_2wd3y")
+materials = ExtResource("14_i5oc2")
 parent_custom_node = NodePath("..")
 metadata/_custom_type_script = "uid://cu82hhgh2qcw6"
 
-[node name="TriggerInteractable" type="Polygon2D" parent="." unique_id=1719900256]
+[node name="TriggerInteractable" type="Polygon2D" parent="." unique_id=1601940303 node_paths=PackedStringArray("terminal")]
 unique_name_in_owner = true
 color = Color(0.2, 1, 0, 0.49803922)
 polygon = PackedVector2Array(-16, -20, 16, -20, 16, 16, -16, 16)
-script = ExtResource("14_0i83a")
+script = ExtResource("15_jxjwo")
+terminal = NodePath("..")
 data = SubResource("Resource_1k54k")
-metadata/_custom_type_script = "uid://crsurq1oa5rhd"
+metadata/_custom_type_script = "uid://vw87opjwe2dh"

@@ -26,7 +26,7 @@ shading_mode = 0
 albedo_color = Color(0.92, 1, 1, 1)
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_qf1qt"]
-radius = 0.4
+radius = 2.0
 
 [node name="PlayerControllerCursor" type="Node3D" unique_id=1709343727]
 script = ExtResource("1_cursor")
@@ -53,7 +53,15 @@ omni_attenuation = 2.0
 
 [node name="AreaInteractableDetector" type="Area3D" parent="." unique_id=1141703605]
 unique_name_in_owner = true
+collision_layer = 0
+collision_mask = 2
+monitorable = false
 
 [node name="CollisionInteractableDetector" type="CollisionShape3D" parent="AreaInteractableDetector" unique_id=130248470]
 unique_name_in_owner = true
 shape = SubResource("SphereShape3D_qf1qt")
+
+[node name="TimerInteractableDetector" type="Timer" parent="." unique_id=1232553450]
+unique_name_in_owner = true
+one_shot = true
+autostart = true

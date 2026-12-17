@@ -1,5 +1,9 @@
 class_name PlayerControllerCursor extends Node3D
 
+#region Constants
+const TIMER_INTERACTABLE_DETECTOR_INTERVAL: float = 0.25
+#endregion
+
 #region Exports
 @export var player: PlayerController
 #endregion
@@ -16,6 +20,7 @@ class_name PlayerControllerCursor extends Node3D
 @onready var area_interactable_detector := %AreaInteractableDetector as Area3D
 @onready var collision_interactable_detector := %CollisionInteractableDetector as CollisionShape3D
 @onready var shape_interactable_detector := collision_interactable_detector.shape as SphereShape3D
+@onready var timer_interactable_detector := %TimerInteractableDetector as Timer
 #endregion
 
 #region Private Variables
@@ -24,6 +29,8 @@ var _is_enabled: bool
 var _is_mouse_moved: bool
 
 var _previous_position: Vector3
+
+var _detected_interactables: Array[MapTriggerInteractable]
 #endregion
 
 #region Public Methods
@@ -81,10 +88,9 @@ func apply_physics_process(delta: float) -> void:
 	
 	#region Mouse Input
 	elif mouse_moved:
-		var ray_origin: Vector3 = Hub.camera.project_ray_origin(mouse_position)
 		var cast_position: Vector3 = IntersectedRay.cast_plane(
 			Plane(Vector3.UP, next_position.y),
-			ray_origin,
+			Hub.camera.project_ray_origin(mouse_position),
 			Hub.camera.project_ray_normal(mouse_position)
 			)
 		
@@ -126,6 +132,9 @@ func _ready() -> void:
 	
 	_is_valid = true
 	_previous_position = global_position
+	
+	timer_interactable_detector.wait_time = TIMER_INTERACTABLE_DETECTOR_INTERVAL
+	timer_interactable_detector.timeout.connect(_on_timer_interactable_detector_timeout)
 	
 	set_enabled(_is_enabled)
 
@@ -186,12 +195,43 @@ func _clamp_to_screen(current_position: Vector3) -> Vector3:
 	if clamped_point.is_equal_approx(screen_point):
 		return current_position
 	
-	var ray_origin: Vector3 = Hub.camera.project_ray_origin(clamped_point)
 	var cast_position: Vector3 = IntersectedRay.cast_plane(
 		Plane(Vector3.UP, current_position.y),
-		ray_origin,
+		Hub.camera.project_ray_origin(clamped_point),
 		Hub.camera.project_ray_normal(clamped_point)
 		)
 	
 	return cast_position if cast_position != Vector3.INF else current_position
+
+
+func _process_interactables_detection() -> void:
+	for interactable: MapTriggerInteractable in _detected_interactables:
+		interactable.set_as_interactable(false)
+	
+	_detected_interactables.clear()
+	
+	for area: Area3D in area_interactable_detector.get_overlapping_areas():
+		if not area is STArea:
+			continue
+		
+		var st_area := area as STArea
+		
+		if not st_area.shaper is STTrigger:
+			continue
+		
+		var interactable := st_area.shaper as MapTriggerInteractable
+		var intersected_ray: IntersectedRay = IntersectedRay.cast(
+			Hub.direct_space_state,
+			player.global_position,
+			st_area.get_convex_shape_centroid()
+			)
+		
+		if intersected_ray.is_valid():
+			interactable.set_as_interactable(true)
+			_detected_interactables.append(interactable)
+
+
+func _on_timer_interactable_detector_timeout() -> void:
+	_process_interactables_detection()
+	timer_interactable_detector.start()
 #endregion

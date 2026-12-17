@@ -8,7 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://b3uahnrck70i4" path="res://map/props/checkpoint/map_prop_checkpoint.tscn" id="4_nbfkw"]
 [ext_resource type="Script" uid="uid://d130jmnwxtp6t" path="res://modules/ShaperTech/classes/st_container.gd" id="5_pg2sd"]
 [ext_resource type="Script" uid="uid://dsf7qqo02tpu7" path="res://modules/ShaperTech/terrain/st_terrain.gd" id="7_es7bj"]
-[ext_resource type="Texture2D" uid="uid://ojrf1d72n456" path="res://modules/ShaperTech/resources/textures/st_txt_default.png" id="7_uao6u"]
+[ext_resource type="Texture2D" uid="uid://g0an0ghvas5j" path="res://modules/ShaperTech/resources/textures/st_txt_default.png" id="7_uao6u"]
 [ext_resource type="Script" uid="uid://lwiu3q5nhndu" path="res://modules/ShaperTech/terrain/st_terrain_data.gd" id="8_uao6u"]
 [ext_resource type="PackedScene" uid="uid://3hfvviqwu4cj" path="res://map/props/ground_light_1/map_prop_ground_light_1.tscn" id="10_qmm6u"]
 [ext_resource type="Resource" uid="uid://c3e5c4ry53hfu" path="res://resources/materials/shaper/polygon/st_mat_poly_base_1.tres" id="11_5nafi"]
@@ -36,7 +36,7 @@
 [ext_resource type="Texture2D" uid="uid://2bt56as0kte1" path="res://resources/textures/patterns/txt_pattern_14.png" id="32_8kvw8"]
 [ext_resource type="Script" uid="uid://c0irn1576ymdb" path="res://modules/ShaperTech/wall/st_wall_materials.gd" id="36_1w008"]
 [ext_resource type="Script" uid="uid://cjb8v4v5ck0as" path="res://modules/ShaperTech/classes/st_anchor_3d.gd" id="36_m7h5x"]
-[ext_resource type="PackedScene" uid="uid://d4nikp0ah0na3" path="res://map/props/terminal_1/map_prop_terminal_1.tscn" id="36_nbfkw"]
+[ext_resource type="PackedScene" uid="uid://d4nikp0ah0na3" path="res://map/props/terminal/map_prop_terminal.tscn" id="36_nbfkw"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_fdm8t"]
 noise_type = 2
@@ -917,6 +917,10 @@ height_offset = 8.0
 [node name="Terminal1" parent="Structure2" index="23" unique_id=2021698097 instance=ExtResource("36_nbfkw")]
 position = Vector2(52, -528)
 height_offset = 5.0
+
+[node name="MapPropTerminal" parent="Structure2" index="24" unique_id=589747883 instance=ExtResource("36_nbfkw")]
+position = Vector2(-104, -74)
+height_offset = -1.0
 
 [node name="Structure3" type="Node2D" parent="." index="5" unique_id=1375961054]
 script = ExtResource("5_pg2sd")

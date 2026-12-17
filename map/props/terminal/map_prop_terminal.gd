@@ -1,9 +1,9 @@
 @tool
-class_name MapPropTerminal1 extends STContainer
+class_name MapPropTerminal extends STContainer
 
 #region Exports
-@export_tool_button("Animate On") var tool_button_animate_on: Callable = _animate.bind(true)
-@export_tool_button("Animate Off") var tool_button_animate_off: Callable = _animate.bind(false)
+@export_tool_button("Animate On") var tool_button_animate_on: Callable = animate.bind(true)
+@export_tool_button("Animate Off") var tool_button_animate_off: Callable = animate.bind(false)
 #endregion
 
 #region Public References
@@ -18,23 +18,7 @@ var _tween: Tween
 #endregion
 
 #region Public Methods
-func build() -> void:
-	super.build()
-	
-	if _is_editor:
-		return
-	
-	var area: Area3D = trigger_interactable.get_area()
-	
-	for signal_reference: Signal in [area.area_entered, area.area_exited] as Array[Signal]:
-		if not signal_reference.is_connected(_on_area_detection):
-			signal_reference.connect(
-				_on_area_detection.bind(signal_reference == area.area_entered)
-				)
-#endregion
-
-#region Private Methods
-func _animate(state: bool) -> void:
+func animate(state: bool) -> void:
 	if is_instance_valid(_tween):
 		_tween.kill()
 	
@@ -70,8 +54,12 @@ func _animate(state: bool) -> void:
 		)
 	
 	slope_monitor_block.visible = not state
+#endregion
 
-
-func _on_area_detection(area: Area3D, entered: bool) -> void:
-	print(entered, " = ", area)
+#region Private Methods
+func _ready() -> void:
+	super._ready()
+	
+	if not _is_editor:
+		animate(false)
 #endregion
