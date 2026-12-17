@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://0u4cfqkynf0w"]
+
+[ext_resource type="Script" uid="uid://byup2oaod8q6" path="res://ui/scenes/session_menu/ui_scene_session_menu.gd" id="1_hobwt"]
+
+[node name="UISceneSessionMenu" type="Control" unique_id=677175025]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_hobwt")
+
+[node name="BackgroundColor" type="ColorRect" parent="." unique_id=1306799307]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.70980394)
+
+[node name="ButtonsCenter" type="CenterContainer" parent="." unique_id=634544615]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ButtonsVBox" type="VBoxContainer" parent="ButtonsCenter" unique_id=460363603]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="ButtonContinue" type="Button" parent="ButtonsCenter/ButtonsVBox" unique_id=1542846779]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Continue"
+
+[node name="ButtonExit" type="Button" parent="ButtonsCenter/ButtonsVBox" unique_id=1163630332]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Exit"

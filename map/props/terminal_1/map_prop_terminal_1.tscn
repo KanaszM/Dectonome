@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://d4nikp0ah0na3"]
 
+[ext_resource type="Script" uid="uid://b8narkndy4j3m" path="res://map/props/terminal_1/map_prop_terminal_1.gd" id="1_0i83a"]
 [ext_resource type="Texture2D" uid="uid://ojrf1d72n456" path="res://modules/ShaperTech/resources/textures/st_txt_default.png" id="2_0tb41"]
 [ext_resource type="Script" uid="uid://4axabfx3yfs7" path="res://modules/ShaperTech/polygon/st_polygon.gd" id="3_qth6k"]
 [ext_resource type="Script" uid="uid://65nx72dnfg35" path="res://modules/ShaperTech/polygon/st_polygon_data.gd" id="4_cc7bb"]
@@ -10,8 +11,8 @@
 [ext_resource type="Script" uid="uid://dj6dvcco373mk" path="res://modules/ShaperTech/slope/st_slope_data.gd" id="9_qcx2v"]
 [ext_resource type="Resource" uid="uid://dm3w65l3wfs0l" path="res://resources/materials/shaper/slope/st_mat_slope_mix_terminal_keyboard.tres" id="10_2wd3y"]
 [ext_resource type="Script" uid="uid://cjb8v4v5ck0as" path="res://modules/ShaperTech/classes/st_anchor_3d.gd" id="10_4lft6"]
-[ext_resource type="Script" uid="uid://d130jmnwxtp6t" path="res://modules/ShaperTech/classes/st_container.gd" id="11_0i83a"]
 [ext_resource type="Resource" uid="uid://fd3cwylxkrf5" path="res://resources/materials/shaper/slope/st_mat_slope_mix_terminal_monitor.tres" id="11_4lft6"]
+[ext_resource type="Resource" uid="uid://bfslmi8pknr7f" path="res://resources/materials/shaper/slope/st_mat_slope_black.tres" id="11_g7lxq"]
 [ext_resource type="Resource" uid="uid://g48anuur6h18" path="res://resources/materials/shaper/slope/st_mat_slope_mix_terminal_sides_1.tres" id="12_0i83a"]
 [ext_resource type="Script" uid="uid://crsurq1oa5rhd" path="res://map/trigger/map_trigger_interactable.gd" id="14_0i83a"]
 [ext_resource type="Script" uid="uid://cyrvi25seb87y" path="res://modules/ShaperTech/trigger/st_trigger_data.gd" id="15_g7lxq"]
@@ -45,19 +46,6 @@ geometry_distance = 1.5
 geometry_height = 0.015
 geometry_sync_visibility = false
 
-[sub_resource type="Resource" id="Resource_0i83a"]
-script = ExtResource("4_cc7bb")
-geometry_distance = 0.9899999999999948
-geometry_height = 0.01
-geometry_sync_visibility = false
-
-[sub_resource type="Resource" id="Resource_rm4ct"]
-script = ExtResource("9_qcx2v")
-geometry_distance = 1.0
-geometry_height = 0.1
-geometry_width = 0.5
-geometry_sync_visibility = false
-
 [sub_resource type="Resource" id="Resource_fpcx7"]
 script = ExtResource("4_cc7bb")
 geometry_distance = 1.5
@@ -79,6 +67,13 @@ geometry_width = 0.75
 geometry_flipped = true
 geometry_sync_visibility = false
 
+[sub_resource type="Resource" id="Resource_1m0x5"]
+script = ExtResource("9_qcx2v")
+geometry_distance = 1.7489999999999952
+geometry_height = 0.5
+geometry_width = 0.75
+geometry_flipped = true
+
 [sub_resource type="Resource" id="Resource_g7lxq"]
 script = ExtResource("9_qcx2v")
 geometry_distance = 1.7000000000000028
@@ -93,6 +88,19 @@ geometry_distance = 2.25
 geometry_height = 0.015
 geometry_sync_visibility = false
 
+[sub_resource type="Resource" id="Resource_0i83a"]
+script = ExtResource("4_cc7bb")
+geometry_distance = 0.9899999999999948
+geometry_height = 0.01
+geometry_sync_visibility = false
+
+[sub_resource type="Resource" id="Resource_rm4ct"]
+script = ExtResource("9_qcx2v")
+geometry_distance = 1.0
+geometry_height = 0.1
+geometry_width = 0.5
+geometry_sync_visibility = false
+
 [sub_resource type="Resource" id="Resource_1k54k"]
 script = ExtResource("15_g7lxq")
 geometry_height = 2.5
@@ -101,7 +109,7 @@ collision_layer = 2
 [node name="MapPropTerminal1" type="Node2D" unique_id=589747883]
 modulate = Color(1, 1, 1, 0)
 z_index = 1
-script = ExtResource("11_0i83a")
+script = ExtResource("1_0i83a")
 metadata/_custom_type_script = "uid://d130jmnwxtp6t"
 
 [node name="Base" type="Node3D" parent="." unique_id=1347162350]
@@ -176,40 +184,16 @@ materials = ExtResource("6_fpcx7")
 parent_custom_node = NodePath("..")
 metadata/_custom_type_script = "uid://4axabfx3yfs7"
 
-[node name="Keyboard" type="Node3D" parent="." unique_id=2143469853]
-script = ExtResource("10_4lft6")
-metadata/_custom_type_script = "uid://cjb8v4v5ck0as"
+[node name="MonitorTweenPivot" type="Node3D" parent="." unique_id=452599662]
+unique_name_in_owner = true
 
-[node name="PolyLightKeyboard" type="Polygon2D" parent="Keyboard" unique_id=2133481942 node_paths=PackedStringArray("parent_custom_node")]
-visible = false
-texture_filter = 1
-texture_repeat = 2
-color = Color(0.95000005, 1, 0, 1)
-texture = ExtResource("2_0tb41")
-polygon = PackedVector2Array(-7.999979, 11.999998, -7.999979, 5.999998, -8.999979, 6.999998, -8.999979, 11.999998, -7.999979, 12.999998, 8.000021, 12.999998, 9.000021, 11.999998, 9.000021, 6.999998, 8.000021, 5.999998, 8.000021, 11.999998)
-script = ExtResource("3_qth6k")
-data = SubResource("Resource_0i83a")
-materials = ExtResource("6_fpcx7")
-parent_custom_node = NodePath("..")
-metadata/_custom_type_script = "uid://4axabfx3yfs7"
-
-[node name="SlopeKeyboard" type="Line2D" parent="Keyboard" unique_id=507433211 node_paths=PackedStringArray("parent_custom_node")]
-visible = false
-points = PackedVector2Array(0, 12, 0, 4)
-default_color = Color(1, 0.41562498, 0.41562498, 1)
-script = ExtResource("8_2wd3y")
-data = SubResource("Resource_rm4ct")
-materials = ExtResource("10_2wd3y")
-parent_custom_node = NodePath("..")
-metadata/_custom_type_script = "uid://cu82hhgh2qcw6"
-
-[node name="Monitor" type="Node3D" parent="." unique_id=641499374]
+[node name="Monitor" type="Node3D" parent="MonitorTweenPivot" unique_id=641499374]
 transform = Transform3D(0.99999976, 0, 0, 0, 0.8737721, 0.48633525, 0, -0.48633537, 0.8737719, 0, 0.4, 0.7)
 script = ExtResource("10_4lft6")
 position_offset = Vector3(0, 0.4, 0.7)
 metadata/_custom_type_script = "uid://cjb8v4v5ck0as"
 
-[node name="PolyMonitorStandB" type="Polygon2D" parent="Monitor" unique_id=538202194 node_paths=PackedStringArray("parent_custom_node")]
+[node name="PolyMonitorStandB" type="Polygon2D" parent="MonitorTweenPivot/Monitor" unique_id=538202194 node_paths=PackedStringArray("parent_custom_node")]
 visible = false
 texture_filter = 1
 texture_repeat = 2
@@ -222,7 +206,7 @@ materials = ExtResource("5_rm4ct")
 parent_custom_node = NodePath("..")
 metadata/_custom_type_script = "uid://4axabfx3yfs7"
 
-[node name="PolyMonitorStandF" type="Polygon2D" parent="Monitor" unique_id=177079521 node_paths=PackedStringArray("parent_custom_node")]
+[node name="PolyMonitorStandF" type="Polygon2D" parent="MonitorTweenPivot/Monitor" unique_id=177079521 node_paths=PackedStringArray("parent_custom_node")]
 visible = false
 texture_filter = 1
 texture_repeat = 2
@@ -235,7 +219,7 @@ materials = ExtResource("5_rm4ct")
 parent_custom_node = NodePath("..")
 metadata/_custom_type_script = "uid://4axabfx3yfs7"
 
-[node name="SlopeMonitor" type="Line2D" parent="Monitor" unique_id=2057364366 node_paths=PackedStringArray("parent_custom_node")]
+[node name="SlopeMonitor" type="Line2D" parent="MonitorTweenPivot/Monitor" unique_id=2057364366 node_paths=PackedStringArray("parent_custom_node")]
 visible = false
 points = PackedVector2Array(0, 7, 0, -4)
 default_color = Color(0.17871095, 0.63872665, 0.9375, 1)
@@ -245,7 +229,18 @@ materials = ExtResource("11_4lft6")
 parent_custom_node = NodePath("..")
 metadata/_custom_type_script = "uid://cu82hhgh2qcw6"
 
-[node name="SlopeMonitorL" type="Line2D" parent="Monitor" unique_id=346299577 node_paths=PackedStringArray("parent_custom_node")]
+[node name="SlopeMonitorBlock" type="Line2D" parent="MonitorTweenPivot/Monitor" unique_id=473134720 node_paths=PackedStringArray("parent_custom_node")]
+unique_name_in_owner = true
+visible = false
+points = PackedVector2Array(0, 8, 0, -4)
+default_color = Color(0.17871095, 0.63872665, 0.9375, 1)
+script = ExtResource("8_2wd3y")
+data = SubResource("Resource_1m0x5")
+materials = ExtResource("11_g7lxq")
+parent_custom_node = NodePath("..")
+metadata/_custom_type_script = "uid://cu82hhgh2qcw6"
+
+[node name="SlopeMonitorL" type="Line2D" parent="MonitorTweenPivot/Monitor" unique_id=346299577 node_paths=PackedStringArray("parent_custom_node")]
 visible = false
 points = PackedVector2Array(-13, 8, -13, -4)
 default_color = Color(0.18039216, 0.63529414, 0.9411765, 0.49411765)
@@ -255,7 +250,7 @@ materials = ExtResource("12_0i83a")
 parent_custom_node = NodePath("..")
 metadata/_custom_type_script = "uid://cu82hhgh2qcw6"
 
-[node name="SlopeMonitorR" type="Line2D" parent="Monitor" unique_id=7153490 node_paths=PackedStringArray("parent_custom_node")]
+[node name="SlopeMonitorR" type="Line2D" parent="MonitorTweenPivot/Monitor" unique_id=7153490 node_paths=PackedStringArray("parent_custom_node")]
 visible = false
 points = PackedVector2Array(13, 8, 13, -4)
 default_color = Color(0.18039216, 0.63529414, 0.9411765, 0.49411765)
@@ -265,7 +260,7 @@ materials = ExtResource("12_0i83a")
 parent_custom_node = NodePath("..")
 metadata/_custom_type_script = "uid://cu82hhgh2qcw6"
 
-[node name="PolyLightMonitorR" type="Polygon2D" parent="Monitor" unique_id=1135262782 node_paths=PackedStringArray("parent_custom_node")]
+[node name="PolyLightMonitorR" type="Polygon2D" parent="MonitorTweenPivot/Monitor" unique_id=1135262782 node_paths=PackedStringArray("parent_custom_node")]
 visible = false
 texture_filter = 1
 texture_repeat = 2
@@ -278,7 +273,7 @@ materials = ExtResource("7_rm4ct")
 parent_custom_node = NodePath("..")
 metadata/_custom_type_script = "uid://4axabfx3yfs7"
 
-[node name="PolyLightMonitorL" type="Polygon2D" parent="Monitor" unique_id=1952669987 node_paths=PackedStringArray("parent_custom_node")]
+[node name="PolyLightMonitorL" type="Polygon2D" parent="MonitorTweenPivot/Monitor" unique_id=1952669987 node_paths=PackedStringArray("parent_custom_node")]
 visible = false
 texture_filter = 1
 texture_repeat = 2
@@ -291,7 +286,38 @@ materials = ExtResource("7_rm4ct")
 parent_custom_node = NodePath("..")
 metadata/_custom_type_script = "uid://4axabfx3yfs7"
 
+[node name="KeyboardTweenPivot" type="Node3D" parent="." unique_id=2102483859]
+unique_name_in_owner = true
+
+[node name="Keyboard" type="Node3D" parent="KeyboardTweenPivot" unique_id=2143469853]
+script = ExtResource("10_4lft6")
+metadata/_custom_type_script = "uid://cjb8v4v5ck0as"
+
+[node name="PolyLightKeyboard" type="Polygon2D" parent="KeyboardTweenPivot/Keyboard" unique_id=2133481942 node_paths=PackedStringArray("parent_custom_node")]
+visible = false
+texture_filter = 1
+texture_repeat = 2
+color = Color(0.95000005, 1, 0, 1)
+texture = ExtResource("2_0tb41")
+polygon = PackedVector2Array(-7.999979, 11.999998, -7.999979, 5.999998, -8.999979, 6.999998, -8.999979, 11.999998, -7.999979, 12.999998, 8.000021, 12.999998, 9.000021, 11.999998, 9.000021, 6.999998, 8.000021, 5.999998, 8.000021, 11.999998)
+script = ExtResource("3_qth6k")
+data = SubResource("Resource_0i83a")
+materials = ExtResource("6_fpcx7")
+parent_custom_node = NodePath("..")
+metadata/_custom_type_script = "uid://4axabfx3yfs7"
+
+[node name="SlopeKeyboard" type="Line2D" parent="KeyboardTweenPivot/Keyboard" unique_id=507433211 node_paths=PackedStringArray("parent_custom_node")]
+visible = false
+points = PackedVector2Array(0, 12, 0, 4)
+default_color = Color(1, 0.41562498, 0.41562498, 1)
+script = ExtResource("8_2wd3y")
+data = SubResource("Resource_rm4ct")
+materials = ExtResource("10_2wd3y")
+parent_custom_node = NodePath("..")
+metadata/_custom_type_script = "uid://cu82hhgh2qcw6"
+
 [node name="TriggerInteractable" type="Polygon2D" parent="." unique_id=1719900256]
+unique_name_in_owner = true
 color = Color(0.2, 1, 0, 0.49803922)
 polygon = PackedVector2Array(-16, -20, 16, -20, 16, 16, -16, 16)
 script = ExtResource("14_0i83a")

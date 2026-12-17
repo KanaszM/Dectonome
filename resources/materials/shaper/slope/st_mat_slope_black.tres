@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="STSlopeMaterials" format=3 uid="uid://bfslmi8pknr7f"]
+
+[ext_resource type="Material" uid="uid://b3vaa4n02bg8o" path="res://resources/materials/standard/mat_player_misc_all.tres" id="1_7eioc"]
+[ext_resource type="Script" uid="uid://bqajsprseo2fn" path="res://modules/ShaperTech/slope/st_slope_materials.gd" id="2_x1oyn"]
+
+[resource]
+script = ExtResource("2_x1oyn")
+back_enabled = true
+bottom_enabled = true
+override_apply_to_slope = true
+override_apply_to_sides = true
+override_apply_to_back = true
+override_apply_to_bottom = true
+override_material = ExtResource("1_7eioc")

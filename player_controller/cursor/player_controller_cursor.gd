@@ -12,6 +12,10 @@ class_name PlayerControllerCursor extends Node3D
 @onready var inner_mesh := inner.mesh as CapsuleMesh
 
 @onready var light := %Light as OmniLight3D
+
+@onready var area_interactable_detector := %AreaInteractableDetector as Area3D
+@onready var collision_interactable_detector := %CollisionInteractableDetector as CollisionShape3D
+@onready var shape_interactable_detector := collision_interactable_detector.shape as SphereShape3D
 #endregion
 
 #region Private Variables

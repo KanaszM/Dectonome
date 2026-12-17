@@ -67,16 +67,14 @@ func _update_step_change_remove_current_map_preset() -> void:
 
 
 func _update_step_change_add_new_map_preset() -> void:
-	_current_map_preset = MapPresets.get_map_preset_instance(_requested_map_preset_type)
+	_current_map_preset = MapPresets.get_instance(_requested_map_preset_type)
 	
 	if _current_map_preset == null:
 		_updater_change.abort()
 		return
 	
 	var func_on_ready: Callable = func() -> void:
-		_current_map_preset.update_completed.connect(
-			_updater_change.proceed_or_abort, CONNECT_ONE_SHOT
-			)
+		_current_map_preset.updated.connect(_updater_change.proceed_or_abort, CONNECT_ONE_SHOT)
 		_current_map_preset.update()
 	
 	_current_map_preset.ready.connect(func_on_ready, CONNECT_ONE_SHOT)

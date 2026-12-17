@@ -2,7 +2,7 @@
 class_name MapPreset extends STContainer
 
 #region Signals
-signal update_completed(state: bool)
+signal updated(state: bool)
 #endregion
 
 #region Public References
@@ -11,17 +11,17 @@ signal update_completed(state: bool)
 #endregion
 
 #region Private Variables
-var _is_valid: bool
 var _type: MapPresets.Type
+var _is_valid: bool
 #endregion
 
 #region Public Methods
-func is_valid() -> bool:
-	return _is_valid
-
-
 func get_type() -> MapPresets.Type:
 	return _type
+
+
+func is_valid() -> bool:
+	return _is_valid
 
 
 func update() -> void:
@@ -36,7 +36,7 @@ func update() -> void:
 				])
 		
 		_is_valid = state
-		update_completed.emit(state)
+		updated.emit(state)
 	
 	if not _set_data():
 		func_on_result.call(false, "The ProfileMapData was not set!")

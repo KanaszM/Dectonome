@@ -132,4 +132,5 @@ func _input(event: InputEvent) -> void:
 	
 	elif event.is_action_pressed(INPUT_PAUSE):
 		toggle_paused()
+		UI.toggle_scene(UIScenes.Type.MENU_SESSION)
 #endregion

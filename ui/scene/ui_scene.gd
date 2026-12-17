@@ -1,28 +1,21 @@
 class_name UIScene extends Control
 
-#region Enums
-enum Type {
-	NONE,
-	MAP_ENTER,
-	}
-#endregion
-
 #region Signals
-signal update_completed(state: bool)
+signal updated(state: bool)
 #endregion
 
 #region Private Variables
-var _type: Type
+var _type: UIScenes.Type
 var _is_valid: bool
 #endregion
 
 #region Public Methods
+func get_type() -> UIScenes.Type:
+	return _type
+
+
 func is_valid() -> bool:
 	return _is_valid
-
-
-func get_type() -> Type:
-	return _type
 
 
 func update() -> void:
@@ -33,22 +26,18 @@ func update() -> void:
 				])
 		
 		_is_valid = state
-		update_completed.emit(state)
+		updated.emit(state)
 	
 	if not _update():
 		func_on_result.call(false, "Local update failed!")
 		return
 	
-	if _type == Type.NONE:
-		func_on_result.call(false, "Type cannot be NONE!")
-		return
-	
 	func_on_result.call(true)
 #endregion
 
-#region Private Variables
+#region Private Methods
 func _ready() -> void:
-	pass
+	process_mode = Node.PROCESS_MODE_ALWAYS
 #endregion
 
 #region Abstract Methods

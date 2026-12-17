@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="STWallMaterials" format=3 uid="uid://dt6vrti8cmi4s"]
+
+[ext_resource type="Material" uid="uid://dpuiihoyw5mfv" path="res://resources/materials/standard/mat_color_black.tres" id="1_ajmok"]
+[ext_resource type="Script" uid="uid://c0irn1576ymdb" path="res://modules/ShaperTech/wall/st_wall_materials.gd" id="2_atj5v"]
+
+[resource]
+script = ExtResource("2_atj5v")
+override_apply_to_front = true
+override_apply_to_back = true
+override_material = ExtResource("1_ajmok")
