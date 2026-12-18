@@ -206,7 +206,7 @@ func _clamp_to_screen(current_position: Vector3) -> Vector3:
 
 func _process_interactables_detection() -> void:
 	for interactable: MapTriggerInteractable in _detected_interactables:
-		interactable.set_as_interactable(false)
+		interactable.set_as_player_interactable(false)
 	
 	_detected_interactables.clear()
 	
@@ -227,7 +227,7 @@ func _process_interactables_detection() -> void:
 			)
 		
 		if intersected_ray.is_valid():
-			interactable.set_as_interactable(true)
+			interactable.set_as_player_interactable(true)
 			_detected_interactables.append(interactable)
 
 

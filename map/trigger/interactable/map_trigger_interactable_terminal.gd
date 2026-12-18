@@ -12,10 +12,10 @@ func _ready() -> void:
 		return
 	
 	_type = Type.TERMINAL
-	is_interactable.connect(_on_is_interactable)
+	is_player_interactable.connect(_on_is_player_interactable)
 	super._ready()
 
 
-func _on_is_interactable(state: bool) -> void:
+func _on_is_player_interactable(state: bool) -> void:
 	terminal.animate(state)
 #endregion

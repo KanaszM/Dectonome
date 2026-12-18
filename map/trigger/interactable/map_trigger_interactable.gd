@@ -13,12 +13,12 @@ const DEFAULT_COLOR: Color = Color("33ff007f")
 #endregion
 
 #region Signals
-signal is_interactable(state: bool)
+signal is_player_interactable(state: bool)
 #endregion
 
 #region Private Variables
 var _type: Type
-var _is_interactable: bool
+var _is_player_interactable: bool
 #endregion
 
 #region Public Methods
@@ -26,11 +26,11 @@ func get_type() -> Type:
 	return _type
 
 
-func set_as_interactable(state: bool) -> void:
-	if state != _is_interactable:
-		is_interactable.emit(state)
+func set_as_player_interactable(state: bool) -> void:
+	if state != _is_player_interactable:
+		is_player_interactable.emit(state)
 	
-	_is_interactable = state
+	_is_player_interactable = state
 #endregion
 
 #region Private Methods
