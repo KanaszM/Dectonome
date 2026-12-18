@@ -15,11 +15,13 @@ const TIMER_INTERACTABLE_DETECTOR_INTERVAL: float = 0.25
 @onready var inner := %Inner as MeshInstance3D
 @onready var inner_mesh := inner.mesh as CapsuleMesh
 
+@onready var highlight := %Highlight as MeshInstance3D
+
 @onready var light := %Light as OmniLight3D
 
 @onready var area_interactable_detector := %AreaInteractableDetector as Area3D
 @onready var collision_interactable_detector := %CollisionInteractableDetector as CollisionShape3D
-@onready var shape_interactable_detector := collision_interactable_detector.shape as SphereShape3D
+@onready var shape_interactable_detector := collision_interactable_detector.shape as CylinderShape3D
 @onready var timer_interactable_detector := %TimerInteractableDetector as Timer
 #endregion
 
@@ -31,6 +33,10 @@ var _is_mouse_moved: bool
 var _previous_position: Vector3
 
 var _detected_interactables: Array[MapTriggerInteractable]
+var _selected_interactable: MapTriggerInteractable
+var _manual_selection_active: bool
+
+var _tween_highlight: Tween
 #endregion
 
 #region Public Methods
@@ -43,6 +49,8 @@ func set_enabled(state: bool) -> void:
 	
 	if state:
 		reset_position()
+	else:
+		_select_interactable(null)
 
 
 func reset_position() -> void:
@@ -108,6 +116,10 @@ func apply_physics_process(delta: float) -> void:
 	global_position = global_position.lerp(next_position, current_smoothing)
 	_previous_position = global_position
 	#endregion
+	
+	#region Interactables
+	area_interactable_detector.global_position = player.global_position
+	#endregion
 
 
 func turn_node_towards(node: Node3D) -> void:
@@ -133,6 +145,8 @@ func _ready() -> void:
 	_is_valid = true
 	_previous_position = global_position
 	
+	shape_interactable_detector.radius = player.controller_data.exterior_interactables_max_distance
+	
 	timer_interactable_detector.wait_time = TIMER_INTERACTABLE_DETECTOR_INTERVAL
 	timer_interactable_detector.timeout.connect(_on_timer_interactable_detector_timeout)
 	
@@ -141,6 +155,13 @@ func _ready() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not _is_enabled or not is_visible_in_tree():
+		return
+	
+	if event.is_action_pressed(Hub.INPUT_INTERACT):
+		if is_instance_valid(_selected_interactable):
+			_selected_interactable.interact()
+			Hub.viewport.set_input_as_handled()
+		
 		return
 	
 	if event is InputEventMouseMotion:
@@ -156,10 +177,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	
 	if mouse_button_event.button_index == MOUSE_BUTTON_WHEEL_UP:
-		pass
+		_cycle_selected_interactable(-1)
 	
 	elif mouse_button_event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
-		pass
+		_cycle_selected_interactable(1)
 	
 	else:
 		return
@@ -204,11 +225,61 @@ func _clamp_to_screen(current_position: Vector3) -> Vector3:
 	return cast_position if cast_position != Vector3.INF else current_position
 
 
-func _process_interactables_detection() -> void:
-	for interactable: MapTriggerInteractable in _detected_interactables:
-		interactable.set_as_player_interactable(false)
+func _select_interactable(interactable: MapTriggerInteractable) -> void:
+	if interactable == _selected_interactable:
+		return
 	
-	_detected_interactables.clear()
+	var had_selection: bool = is_instance_valid(_selected_interactable)
+	var has_selection: bool = is_instance_valid(interactable)
+	
+	if had_selection:
+		_selected_interactable.set_as_player_interactable(false)
+	
+	_selected_interactable = interactable
+	
+	if has_selection:
+		_selected_interactable.set_as_player_interactable(true)
+	
+	if has_selection != had_selection:
+		_animate_highlight(has_selection)
+
+
+func _animate_highlight(state: bool) -> void:
+	if is_instance_valid(_tween_highlight):
+		_tween_highlight.kill()
+	
+	var target_scale: Vector3 = Vector3.ONE if state else Vector3.ZERO
+	var speed: float = 0.25 if state else 0.2
+	var trans: Tween.TransitionType = Tween.TRANS_BACK if state else Tween.TRANS_EXPO
+	
+	if state:
+		highlight.visible = true
+		highlight.scale = Vector3.ZERO
+	
+	_tween_highlight = create_tween()
+	_tween_highlight.tween_property(
+		highlight, ^"scale", target_scale, speed
+		).set_trans(trans).set_ease(Tween.EASE_OUT)
+	
+	if not state:
+		_tween_highlight.tween_callback(func() -> void: highlight.visible = false)
+
+
+func _cycle_selected_interactable(step: int) -> void:
+	if _detected_interactables.size() < 2:
+		return
+	
+	var current_index: int = _detected_interactables.find(_selected_interactable)
+	var next_index: int = wrapi(current_index + step, 0, _detected_interactables.size())
+	
+	_manual_selection_active = true
+	_select_interactable(_detected_interactables[next_index])
+
+
+func _process_interactables_detection() -> void:
+	var newly_detected: Array[MapTriggerInteractable]
+	var screen_positions: Dictionary[MapTriggerInteractable, Vector2]
+	var cursor_screen_position: Vector2 = Hub.camera.unproject_position(global_position)
 	
 	for area: Area3D in area_interactable_detector.get_overlapping_areas():
 		if not area is STArea:
@@ -216,19 +287,59 @@ func _process_interactables_detection() -> void:
 		
 		var st_area := area as STArea
 		
-		if not st_area.shaper is STTrigger:
+		if not st_area.shaper is MapTriggerInteractable:
 			continue
 		
 		var interactable := st_area.shaper as MapTriggerInteractable
+		var interactable_position: Vector3 = st_area.get_convex_shape_centroid()
+		
+		if (
+			Vector2(player.global_position.x, player.global_position.z)
+			.distance_to(Vector2(interactable_position.x, interactable_position.z))
+			> player.controller_data.exterior_interactables_max_distance
+			):
+				continue
+		
+		var interactable_screen_position: Vector2 = (
+			Hub.camera.unproject_position(interactable_position)
+			)
+		
+		if (
+			cursor_screen_position.distance_to(interactable_screen_position)
+			> player.controller_data.exterior_interactables_screen_radius
+			):
+				continue
+		
+		var exclude: Array[RID] = [player.get_rid()]
+		
+		exclude.append_array(interactable.get_excluded_rids())
+		
 		var intersected_ray: IntersectedRay = IntersectedRay.cast(
 			Hub.direct_space_state,
 			player.global_position,
-			st_area.get_convex_shape_centroid()
+			interactable_position,
+			exclude,
 			)
 		
-		if intersected_ray.is_valid():
-			interactable.set_as_player_interactable(true)
-			_detected_interactables.append(interactable)
+		if not intersected_ray.is_valid():
+			newly_detected.append(interactable)
+			screen_positions[interactable] = interactable_screen_position
+	
+	newly_detected.sort_custom(
+		func(a: MapTriggerInteractable, b: MapTriggerInteractable) -> bool:
+			return (
+				cursor_screen_position.distance_to(screen_positions[a])
+				< cursor_screen_position.distance_to(screen_positions[b])
+				)
+			)
+	
+	_detected_interactables = newly_detected
+	
+	if _manual_selection_active and newly_detected.has(_selected_interactable):
+		return
+	
+	_manual_selection_active = false
+	_select_interactable(newly_detected[0] if not newly_detected.is_empty() else null)
 
 
 func _on_timer_interactable_detector_timeout() -> void:

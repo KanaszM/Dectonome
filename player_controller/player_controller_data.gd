@@ -37,6 +37,10 @@ class_name PlayerControllerData extends FPSControllerData
 @export var exterior_cursor_keyboard_enabled: bool = true
 @export_range(0.0, 10.0, 0.001, "or_greater") var exterior_cursor_keyboard_speed: float = 6.0
 
+@export_subgroup("Interactables", "exterior_interactables_")
+@export_range(0.0, 50.0, 0.001, "or_greater") var exterior_interactables_max_distance: float = 3.0
+@export_range(0.0, 500.0, 0.1, "or_greater") var exterior_interactables_screen_radius: float = 64.0
+
 @export_subgroup("Model", "exterior_model_")
 @export_range(0.0, 50.0, 0.001, "or_greater") var exterior_model_turn_speed: float = 10.0
 #endregion

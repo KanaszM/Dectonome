@@ -64,5 +64,6 @@ func _ready() -> void:
 	super._ready()
 	
 	if not _is_editor:
+		$EditorSprite.queue_free()
 		animate(false)
 #endregion
