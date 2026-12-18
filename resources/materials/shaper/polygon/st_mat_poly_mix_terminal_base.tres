@@ -3,11 +3,12 @@
 [ext_resource type="Script" uid="uid://dndwpiiglyl15" path="res://modules/ShaperTech/polygon/st_polygon_materials.gd" id="2_m8vnd"]
 [ext_resource type="Material" uid="uid://dhqgmoghbl1ny" path="res://resources/materials/standard/mat_terminal_base_1.tres" id="3_5dhdi"]
 [ext_resource type="Resource" uid="uid://bcik38t7bqcab" path="res://resources/materials/shaper/surface/st_surf_metal_1.tres" id="3_32w62"]
+[ext_resource type="Material" uid="uid://b3vaa4n02bg8o" path="res://resources/materials/standard/mat_player_misc_all.tres" id="4_5dhdi"]
 
 [resource]
 script = ExtResource("2_m8vnd")
 surface_profile = ExtResource("3_32w62")
-override_apply_to_top = true
+top_material = ExtResource("4_5dhdi")
 override_apply_to_bottom = true
 override_apply_to_sides = true
 override_material = ExtResource("3_5dhdi")

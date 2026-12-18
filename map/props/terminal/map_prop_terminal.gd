@@ -22,38 +22,41 @@ func animate(state: bool) -> void:
 	if is_instance_valid(_tween):
 		_tween.kill()
 	
-	var mon_pos_target: float = 0.0 if state else -0.5
+	_tween = create_tween().set_parallel()
+	
+	#region Monitor
+	var mon_pos_target_y: float = 0.0 if state else -0.18
 	var mon_pos_speed: float = 1.0 if state else 0.75
 	var mon_pos_trans: Tween.TransitionType = Tween.TRANS_EXPO if state else Tween.TRANS_BACK
 	var mon_pos_ease: Tween.EaseType = Tween.EASE_OUT
 	
-	var mon_rot_target: float = deg_to_rad(0.0 if state else 9.5)
+	var mon_rot_target_x: float = deg_to_rad(0.0 if state else 9.5)
 	
-	var kb_pos_target: float = 0.0 if state else -0.3
+	_tween.tween_property(
+		monitor_tween_pivot, ^"position:y", mon_pos_target_y, mon_pos_speed
+		).set_trans(mon_pos_trans).set_ease(mon_pos_ease)
+	_tween.tween_property(
+		monitor_tween_pivot, ^"rotation:x", mon_rot_target_x, 0.25
+		)
+	slope_monitor_block.visible = not state
+	#endregion
+	
+	#region Keyboard
+	var kb_pos_target_z: float = 0.0 if state else -0.3
 	var kb_pos_speed: float = 1.5 if state else 0.75
 	var kb_pos_trans: Tween.TransitionType = Tween.TRANS_ELASTIC if state else Tween.TRANS_BACK
 	var kb_pos_ease: Tween.EaseType = Tween.EASE_OUT if state else Tween.EASE_IN
 	
-	var kb_rot_target: float = deg_to_rad(0.0 if state else -10.0)
+	var kb_rot_target_x: float = deg_to_rad(0.0 if state else -10.0)
 	var kb_rot_speed: float = 0.5 if state else 0.75
 	
-	_tween = create_tween().set_parallel()
-	
 	_tween.tween_property(
-		monitor_tween_pivot, ^"position:y", mon_pos_target, mon_pos_speed
-		).set_trans(mon_pos_trans).set_ease(mon_pos_ease)
-	_tween.tween_property(
-		monitor_tween_pivot, ^"rotation:x", mon_rot_target, 0.25
-		)
-	
-	_tween.tween_property(
-		keyboard_tween_pivot, ^"position:z", kb_pos_target, kb_pos_speed
+		keyboard_tween_pivot, ^"position:z", kb_pos_target_z, kb_pos_speed
 		).set_trans(kb_pos_trans).set_ease(kb_pos_ease)
 	_tween.tween_property(
-		keyboard_tween_pivot, ^"rotation:x", kb_rot_target, kb_rot_speed
+		keyboard_tween_pivot, ^"rotation:x", kb_rot_target_x, kb_rot_speed
 		)
-	
-	slope_monitor_block.visible = not state
+	#endregion
 #endregion
 
 #region Private Methods
