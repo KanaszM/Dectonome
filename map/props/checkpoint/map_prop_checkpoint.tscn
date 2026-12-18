@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cmqi37vws8jha" path="res://map/props/checkpoint/map_prop_checkpoint.gd" id="1_ls77e"]
 [ext_resource type="Script" uid="uid://d130jmnwxtp6t" path="res://modules/ShaperTech/classes/st_container.gd" id="2_4bjtu"]
-[ext_resource type="Texture2D" uid="uid://ojrf1d72n456" path="res://modules/ShaperTech/resources/textures/st_txt_default.png" id="3_ieo8j"]
+[ext_resource type="Texture2D" uid="uid://g0an0ghvas5j" path="res://modules/ShaperTech/resources/textures/st_txt_default.png" id="3_ieo8j"]
 [ext_resource type="Script" uid="uid://4axabfx3yfs7" path="res://modules/ShaperTech/polygon/st_polygon.gd" id="4_it1xe"]
 [ext_resource type="Script" uid="uid://dpw5ny0i8ukc2" path="res://modules/ShaperTech/floor/st_floor.gd" id="4_tvjby"]
 [ext_resource type="Script" uid="uid://65nx72dnfg35" path="res://modules/ShaperTech/polygon/st_polygon_data.gd" id="5_256mf"]

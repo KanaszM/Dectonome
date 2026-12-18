@@ -5,6 +5,10 @@
 [ext_resource type="PackedScene" uid="uid://bpli40n1bbb88" path="res://player_controller/model/player_controller_model.tscn" id="3_5s87f"]
 [ext_resource type="PackedScene" uid="uid://ch8jrxx37kkgl" path="res://player_controller/cursor/player_controller_cursor.tscn" id="4_cursor"]
 
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_h00al"]
+height = 0.5
+radius = 12.0
+
 [node name="FPSController" unique_id=593782198 instance=ExtResource("1_0a3u7")]
 script = ExtResource("2_irswo")
 
@@ -12,6 +16,16 @@ script = ExtResource("2_irswo")
 unique_name_in_owner = true
 player = NodePath("..")
 
-[node name="Cursor" parent="." index="4" unique_id=272660903 node_paths=PackedStringArray("player") instance=ExtResource("4_cursor")]
+[node name="ExteriorCursor" parent="." index="4" unique_id=272660903 node_paths=PackedStringArray("player") instance=ExtResource("4_cursor")]
 unique_name_in_owner = true
 player = NodePath("..")
+
+[node name="ExteriorInteractableDetectorArea" type="Area3D" parent="." index="5" unique_id=1172022385]
+unique_name_in_owner = true
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="ExteriorInteractableDetectorCollision" type="CollisionShape3D" parent="ExteriorInteractableDetectorArea" index="0" unique_id=55538890]
+unique_name_in_owner = true
+shape = SubResource("CylinderShape3D_h00al")

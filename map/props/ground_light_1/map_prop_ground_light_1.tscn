@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://b5ww8n7bktw8m" path="res://map/props/ground_light_1/map_prop_ground_light_1.gd" id="1_qhwhd"]
 [ext_resource type="Script" uid="uid://cjb8v4v5ck0as" path="res://modules/ShaperTech/classes/st_anchor_3d.gd" id="2_22jj2"]
 [ext_resource type="Script" uid="uid://ckpw7478egxhe" path="res://map/animator/map_animator_wind.gd" id="2_y45q5"]
-[ext_resource type="Texture2D" uid="uid://ojrf1d72n456" path="res://modules/ShaperTech/resources/textures/st_txt_default.png" id="3_n77kt"]
+[ext_resource type="Texture2D" uid="uid://g0an0ghvas5j" path="res://modules/ShaperTech/resources/textures/st_txt_default.png" id="3_n77kt"]
 [ext_resource type="Script" uid="uid://4axabfx3yfs7" path="res://modules/ShaperTech/polygon/st_polygon.gd" id="4_02d25"]
 [ext_resource type="Script" uid="uid://65nx72dnfg35" path="res://modules/ShaperTech/polygon/st_polygon_data.gd" id="5_y45q5"]
 [ext_resource type="Script" uid="uid://dndwpiiglyl15" path="res://modules/ShaperTech/polygon/st_polygon_materials.gd" id="7_2kubw"]

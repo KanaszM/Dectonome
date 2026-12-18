@@ -10,7 +10,15 @@ signal surface_profile_changed(surface_profile: STSurfaceProfile)
 
 #region Public References
 @onready var model := %Model as PlayerControllerModel
-@onready var cursor := %Cursor as PlayerControllerCursor
+
+@onready var exterior_cursor := %ExteriorCursor as PlayerControllerExteriorCursor
+@onready var exterior_interactable_detector_area := %ExteriorInteractableDetectorArea as Area3D
+@onready var exterior_interactable_detector_collision := (
+	%ExteriorInteractableDetectorCollision as CollisionShape3D
+	)
+@onready var exterior_interactable_detector_shape := (
+	exterior_interactable_detector_collision.shape as CylinderShape3D
+	)
 
 var controller_data: PlayerControllerData
 #endregion
@@ -91,7 +99,8 @@ func apply_game_mode(mode: Session.GameMode, instant: bool = false) -> void:
 			),
 		target_perspective
 		)
-	cursor.set_enabled(
+	
+	exterior_cursor.set_enabled(
 		not target_perspective and controller_data.exterior_cursor_enabled
 		)
 	
@@ -136,8 +145,8 @@ func _physics_process(delta: float) -> void:
 		Session.GameMode.INTERIOR: _process_interior()
 		Session.GameMode.EXTERIOR: _process_exterior(delta)
 	
-	_update_surface_profile()
-	_update_surface_sinking(delta)
+	_process_surface(delta)
+
 
 func _process_interior() -> void:
 	model.basis = camera_rig.get_yaw_basis()
@@ -145,8 +154,13 @@ func _process_interior() -> void:
 
 func _process_exterior(delta: float) -> void:
 	_update_exterior_camera_size(delta)
-	cursor.apply_physics_process(delta)
+	exterior_cursor.apply_physics_process(delta)
 	_update_exterior_model_rotation(delta)
+
+
+func _process_surface(delta: float) -> void:
+	_update_surface_profile()
+	_update_surface_sinking(delta)
 
 
 func _update_surface_profile() -> void:

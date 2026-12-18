@@ -3,13 +3,16 @@
 [ext_resource type="Script" uid="uid://cjb8v4v5ck0as" path="res://modules/ShaperTech/classes/st_anchor_3d.gd" id="1_jphdy"]
 [ext_resource type="Script" uid="uid://wswckg7ojw2w" path="res://map/props/camera_1/map_prop_camera_1.gd" id="2_dpmq2"]
 [ext_resource type="Script" uid="uid://cu82hhgh2qcw6" path="res://modules/ShaperTech/slope/st_slope.gd" id="2_i5kdc"]
+[ext_resource type="Script" uid="uid://cl16yjk6u1eey" path="res://map/props/tools/map_prop_tool_shaper_visibility_toggler.gd" id="2_siejg"]
 [ext_resource type="Script" uid="uid://dj6dvcco373mk" path="res://modules/ShaperTech/slope/st_slope_data.gd" id="3_dpmq2"]
 [ext_resource type="Resource" uid="uid://c2qlfp7odn1fr" path="res://resources/materials/shaper/slope/st_mat_slope_1.tres" id="4_ly4og"]
 [ext_resource type="Script" uid="uid://65nx72dnfg35" path="res://modules/ShaperTech/polygon/st_polygon_data.gd" id="5_i5kdc"]
-[ext_resource type="Texture2D" uid="uid://ojrf1d72n456" path="res://modules/ShaperTech/resources/textures/st_txt_default.png" id="6_dsk6k"]
+[ext_resource type="Texture2D" uid="uid://g0an0ghvas5j" path="res://modules/ShaperTech/resources/textures/st_txt_default.png" id="6_dsk6k"]
 [ext_resource type="Resource" uid="uid://c4sv47gc2de1m" path="res://resources/materials/shaper/slope/st_mat_slope_mix_camera_sides.tres" id="6_nq3xn"]
 [ext_resource type="Script" uid="uid://4axabfx3yfs7" path="res://modules/ShaperTech/polygon/st_polygon.gd" id="7_nq3xn"]
 [ext_resource type="Resource" uid="uid://bwwps08rpep80" path="res://resources/materials/shaper/polygon/st_mat_poly_light_2.tres" id="10_aqhnu"]
+[ext_resource type="Texture2D" uid="uid://nso1refw4h3k" path="res://resources/images/img_editor_camera_1.png" id="12_axgoh"]
+[ext_resource type="Script" uid="uid://cdqf003tauuqy" path="res://map/props/tools/map_prop_tool_editor_sprite.gd" id="13_pevbf"]
 
 [sub_resource type="Resource" id="Resource_aqhnu"]
 script = ExtResource("3_dpmq2")
@@ -39,6 +42,12 @@ geometry_sync_visibility = false
 [node name="MapPropCamera1" type="Node2D" unique_id=701758564]
 script = ExtResource("2_dpmq2")
 metadata/_custom_type_script = "uid://d130jmnwxtp6t"
+
+[node name="ShaperVisibilityToggler" type="Node" parent="." unique_id=1884333063 node_paths=PackedStringArray("shaper_parents", "editor_sprite")]
+script = ExtResource("2_siejg")
+shaper_parents = [NodePath("../Pivot/Anchor")]
+editor_sprite = NodePath("../EditorSprite")
+metadata/_custom_type_script = "uid://cl16yjk6u1eey"
 
 [node name="Pivot" type="Node3D" parent="." unique_id=71138578]
 unique_name_in_owner = true
@@ -105,3 +114,9 @@ data = SubResource("Resource_4k8t8")
 materials = ExtResource("10_aqhnu")
 parent_custom_node = NodePath("..")
 metadata/_custom_type_script = "uid://4axabfx3yfs7"
+
+[node name="EditorSprite" type="Sprite2D" parent="." unique_id=1029328931]
+scale = Vector2(0.09264305, 0.06075949)
+texture = ExtResource("12_axgoh")
+script = ExtResource("13_pevbf")
+metadata/_custom_type_script = "uid://cdqf003tauuqy"

@@ -19,6 +19,8 @@ const INPUT_PAUSE: String = &"pause"
 const INPUT_INTERACT: String = &"interact"
 const INPUT_BACK: String = &"back"
 const INPUT_SCREENSHOT: String = &"screenshot"
+const INPUT_CYCLE_LEFT: String = &"cycle_left"
+const INPUT_CYCLE_RIGHT: String = &"cycle_right"
 #endregion
 
 #region Constants (Surfaces)

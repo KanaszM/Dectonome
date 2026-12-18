@@ -1,8 +1,9 @@
 [gd_scene format=3 uid="uid://d4nikp0ah0na3"]
 
 [ext_resource type="Script" uid="uid://b8narkndy4j3m" path="res://map/props/terminal/map_prop_terminal.gd" id="1_tx7ol"]
+[ext_resource type="Script" uid="uid://cl16yjk6u1eey" path="res://map/props/tools/map_prop_tool_shaper_visibility_toggler.gd" id="2_0dxky"]
 [ext_resource type="Script" uid="uid://cjb8v4v5ck0as" path="res://modules/ShaperTech/classes/st_anchor_3d.gd" id="2_pxa0g"]
-[ext_resource type="Texture2D" uid="uid://ojrf1d72n456" path="res://modules/ShaperTech/resources/textures/st_txt_default.png" id="3_6v7o2"]
+[ext_resource type="Texture2D" uid="uid://g0an0ghvas5j" path="res://modules/ShaperTech/resources/textures/st_txt_default.png" id="3_6v7o2"]
 [ext_resource type="Script" uid="uid://4axabfx3yfs7" path="res://modules/ShaperTech/polygon/st_polygon.gd" id="4_0dxky"]
 [ext_resource type="Script" uid="uid://65nx72dnfg35" path="res://modules/ShaperTech/polygon/st_polygon_data.gd" id="5_07hid"]
 [ext_resource type="Resource" uid="uid://bs8wc7algo2tg" path="res://resources/materials/shaper/polygon/st_mat_poly_mix_terminal_base.tres" id="6_wdcl0"]
@@ -17,6 +18,7 @@
 [ext_resource type="Script" uid="uid://vw87opjwe2dh" path="res://map/trigger/interactable/map_trigger_interactable_terminal.gd" id="15_jxjwo"]
 [ext_resource type="Script" uid="uid://cyrvi25seb87y" path="res://modules/ShaperTech/trigger/st_trigger_data.gd" id="16_gmkb4"]
 [ext_resource type="Texture2D" uid="uid://bq5rtu46q5knn" path="res://resources/images/img_editor_terminal_1.png" id="17_pxa0g"]
+[ext_resource type="Script" uid="uid://cdqf003tauuqy" path="res://map/props/tools/map_prop_tool_editor_sprite.gd" id="18_6v7o2"]
 
 [sub_resource type="Resource" id="Resource_qcx2v"]
 script = ExtResource("5_07hid")
@@ -104,15 +106,45 @@ geometry_sync_visibility = false
 
 [sub_resource type="Resource" id="Resource_1k54k"]
 script = ExtResource("16_gmkb4")
-geometry_height = 2.5
+geometry_distance = 0.25
+geometry_height = 0.1
 collision_layer = 2
 
 [node name="MapPropTerminal" type="Node2D" unique_id=589747883]
 z_index = 1
 script = ExtResource("1_tx7ol")
+tween_mon_pos_y_target_off = -0.2
+tween_mon_pos_y_speed_on = 1.0
+tween_mon_pos_y_speed_off = 0.75
+tween_mon_pos_y_trans_on = 5
+tween_mon_pos_y_trans_off = 10
+tween_mon_pos_y_ease_on = 1
+tween_mon_pos_y_ease_off = 1
+tween_mon_rot_x_target_off = 10.0
+tween_mon_rot_x_speed_on = 0.25
+tween_mon_rot_x_speed_off = 1.0
+tween_mon_rot_x_trans_off = 9
+tween_mon_rot_x_ease_off = 1
+tween_kb_pos_z_target_off = -0.3
+tween_kb_pos_z_speed_on = 1.5
+tween_kb_pos_z_speed_off = 0.75
+tween_kb_pos_z_trans_on = 6
+tween_kb_pos_z_trans_off = 10
+tween_kb_pos_z_ease_on = 1
+tween_kb_rot_x_target_off = -10.0
+tween_kb_rot_x_speed_on = 0.5
+tween_kb_rot_x_speed_off = 0.75
+tween_kb_rot_x_trans_off = 10
 metadata/_custom_type_script = "uid://d130jmnwxtp6t"
 
+[node name="ShaperVisibilityToggler" type="Node" parent="." unique_id=1434881228 node_paths=PackedStringArray("shaper_parents", "editor_sprite")]
+script = ExtResource("2_0dxky")
+shaper_parents = [NodePath("../Base"), NodePath("../Monitor"), NodePath("../Keyboard")]
+editor_sprite = NodePath("../EditorSprite")
+metadata/_custom_type_script = "uid://cl16yjk6u1eey"
+
 [node name="Base" type="Node3D" parent="." unique_id=1347162350]
+unique_name_in_owner = true
 script = ExtResource("2_pxa0g")
 metadata/_custom_type_script = "uid://cjb8v4v5ck0as"
 
@@ -185,6 +217,7 @@ parent_custom_node = NodePath("..")
 metadata/_custom_type_script = "uid://4axabfx3yfs7"
 
 [node name="Monitor" type="Node3D" parent="." unique_id=641499374]
+unique_name_in_owner = true
 transform = Transform3D(0.99999976, 0, 0, 0, 0.8737698, 0.486334, 0, -0.4863341, 0.87376964, 0, 0.4, 0.7)
 script = ExtResource("2_pxa0g")
 position_offset = Vector3(0, 0.4, 0.7)
@@ -192,6 +225,7 @@ metadata/_custom_type_script = "uid://cjb8v4v5ck0as"
 
 [node name="MonitorTweenPivot" type="Node3D" parent="Monitor" unique_id=452599662]
 unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.9443036e-05, 0)
 
 [node name="PolyMonitorStandB" type="Polygon2D" parent="Monitor" unique_id=538202194 node_paths=PackedStringArray("parent_custom_node")]
 visible = false
@@ -287,12 +321,14 @@ parent_custom_node = NodePath("../MonitorTweenPivot")
 metadata/_custom_type_script = "uid://4axabfx3yfs7"
 
 [node name="Keyboard" type="Node3D" parent="." unique_id=2143469853]
+unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 0.9999945, 0, 0, 0, 0.9999945, 0, 0, 0)
 script = ExtResource("2_pxa0g")
 metadata/_custom_type_script = "uid://cjb8v4v5ck0as"
 
 [node name="KeyboardTweenPivot" type="Node3D" parent="Keyboard" unique_id=2102483859]
 unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.001263231)
 
 [node name="PolyLightKeyboard" type="Polygon2D" parent="Keyboard" unique_id=2133481942 node_paths=PackedStringArray("parent_custom_node")]
 visible = false
@@ -319,15 +355,16 @@ metadata/_custom_type_script = "uid://cu82hhgh2qcw6"
 
 [node name="TriggerInteractable" type="Polygon2D" parent="." unique_id=1601940303 node_paths=PackedStringArray("terminal")]
 unique_name_in_owner = true
-visible = false
 color = Color(0.2, 1, 0, 0.49803922)
-polygon = PackedVector2Array(-16, -20, 16, -20, 16, 16, -16, 16)
+polygon = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 script = ExtResource("15_jxjwo")
 terminal = NodePath("..")
 data = SubResource("Resource_1k54k")
 metadata/_custom_type_script = "uid://vw87opjwe2dh"
 
-[node name="EditorSprite" type="Sprite2D" parent="." unique_id=307861940]
+[node name="EditorSprite" type="Sprite2D" parent="." unique_id=1010870824]
 position = Vector2(0, -2)
 scale = Vector2(0.0767386, 0.0825688)
 texture = ExtResource("17_pxa0g")
+script = ExtResource("18_6v7o2")
+metadata/_custom_type_script = "uid://cdqf003tauuqy"
