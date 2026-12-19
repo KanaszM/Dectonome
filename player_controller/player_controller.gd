@@ -2,6 +2,26 @@ class_name PlayerController extends FPSController
 
 #region Constants
 const PACK_PATH: String = "res://player_controller/player_controller.tscn"
+
+const SURFACE_RAY_START_OFFSET: float = 0.05
+const SURFACE_RAY_MIN_DISTANCE: float = 0.2
+const SURFACE_SINK_DEPTH: float = 0.35
+const SURFACE_SINK_SPEED_ON: float = 0.5
+const SURFACE_SINK_SPEED_OFF: float = 8.0
+
+const INTERIOR_CAMERA_DEFAULT_HEIGHT: float = 1.7
+
+const EXTERIOR_CAMERA_PITCH_DEGREES: float = 55.0
+const EXTERIOR_CAMERA_YAW_DEGREES: float = 0.0
+const EXTERIOR_CAMERA_SIZE: float = 10.0
+const EXTERIOR_CAMERA_SIZE_VELOCITY_OFFSET: float = 0.75
+const EXTERIOR_CAMERA_SIZE_SMOOTHING: float = 4.0
+const EXTERIOR_CAMERA_HEIGHT: float = 10.0
+const EXTERIOR_CAMERA_HEIGHT_HALF: float = EXTERIOR_CAMERA_HEIGHT / 2.0
+const EXTERIOR_CAMERA_DISTANCE_OFFSET: float = 8.0
+const EXTERIOR_CAMERA_ANIMATION_DURATION: float = 0.2
+const EXTERIOR_CURSOR_ENABLED: bool = true
+const EXTERIOR_MODEL_TURN_SPEED: float = 10.0
 #endregion
 
 #region Signals
@@ -19,8 +39,6 @@ signal surface_profile_changed(surface_profile: STSurfaceProfile)
 @onready var exterior_interactable_detector_shape := (
 	exterior_interactable_detector_collision.shape as CylinderShape3D
 	)
-
-var controller_data: PlayerControllerData
 #endregion
 
 #region Private Variables
@@ -37,7 +55,7 @@ static func instantiate(
 	pack_uid_override: String = PACK_PATH,
 	) -> PlayerController:
 		if data_reference == null:
-			data_reference = PlayerControllerData.new()
+			data_reference = FPSControllerData.new()
 		
 		if camera_data_reference == null:
 			camera_data_reference = FPSControllerCameraData.new()
@@ -46,22 +64,13 @@ static func instantiate(
 			data_reference, camera_data_reference, pack_uid_override
 			) as PlayerController
 		
-		instance.controller_data = data_reference as PlayerControllerData
-		
 		return instance
 
 
 func update() -> void:
-	#region Conditional Resets
-	if not controller_data.surface_sink_enabled:
-		model.position.y = 0.0
-		_is_surface_sinking = false
-		_surface_sinking_detected = false
-	#endregion
-	
 	#region Update Skill Flags
-	controller_data.move_run_enabled = Hub.profile.player_data.skill_unlocked_running
-	controller_data.jump_enabled = Hub.profile.player_data.skill_unlocked_jumping
+	data.move_run_enabled = Hub.profile.player_data.skill_unlocked_running
+	data.jump_enabled = Hub.profile.player_data.skill_unlocked_jumping
 	#endregion
 	
 	super.update()
@@ -69,7 +78,7 @@ func update() -> void:
 
 func apply_game_mode(mode: Session.GameMode, instant: bool = false) -> void:
 	var target_perspective: bool = mode == Session.GameMode.INTERIOR
-	var target_yaw: float = deg_to_rad(controller_data.exterior_camera_yaw_degrees)
+	var target_yaw: float = deg_to_rad(EXTERIOR_CAMERA_YAW_DEGREES)
 	
 	if target_perspective:
 		_set_current_surface_profile(null)
@@ -83,12 +92,10 @@ func apply_game_mode(mode: Session.GameMode, instant: bool = false) -> void:
 			)
 	
 	var target_pitch: float = (
-		0.0 if target_perspective else -deg_to_rad(controller_data.exterior_camera_pitch_degrees)
+		0.0 if target_perspective else -deg_to_rad(EXTERIOR_CAMERA_PITCH_DEGREES)
 		)
 	var target_offset: Vector3 = (
-		Vector3.ZERO
-		if target_perspective
-		else Vector3(0.0, 0.0, controller_data.exterior_camera_distance_offset)
+		Vector3.ZERO if target_perspective else Vector3(0.0, 0.0, EXTERIOR_CAMERA_DISTANCE_OFFSET)
 		)
 	
 	model.set_materials(
@@ -100,16 +107,14 @@ func apply_game_mode(mode: Session.GameMode, instant: bool = false) -> void:
 		target_perspective
 		)
 	
-	exterior_cursor.set_enabled(
-		not target_perspective and controller_data.exterior_cursor_enabled
-		)
+	exterior_cursor.set_enabled(not target_perspective and EXTERIOR_CURSOR_ENABLED)
 	
 	if camera_rig.pose_transition_finished.is_connected(_on_pose_transition_finished):
 		camera_rig.pose_transition_finished.disconnect(_on_pose_transition_finished)
 	
 	if instant:
 		_set_camera_projection(target_perspective)
-		camera.size = controller_data.exterior_camera_size
+		camera.size = EXTERIOR_CAMERA_SIZE
 		camera_rig.set_pose(target_yaw, target_pitch, target_offset)
 		_apply_input_state(target_perspective)
 		return
@@ -120,7 +125,7 @@ func apply_game_mode(mode: Session.GameMode, instant: bool = false) -> void:
 	camera_rig.data.look_enabled = false
 	movement_requires_mouse_capture = false
 	camera_rig.animate_pose(
-		target_yaw, target_pitch, target_offset, controller_data.exterior_camera_animation_duration
+		target_yaw, target_pitch, target_offset, EXTERIOR_CAMERA_ANIMATION_DURATION
 		)
 	camera_rig.pose_transition_finished.connect(
 		_on_pose_transition_finished.bind(target_perspective), CONNECT_ONE_SHOT
@@ -168,12 +173,9 @@ func _update_surface_profile() -> void:
 		_set_current_surface_profile(null)
 		return
 	
-	var ray_origin: Vector3 = (
-		global_position + up_direction * controller_data.surface_ray_start_offset
-		)
+	var ray_origin: Vector3 = global_position + up_direction * SURFACE_RAY_START_OFFSET
 	var ray_distance: float = maxf(
-		controller_data.surface_ray_min_distance,
-		floor_snap_length + controller_data.surface_ray_start_offset
+		SURFACE_RAY_MIN_DISTANCE, floor_snap_length + SURFACE_RAY_START_OFFSET
 		)
 	var ray_target: Vector3 = global_position - up_direction * ray_distance
 	var intersected_ray: IntersectedRay = IntersectedRay.cast(
@@ -195,17 +197,10 @@ func _update_surface_profile() -> void:
 
 
 func _update_surface_sinking(delta: float) -> void:
-	if not controller_data.surface_sink_enabled:
-		return
-	
 	_is_surface_sinking = _surface_sinking_detected and not is_moving()
 	
-	var target: float = -controller_data.surface_sink_depth if _is_surface_sinking else 0.0
-	var speed: float = (
-		controller_data.surface_sink_speed_on
-		if _is_surface_sinking
-		else controller_data.surface_sink_speed_off
-		)
+	var target: float = -SURFACE_SINK_DEPTH if _is_surface_sinking else 0.0
+	var speed: float = SURFACE_SINK_SPEED_ON if _is_surface_sinking else SURFACE_SINK_SPEED_OFF
 	var weight: float = 1.0 - exp(-speed * delta)
 	
 	model.position.y = lerpf(model.position.y, target, weight)
@@ -214,8 +209,7 @@ func _update_surface_sinking(delta: float) -> void:
 
 func _update_exterior_camera_size(delta: float) -> void:
 	var maximum_movement_speed: float = maxf(
-		maxf(controller_data.move_speed_normal, controller_data.move_speed_walk),
-		controller_data.move_speed_run
+		maxf(data.move_speed_normal, data.move_speed_walk), data.move_speed_run
 		)
 	var horizontal_speed: float = Vector2(velocity.x, velocity.z).length()
 	var speed_ratio: float = (
@@ -224,13 +218,9 @@ func _update_exterior_camera_size(delta: float) -> void:
 		else 0.0
 		)
 	var target_size: float = (
-		controller_data.exterior_camera_size
-		+ controller_data.exterior_camera_size_velocity_offset * speed_ratio
+		EXTERIOR_CAMERA_SIZE + EXTERIOR_CAMERA_SIZE_VELOCITY_OFFSET * speed_ratio
 		)
-	var smoothing_weight: float = (
-		1.0
-		- exp(-maxf(0.0, controller_data.exterior_camera_size_smoothing) * delta)
-		)
+	var smoothing_weight: float = 1.0 - exp(-maxf(0.0, EXTERIOR_CAMERA_SIZE_SMOOTHING) * delta)
 	
 	camera.size = lerpf(camera.size, target_size, smoothing_weight)
 
@@ -242,9 +232,7 @@ func _update_exterior_model_rotation(delta: float) -> void:
 		return
 	
 	var target_basis: Basis = Basis.looking_at(turn_direction, Vector3.UP)
-	var turn_weight: float = (
-		1.0 - exp(-maxf(0.0, controller_data.exterior_model_turn_speed) * delta)
-		)
+	var turn_weight: float = 1.0 - exp(-maxf(0.0, EXTERIOR_MODEL_TURN_SPEED) * delta)
 	
 	model.basis = model.basis.slerp(target_basis, turn_weight)
 
@@ -263,15 +251,11 @@ func _set_current_surface_profile(surface_profile: STSurfaceProfile) -> void:
 func _set_camera_projection(target_perspective: bool) -> void:
 	if target_perspective:
 		camera.projection = Camera3D.PROJECTION_PERSPECTIVE
-		camera_rig.position = Vector3(0.0, controller_data.interior_camera_default_height, 0.0)
+		camera_rig.position = Vector3(0.0, INTERIOR_CAMERA_DEFAULT_HEIGHT, 0.0)
 	
 	else:
 		camera.projection = Camera3D.PROJECTION_ORTHOGONAL
-		camera_rig.position = Vector3(
-			0.0,
-			controller_data.exterior_camera_height,
-			controller_data.exterior_camera_height_half,
-		)
+		camera_rig.position = Vector3(0.0, EXTERIOR_CAMERA_HEIGHT, EXTERIOR_CAMERA_HEIGHT_HALF)
 
 
 func _apply_input_state(target_perspective: bool) -> void:
@@ -279,7 +263,7 @@ func _apply_input_state(target_perspective: bool) -> void:
 	movement_requires_mouse_capture = target_perspective
 	camera_rig.set_mouse_captured(target_perspective)
 	
-	if not target_perspective and controller_data.exterior_cursor_enabled:
+	if not target_perspective and EXTERIOR_CURSOR_ENABLED:
 		Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 
 
@@ -294,7 +278,7 @@ func _on_hub_paused(state: bool) -> void:
 func _on_pose_transition_finished(target_perspective: bool) -> void:
 	if not target_perspective:
 		_set_camera_projection(false)
-		camera.size = controller_data.exterior_camera_size
+		camera.size = EXTERIOR_CAMERA_SIZE
 	
 	_apply_input_state(target_perspective)
 #endregion

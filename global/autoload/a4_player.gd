@@ -144,7 +144,7 @@ func _update_step_reset_add_new_player_controller() -> void:
 		_updater_reset.abort("No map preset was added yet!")
 		return
 	
-	var controller_data: PlayerControllerData = PlayerControllerData.new()
+	var controller_data: FPSControllerData = FPSControllerData.new()
 	var controller_camera_data: FPSControllerCameraData = FPSControllerCameraData.new()
 	
 	controller_data.input_move_left = Hub.INPUT_MOVE_LEFT

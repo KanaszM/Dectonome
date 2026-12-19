@@ -24,6 +24,16 @@ func get_scene(type: UIScenes.Type) -> UIScene:
 	return null
 
 
+func get_all_scenes() -> Array[UIScene]:
+	var all_scenes: Array[UIScene]
+	
+	for child: Node in Hub.ui_container.get_children():
+		if child is UIScene:
+			all_scenes.append(child as UIScene)
+	
+	return all_scenes
+
+
 func set_scene(type: UIScenes.Type) -> void:
 	var func_on_result: Callable = func(state: bool, error_message: String = "") -> void:
 		if not error_message.is_empty():
@@ -84,6 +94,11 @@ func remove_scene(type: UIScenes.Type) -> void:
 	
 	scene_instance.tree_exited.connect(func_on_tree_exited, CONNECT_ONE_SHOT)
 	scene_instance.queue_free()
+
+
+func remove_all_scenes() -> void:
+	for scene: UIScene in get_all_scenes():
+		remove_scene(scene.get_type())
 
 
 func toggle_scene(type: UIScenes.Type) -> void:

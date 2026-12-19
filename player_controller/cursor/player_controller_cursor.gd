@@ -1,6 +1,14 @@
 class_name PlayerControllerExteriorCursor extends Node3D
 
 #region Constants
+const HEIGHT_OFFSET: float = 1.0
+const DEFAULT_SMOOTHING: float = 0.25
+const SCREEN_MARGIN_LIMIT: float = 32.0
+const KEYBOARD_SPEED: float = 6.0
+
+const INTERACTABLE_DETECTION_PLAYER_MAX_DISTANCE: float = 2.0
+const INTERACTABLE_DETECTION_CURSOR_MAX_DISTANCE: float = 64.0
+
 const TWEEN_HIGHLIGHT_SPEED_ON: float = 0.25
 const TWEEN_HIGHLIGHT_SPEED_OFF: float = 0.2
 #endregion
@@ -123,7 +131,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func _process_input_position(delta: float) -> void:
 	#region Data
 	var next_position: Vector3 = _previous_position
-	var current_smoothing: float = player.controller_data.exterior_cursor_smoothing
+	var current_smoothing: float = DEFAULT_SMOOTHING
 	var mouse_moved: bool = _is_mouse_moved
 	
 	_is_mouse_moved = false
@@ -145,33 +153,26 @@ func _process_input_position(delta: float) -> void:
 	
 	#region Keyboard Input
 	else:
-		if player.controller_data.exterior_cursor_keyboard_enabled:
-			var keyboard_direction: Vector2 = Vector2(
-				Input.get_action_strength(Hub.INPUT_CURSOR_MOVE_RIGHT)
-				- Input.get_action_strength(Hub.INPUT_CURSOR_MOVE_LEFT),
-				Input.get_action_strength(Hub.INPUT_CURSOR_MOVE_DOWN)
-				- Input.get_action_strength(Hub.INPUT_CURSOR_MOVE_UP)
-				).limit_length()
+		var keyboard_direction: Vector2 = Vector2(
+			Input.get_action_strength(Hub.INPUT_CURSOR_MOVE_RIGHT)
+			- Input.get_action_strength(Hub.INPUT_CURSOR_MOVE_LEFT),
+			Input.get_action_strength(Hub.INPUT_CURSOR_MOVE_DOWN)
+			- Input.get_action_strength(Hub.INPUT_CURSOR_MOVE_UP)
+			).limit_length()
+		
+		if not keyboard_direction.is_zero_approx():
+			var yaw: float = deg_to_rad(PlayerController.EXTERIOR_CAMERA_YAW_DEGREES)
+			var movement_basis: Basis = Basis(Vector3.UP, yaw)
+			var movement_direction: Vector3 = (
+				Vector3(keyboard_direction.x, 0.0, keyboard_direction.y) * movement_basis
+				)
 			
-			if not keyboard_direction.is_zero_approx():
-				var yaw: float = deg_to_rad(player.controller_data.exterior_camera_yaw_degrees)
-				var movement_basis: Basis = Basis(Vector3.UP, yaw)
-				var movement_direction: Vector3 = (
-					Vector3(keyboard_direction.x, 0.0, keyboard_direction.y) * movement_basis
-					)
-				
-				current_smoothing = 1.0
-				next_position += (
-					movement_direction
-					* maxf(0.0, player.controller_data.exterior_cursor_keyboard_speed)
-					* maxf(0.0, delta)
-					)
+			current_smoothing = 1.0
+			next_position += movement_direction * maxf(0.0, KEYBOARD_SPEED) * maxf(0.0, delta)
 	#endregion
 	
 	#region Apply Next Position
-	next_position.y = (
-		player.global_position.y + player.controller_data.exterior_cursor_height_offset
-		)
+	next_position.y = player.global_position.y + HEIGHT_OFFSET
 	next_position = _clamp_cursor_position_to_screen(next_position)
 	
 	global_position = global_position.lerp(next_position, current_smoothing)
@@ -206,11 +207,8 @@ func _process_interactables_detection() -> void:
 			player.global_position.x, player.global_position.z
 			).distance_to(Vector2(interactable_position.x, interactable_position.z))
 		
-		if (
-			player_distance_to_interactable
-			> player.controller_data.exterior_interactables_max_distance
-			):
-				continue
+		if player_distance_to_interactable > INTERACTABLE_DETECTION_PLAYER_MAX_DISTANCE:
+			continue
 		#endregion
 		
 		#region Cursor Distance to Interactable Check
@@ -221,11 +219,8 @@ func _process_interactables_detection() -> void:
 			interactable_screen_position
 			)
 		
-		if (
-			cursor_distance_to_interactable
-			> player.controller_data.exterior_interactables_screen_radius
-			):
-				continue
+		if cursor_distance_to_interactable > INTERACTABLE_DETECTION_CURSOR_MAX_DISTANCE:
+			continue
 		#endregion
 		
 		#region Collisions Between Player and Interactable Check
@@ -268,7 +263,7 @@ func _process_interactables_detection() -> void:
 
 
 func _clamp_cursor_position_to_screen(current_position: Vector3) -> Vector3:
-	var margin: float = maxf(0.0, player.controller_data.exterior_cursor_screen_margin)
+	var margin: float = maxf(0.0, SCREEN_MARGIN_LIMIT)
 	var viewport_size: Vector2 = Hub.viewport.get_visible_rect().size
 	var screen_point: Vector2 = Hub.camera.unproject_position(current_position)
 	var clamped_point: Vector2 = Vector2(
